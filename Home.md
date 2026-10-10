@@ -4,7 +4,7 @@
 
 Tolza is an experimental, statically typed systems programming language exploring an alternative approach to memory safety and code composition without a garbage collector or a global borrow checker.
 
-## About This Wiki
+# About This Wiki
 
 This wiki covers three main areas:
 
@@ -20,14 +20,14 @@ This wiki covers three main areas:
 - [Common](/common) - Some shared features between the compiler and the toolchain
 - [Utils](/bash_utils) - Development tools
 
-## Project Status
+# Project Status
 
 Tolza is under active development. Language features, compiler behavior, and APIs may change. It is not yet intended for production use.
 
-## Contributing
+# Contributing
 
 Contributions, feedback, and discussions are welcome. Please explore the repository and its documentation before proposing changes.
 
-## License
+# License
 
 The source code is licensed under the [Apache License 2.0](../blob/main/LICENSE).
