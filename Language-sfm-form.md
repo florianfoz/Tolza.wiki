@@ -119,7 +119,6 @@ mod game_form_data {
 | meber type | usage syntax | note |
 |-|-|-|
 | call native constructor | `var cat = Cat{ CAnimal{.name= "Ted", .age= 2 }}` |  not recommended |
-| call native constructor | `var cat = Cat{ CAnimal{.name= "Ted", .age= 2 }}` |  not recommended |
 | call custom constructor | `var cat = Cat::new("Ted", 2)` | from static extension on Cat type|
 
 # Facet Access
