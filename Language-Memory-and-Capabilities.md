@@ -13,12 +13,8 @@ A `ref` or `mut` is implicitly a pointer with tracked provenance and enforced ac
 
 Pointers provide direct memory access and are not governed by the capability checker in the same way as `ref` and `mut`.
 
-| Type | Purpose |
-|---|---|
-| `ptr'T` | Raw pointer to a value of type `T` |
-| `uptr'T` | Unique pointer, transferred using `move=` |
-| `sptr'T` | Shared pointer with reference counting |
-| `ptr'u0` | Untyped memory address, useful for C interoperability |
+- `ptr'T` Raw pointer to a value of type `T` 
+- `ptr'opaque` Untyped memory address, useful for C interoperability
 
 ## 2.1. Heap Allocation
 
