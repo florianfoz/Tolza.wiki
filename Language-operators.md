@@ -4,8 +4,7 @@
 | memory | syntax | info |
 |-|-|-|
 | move           | `move=`, complex type default: `=` | assignation by move semantic
-| copy           | `copy=`, primitive default: `=` | assignation by copy method, otherwise clone method used
-| clone          | `clone=`  | assignation by clone method, otherwise copy method used
+| copy           | `copy=`, primitive default: `=` | assignation by copy method
 | drop           | `drop my_var` | revoke `ref`/`mut`
 | new            | `new ptr'T()` | memory allocation on heap
 | delete         | `del my_ptr` | free pointer
