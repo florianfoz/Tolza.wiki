@@ -6,21 +6,20 @@
 
 # How to contribute ?
 Before consedering to contribute to this project, please read some documentations:
-- [Contributing](CONTRIBUTING.md) (this document)
-- [Project Presentation](README.md) (for all)
+- [Project Presentation](https://github.com/florianfoz/Tolza) (for all)
 - [WIKI](https://github.com/florianfoz/Tolza/wiki) (for more information, paradigms, concepts, syntax, behaviour, ...)
 - The source code preliminarily (for code contributors)
 
 ## Contribute to the code
 1. Go to [Getting Started](https://github.com/florianfoz/Tolza/wiki/Getting-Started)
 3. Contribute to the code by following [Pull Request Rules](https://github.com/florianfoz/Tolza/wiki/Getting-Started#Pull-Request-Rules)
-4. Write a [pull request template](docs/Contributing-PR-Template.md) to explain the pull request
->  If you make an innovation, add a [RFC template](docs/Contributing-RFC-Template.md) to explain and justify the innovation
+4. Write a [pull request template](https://github.com/florianfoz/Tolza/bloc/main/docs/Contributing-PR-Template.md) to explain the pull request
+>  If you make an innovation, add a [RFC template](https://github.com/florianfoz/Tolza/bloc/main/docs/Contributing-RFC-Template.md) to explain and justify the innovation
 5. Make your pull resquest
 
 ## Contribute to the philosophy
 1. Makes sure that your suggestion is not duplicated or already rejected
-2. Write a [Philosophical template](docs/Contributing-Philo-Tempalte.md) to explain your suggestion
+2. Write a [Philosophical template](https://github.com/florianfoz/Tolza/bloc/main/docs/Contributing-Philo-Tempalte.md) to explain your suggestion
 3. Don't hesitate to integrate graphical representation, examples, pseudo code, ...
 4. Exchange ideas and discuss with the community to refine your proposal, or even turn it into a community proposal.
 
