@@ -122,9 +122,8 @@ mod game_form_data {
 | call custom constructor | `var cat = Cat::new("Ted", 2)` | from static extension on Cat type|
 
 # Facet Access
-Facets are statically defined inside forms and roles interface, to access to an facet inside an form or role use the at keyword `@`
+Facets are statically defined inside forms and roles interface, to access to an facet inside an form or view use `as` cast
 
-this keyword is a sugar syntax for the compiler to check at compilation time if it's a valid facet query or a valid role query:
 ```
 facet Position { x: f32 = 0, y: f32 = 0, z: f32 = 0 }
 facet Velocity { vel: f32 = 0 }
@@ -135,10 +134,10 @@ role Flyable{ Position, Velocity, AirVelocity }
 form Player { use Position, use Velocity }
 
 var p: Player
-Player@Position = Position{.x= 10, .y= 10, .z= 0} // OK Position is a facet of Player
-Player@Movable@Velocity.vel = 10 // OK Movable is a compatible composition of Player, then Velocity is a composition of Movable
-// can be directly Player@Velocity.vel = 10.0f
-Player@Flyable@Position.z = 1000.0f  // ERROR AirVelocity is a incompatible composition of Player (dosen't have AirVelocity facet)
+p as Position = Position{.x= 10, .y= 10, .z= 0} // OK Position is a facet of Player
+(p as Movable as Velocity).vel = 10 // OK Movable is a compatible composition of Player, then Velocity is a composition of Movable
+// can be directly (p as Velocity).vel = 10.0f
+(p as Flyable as Position).z = 1000.0f  // ERROR Flyable is a incompatible composition of Player (dosen't have AirVelocity facet)
 ```
 
 # Form Extension
