@@ -1,4 +1,7 @@
-- [Tolza Language](Language)
+# [Home](Home)
+## [Compiler](Compiler)
+## [Toolchain](Toolchain)
+## [Tolza Language](Language)
 - [Variable](Language-Variable)
 - [Type](Language-Type)
   - [Textual](Language-Textual)
