@@ -41,3 +41,6 @@
 - Other
   - [IO](Language-IO) (very experimental)
   - [Threading](Language-Threading) (very experimental)
+
+---
+- [License](https://github.com/florianfoz/Tolza?tab=Apache-2.0-1-ov-file)
