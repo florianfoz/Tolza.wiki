@@ -211,12 +211,10 @@ Copying a value does not automatically create new capability rights.
 | Value | Copy or move behavior |
 |---|---|
 | Raw pointer | Copies the address; the target remains shared |
-| `ref` | Copies the reference to the same region, subject to capability rules |
+| Region governed by `ref` | Copies the reference to the same region, subject to capability rules |
 | Region governed by `mut` | Copying creates an independent copy of the governed region according to Tolza's copy semantics |
-| Raw pointer inside a copied region | Copies the pointer value; does not clone its target |
-| `uptr` | Ownership is transferred using `move=`; the previous position is invalidated |
 
-Copying a `mut`-governed region does not recursively clone arbitrary memory reachable through raw pointers. Pointer members remain pointer values.
+> Copying a `ref` or `mut` depends also of the containing data, a ref member will keep a copy of the same reference, a mut member will create an idenpendent copy, a raw pointer member will keep the same address. 
 
 A move invalidates capabilities associated with the moved origin. Copying a pointer or retaining a derived address cannot restore those capabilities.
 
