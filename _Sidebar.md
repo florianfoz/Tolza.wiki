@@ -1,6 +1,6 @@
 # [Home](Home)
 - [How to Install](Home-How-to-Install)
-## [Contributing](Home-Contributing)
+## [Contributing](Contributing)
 - [Getting Started](Getting-Started)
 - [Template Pull Request](https://github.com/florianfoz/Tolza/blob/main/docs/Contributing-PR-Template.md)
 - [Template RFC](https://github.com/florianfoz/Tolza/blob/main/docs/Contributing-RFC-Template.md)
