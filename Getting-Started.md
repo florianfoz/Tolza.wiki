@@ -1,6 +1,6 @@
 # 🏁 Getting Started
 
-If you have some question about your implication see [Repo Contributing](https://github.com/florianfoz/Tolza?tab=contributing-ov-file)
+If you have some question about your implication see [Contributing](Contributing#who-can-contribute-)
 
 To contribute to the Tolza programming language, clone this repository and follow the instructions below.
 
