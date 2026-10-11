@@ -7,6 +7,16 @@ control flow by condition
 | elif | `elif <condition> { ... }` | `elif <condition> => ...` |
 | else | `else { ... }` | `else ...` |
 
+## binding condition
+you can declare a local [binding](/language-binding) inside the condition:
+| capability | syntax | effect |
+|-|-|-|
+| reference | `if ref my_bind = my_val as Type { ... }` | will bind a immutable reference on my_val if the Type cast is possible |
+| mutable | `if mut my_bind = my_val as Type { ... }` | will bind a mutable reference on my_val if the Type cast is possible |
+| value | `if val my_bind = my_val as Type { ... }` | will create a copy on my_val if the Type cast is possible |
+
+> Note: the capability binded must be respect the origin variable capability : check (Capabiliy)[/Language-Capability]
+
 ## Ternary if
 Ternary if is a control flow for value fields
 ```
@@ -39,8 +49,8 @@ e.g.
 | compare literal string | `"hello" =>` |
 | compare value | `if val > 100 =>` |
 | compare in range | `10..=30 =>` |
-| match typed enum and bind value | `Some(a) =>` |
-| match typed enum, bind value and compare | `Some(a) if a > 10 =>` |
+| match [binding](/language-binding) | `a as Some =>` |
+| match [binding](/language-binding) and compare | `a as Some if a > 10 =>` |
 | match on enum | `EEnum::Elem =>` |
 | other case | `_ =>` | 
 
@@ -72,8 +82,7 @@ Syntax:
 | statement type | syntax | info |
 |-|-|-|
 | for index | `for <index> in <range> [step <constant>] { ... }` | can use `step` after `<range>` |
-| for item | `for [<index>] mut/ref/copy/move <item> in <slice/collection> { ... }` |  |
-| for item | `for [<index>] mut/ref/copy/move (<item1>, <item2>, ...) in <slice/collection> { ... }` | useful for map or tuple array  |
+| for [binding](/language-binding) item | `for [<index>] mut/ref/val/move <item> in <slice/collection> { ... }` |  |
 
 >Inline case: `for ... => <expression>`
 
