@@ -1,3 +1,5 @@
+You can deallocate memory with the deletion operator `del`
+
 # 1. Automatic Deallocation
 
 Memory allocated by a pointer creation is automatically deallocated when its declaration scope ends, unless the pointer is moved outside that scope.
@@ -7,26 +9,32 @@ An allocation is considered **escaped** only when its pointer is moved (`move=`)
 ```text
 fn example() {
   var p = new ptr'T()
+  mut m = new ptr'T()
   // The allocation is deallocated when the scope ends.
+  // del p
+  // del m
 }
 ```
 
 An escaped allocation remains allocated beyond its original scope and must be deallocated according to its ownership and lifetime rules.
 
-## 2. Pointer Lifetimes
+Moving a pointer outside its declaration scope does not extend the lifetime of the `ref`, `mut`, or origin from which it was derived. Such a move is forbidden if the pointer would outlive its origin.
+
+# 2. Pointer Lifetimes
 
 A pointer created from a `ref` or `mut` is bound to its declaration scope. If it is not moved outside that scope, the pointer is destroyed when the scope ends.
 
 ```text
-fn example(mut source: T) {
-  mut p = new ptr'T()
-  // p and its allocation are destroyed at scope exit.
+fn example() {
+  var p = new ptr'T()
+  mut m = p
+  ref r = p
+  // p and its capabilities are destroyed at scope exit.
+  // del p
 }
 ```
 
-Moving a pointer outside its declaration scope does not extend the lifetime of the `ref`, `mut`, or origin from which it was derived. Such a move is forbidden if the pointer would outlive its origin.
-
-## 3. Capability Lifetimes
+# 3. Capability Lifetimes
 
 A `ref` or `mut` must never outlive its origin.
 
@@ -34,7 +42,13 @@ Its lifetime is strictly bounded by the lifetime of the memory region or value f
 
 This rule applies equally to stack-allocated and heap-allocated memory.
 
-## 4. Core Invariants
+# 4. Escaped Pointers
+**escaped from return**
+```
+
+```
+
+# 5. Core Invariants
 
 1. Non-escaped allocations are deallocated when their declaration scope ends.
 2. An allocation escapes only when its pointer is moved outside its declaration scope.
