@@ -51,8 +51,8 @@ mod game_form_data {
     self.speed = ((pos1.x - pos2.x) + (pos1.y - pos2.y) + (pos1.z - pos2.z)) / 3
   }
 
-  role Movable {Position, Velocity,}
-  role Fightable {Vitality, Combat,}
+  view Movable {Position, Velocity,}
+  view Fightable {Vitality, Combat,}
 
   form Player {
     use Position,
