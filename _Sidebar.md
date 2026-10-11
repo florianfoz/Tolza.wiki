@@ -22,7 +22,7 @@
 - [Flow](Language-Flow)
   - [Binding](Language-Binding)
 - [Operators](Language-Operators)
-- [Memory and Capabilities ](Language-Memory-and-Capabilities )
+- [Memory and Capabilities ](Language-Memory-and-Capabilities)
 - [ASM](Language-ASM)
 - [Structural Facet Model](Language-Structural-Facet-Model)
   - [Facet](Language-SFM-Facet)
