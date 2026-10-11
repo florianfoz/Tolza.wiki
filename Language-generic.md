@@ -1,4 +1,3 @@
-# Generics
 > Use `gen` keyword to declare a generic type
 
 technically, generic restriction return true (valid type) or false (invalid type) you can reuse generic with named generic
@@ -16,7 +15,7 @@ Generics are usable on:
 - type-alias
 
 
-## Generics Conditions
+# Generics Conditions
 ```
 <typename> <kind> <symbol>
 ```
@@ -45,7 +44,7 @@ gen GVelocity_Applied<T> {
 }
 ```
 
-## Generic Usage
+# Generic Usage
 generic usage on functions/facet/form/lambda 
 
 function:

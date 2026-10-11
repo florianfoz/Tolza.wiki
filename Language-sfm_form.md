@@ -1,4 +1,3 @@
-# Form
 > Use `form` to declare a form
 
 Entites have a static composition of facets who define his behaviour for rules and the accepted parameter arugment of facet/role in fuctions.
@@ -8,7 +7,7 @@ Declaration:
 form name<gen_args> {...}
 ```
 
- ### Form Members
+# Form Members
 
 | member | syntax | info |
 |-|-|-|
@@ -115,7 +114,7 @@ mod game_form_data {
 }
 ```
 
-## Literal Form
+# Literal Form
 
 | meber type | usage syntax | note |
 |-|-|-|
@@ -123,7 +122,7 @@ mod game_form_data {
 | call native constructor | `var cat = Cat{ CAnimal{.name= "Ted", .age= 2 }}` |  not recommended |
 | call custom constructor | `var cat = Cat::new("Ted", 2)` | from static extension on Cat type|
 
-## Facet Access
+# Facet Access
 Facets are statically defined inside forms and roles interface, to access to an facet inside an form or role use the at keyword `@`
 
 this keyword is a sugar syntax for the compiler to check at compilation time if it's a valid facet query or a valid role query:
@@ -143,10 +142,10 @@ Player@Movable@Velocity.vel = 10 // OK Movable is a compatible composition of Pl
 Player@Flyable@Position.z = 1000.0f  // ERROR AirVelocity is a incompatible composition of Player (dosen't have AirVelocity facet)
 ```
 
-## Form Extension
+# Form Extension
 You can extend any function, operation, cast, predicat to an form like any other native type
 
-## Generics
+# Generics
 Forms can be generics to be reused on specific types : 
 
 ```

@@ -1,6 +1,4 @@
-# Flow
-
-## Conditions: if elif else
+# If Elif Else
 control flow by condition
 
 | flow | syntax codeblock | syntax inline |
@@ -9,14 +7,14 @@ control flow by condition
 | elif | `elif <condition> { ... }` | `elif <condition> => ...` |
 | else | `else { ... }` | `else ...` |
 
-### Ternary if
+## Ternary if
 Ternary if is a control flow for value fields
 ```
 if <condition> => <true statement>
 if <condition> => <true_statement> else <false_statement>
 ```
 
-## Match
+# Match
 Match statement control flow for code logic by matching comparison on value. 
 
 Execution stop to the case executed. Or use metacode `# fallthrough`
@@ -26,7 +24,7 @@ match <value> {
 }
 ```
 
-### Case Statement
+## Case Statement
 Define inside match
 
 | statement case | syntax |
@@ -46,7 +44,7 @@ e.g.
 | match on enum | `EEnum::Elem =>` |
 | other case | `_ =>` | 
 
-## Loop
+# Loop
 Highlty not recommended
 
 | statement type | syntax |
@@ -54,19 +52,19 @@ Highlty not recommended
 | codeblock | `loop { ... }` |
 | inline | `loop => ...` |
 
-## While
+# While
 | statement type | syntax |
 |-|-|
 | codeblock | `while <condition> { ... }` |
 | inline | `while <condition> => ...` |
 
-## Do-while Statement
+# Do-while Statement
 | statement type | syntax |
 |-|-|
 | codeblock | `do { ... } while <condition>;` |
 | inline | `do => ... while <condition>;` |
 
-## For Loop Statement
+# For Loop Statement
 For loop can be used on range, slice, collection and map
 
 Syntax:

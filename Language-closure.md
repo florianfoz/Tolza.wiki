@@ -1,4 +1,3 @@
-# Lambda
 > use `lam` keyword to declare a lambda, threated like c++ : anonym functions
 ```
 lam [<name>]['['<capture>']'][(<params>)] [-> <return_type>] { ... }
@@ -12,7 +11,7 @@ lam [<name>]['['<capture>']'][(<params>)] [-> <return_type>] { ... }
 
 > same calling as function
 
-## Lambda Capture
+# Capture
 to capture variables in scopes
 
 | target | syntax | extension with exceptions |

@@ -1,4 +1,3 @@
-# Flag
 > Use `flag` keyword to declare a flag
 
 Flag is a optimized named bits, max 255 elements, use only 8 bits

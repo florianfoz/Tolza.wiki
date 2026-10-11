@@ -1,5 +1,3 @@
-# Cast
-
 There is some cast kind:
 
 | type | syntax | note

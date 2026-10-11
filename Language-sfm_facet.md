@@ -1,4 +1,3 @@
-# Facet
 > Use `facet` to declare a facet
 
 is a contigous list of variables, default values are required to avoid any undetermined value
@@ -29,7 +28,7 @@ Avoid any type abiguity
 
 A facet used in function parameter or extended is a guarantee of the presence of the values (or on entitity as long as the form have the facet expected).
 
-## Facet Field form typed
+# Facet Field form typed
 A field is a primtive type or an form reference, no inline facet/form field are accepted. To keep the composition clean
 
 Facets can't handle a nested form/facet value for contigous memory sanity and avoid infinitive structures loop. When an form is specified, it's always a reference to an form instance.
@@ -46,7 +45,7 @@ Filed form/facet typed mode
 
 > Tips: extend del on facets to manage pointer lifetime on form type field
 
-## Facet Parameters
+# Facet Parameters
 CPosition and CPhysic guarantee the members values for the form calling
 ```
 type xyz_pos = (x: f32, y: f32, z: f32)

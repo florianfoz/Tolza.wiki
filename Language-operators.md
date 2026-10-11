@@ -1,5 +1,4 @@
-# Operators
-## Memory
+# Memory
 > See Memory section
 
 | memory | syntax | info |
@@ -13,7 +12,7 @@
 | val of ptr     | `val'my_ptr` | get pointer value (return always optional -> None if ptr is None)
 | address of     | `addr'my_val` | get the memory address of value -> returns raw ptr'T of val type| 
 
-## Arithmetic
+# Arithmetic
 > See SFM section
 
 | arithmetic | syntax | info |
@@ -31,7 +30,7 @@
 | increment      | `++`         |                         |
 | decrement      | `--`         |                         |
 
-## Comparison
+# Comparison
 > See SFM section
 
 | comparison | syntax | info |
@@ -45,7 +44,7 @@
 | not equal      | `!=`         |                         |
 | not eq strictly| `!==`        | for string and float    |
 
-## Logical
+# Logical
 > See SFM section
 
 | logical | bitwise | syntax | syntax bitwise |
@@ -57,7 +56,7 @@
 | nor   | nor.b   |`nor` `!or`  | `b.nor` `!b.or` |
 | xnor  | xnor.b  |`xnor` `!xor` | `b.xnor` `!b.xor` |
 
-## Binary
+# Binary
 > Only on `flag` and `b8`-`b128`
 
 | binary | syntax | info |

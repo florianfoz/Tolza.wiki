@@ -1,4 +1,3 @@
-# Variable
 Variables are statically typed or type inferred
 
 A variable always must be declared with a value before any read

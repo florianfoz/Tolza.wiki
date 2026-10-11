@@ -1,4 +1,3 @@
-# Contract
 Contracts are pre and post conditions defined inside functions signature
 
 Contracts are immutables, there are only checker

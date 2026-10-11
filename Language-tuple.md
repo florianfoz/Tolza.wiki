@@ -1,4 +1,3 @@
-# Tuple
 tuples are implicit they a deduced most of the time in `( ... )`
 
 tuple cases:
@@ -17,7 +16,7 @@ tuple cases:
 | unpack tuple from call | `var (a, b, c) = name()` | |
 | unpack tuple from variable | `var (a, _, c) = var_tuple` | |
 
-## Tuple Cast
+# Tuple Cast
 Tuples and named tuples are the same for the compilator but need to de distinguished for users to makes proprer conversion.
 
 Conversions:

@@ -1,5 +1,4 @@
 
-# Metaprogrammation
 metaprogrammation is a compilation time behaviour designed to add some information to the compiler, change the ast from compile time expressions, macros, and for code reflexion
 
 # meta statement
@@ -76,7 +75,7 @@ fn sum() {}
 ## macro
 see [macro.md](/docs/wiki/macro.md)
 
-## Scoped Metacode
+# Scoped Metacode
 The replication of the metacode is permitted by:
 - `meta {...}` metacode scope 
 - `meta name {...}` named metacode scode
@@ -127,8 +126,8 @@ export operations {
 } // end meta if os == windows or os == linux
 ```
 
-## builtin declarations
-### Script Target
+# builtin declarations
+## Script Target
 | name | syntax | info
 |-|-|-|
 | author name | `# author "name"` | declare the script author. |
@@ -147,7 +146,7 @@ export operations {
 | documentation | `# doc ""` | |
 | operating rule used | `# os ""` | |
 
-### Function / Lambda Target (`fn`, `lam`)
+## Function / Lambda Target (`fn`, `lam`)
 | name | syntax | info 
 |-|-|-|
 | asynchrone execution | `# async` | mark the function as asynchronous. |
@@ -158,13 +157,13 @@ export operations {
 | unit test | `# test` | the function is a unit test. |
 | for performance | `# benchmark` | the function is for performance benchmarking. |
 
-### Form Target
+## Form Target
 | name | syntax | info 
 |-|-|-|
 |  | `# align N` | enforce memory alignment (e.g. `# align(8)`). |
 |  | `# serializable` | allow automatic serialization. |
 
-### Enum Target
+## Enum Target
 | name | syntax | info 
 |-|-|-|
 |  | `# repr(type)` | define underlying representation (e.g. `i8`, `u32`). |

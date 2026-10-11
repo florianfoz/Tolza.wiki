@@ -1,4 +1,3 @@
-# Bindgen
 Bindgen is external binds auto generated scripts when a user use `import bind::<lang>::<lib> as <alias>`
 
 The bindgen will store the importations of the external lib and generate all the wrapper needed when the user use the external lib in his script

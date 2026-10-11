@@ -1,5 +1,5 @@
+> (experimental)
 
-# I/O (experimental)
 The standard input and output are managed by a native syntax:
 
 standard io error handler : `io::Error`
@@ -20,7 +20,7 @@ standard io error handler : `io::Error`
 | input form | `input::MyForm name = "Input message" \| args...` | create variable type `Result<MyForm, io::Error>`, read any user input with `input` args, type is string by default
 | write file/stream | `write source in my_file \| args...` | write any data in file or flow stream target with `write` args
 
-## Arguments
+# Arguments
 Arguments are used to specify some I/O rules, used during the output or input operation
 Consider arguments as conditions, if one condition is not respected, a io::error is returned in input variable result
 
@@ -55,7 +55,7 @@ Note: Majority of arguments can be used directly as instruction e.g. `input::alp
 | encoding | `encoding::byte` | | no
 | flush buffer | `output::flush` | flush the flow buffer | yes
 
-## custom io error
+# custom io error
 User can write a custom error text linked to the corresponding argument not respected
 ```
 <argument> "custom error msg"`
@@ -68,7 +68,7 @@ but you can cumulate the io::error message with the writting in the output with 
 
 
 
-## I/O e.g.
+# I/O e.g.
 **Input**
 ```
 // try to get the age
@@ -109,7 +109,7 @@ if open::write my_file = "/usr/config/somedata" {
 }
 ```
 
-## Error handling
+# Error handling
 io::Error definition:
 ```
 export IO {
@@ -125,7 +125,7 @@ export IO {
 }
 ```
 
-## custom I/O
+# custom I/O
 Users can write down their own I/O by using form operation overload, see [form](#form)
 
 

@@ -1,4 +1,3 @@
-# Multi-threading
 Multi-threading is handled natively.
 
 The threading logic is simple:
@@ -8,7 +7,7 @@ The threading logic is simple:
 - Access intermediate values during async execution via messages
 - Access the final result after async via `await`
 
-## Async Function
+# Async Function
 A `async` function is **always pure**, without side effects.
 - All externals values must be passed as parameters.
 - Only global constants can be used inside the function.
@@ -28,7 +27,7 @@ fn calculate(copy a: i32, copy b: i32) -> i32 // return i32 packed as Future<i32
 }
 ```
 
-## Thread Invoking
+# Thread Invoking
 A thread is invoked using the `async` or `await` prefixes before a function call
 
 async execution
@@ -47,7 +46,7 @@ println(result) // final value guaranteed
 ```
 > Note: `await` does **not** make the thread synchronous. The thread remains async internally; onlu the caller is blocked untile the final result is available.
 
-## Messages
+# Messages
 A message is a FIFO stack of values
 - Designed for async execution.
 - Still useful during synchronous exeuction for debugging or unrolling thread execution.
@@ -70,7 +69,7 @@ result = await calculate(args...) // or directly await calculate(args...)
 > Note: to bind on messages, you must specify the prefix `sync` or `await` to avoid non thread logic
 > Messages are considered as a threading tweak, not a regular coding case
 
-## Key Points
+# Key Points
 - async always launches an asynchronous thread.
 - await blocks the caller, but the thread remains async internally.
 - FIFO messages + future for the final result provide a predictable and readable flow.

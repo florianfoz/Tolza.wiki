@@ -1,5 +1,3 @@
-# Reflexion
-
 To get a code item info, use the prefix operator `@`, the type returned will be a builtin special metainfo according to the compiler ast nodes
 
 To splice a info, use the prefix operator `\`, the compiler will investigate the metainfo and inject the target data

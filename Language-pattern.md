@@ -1,4 +1,3 @@
-# Patterns
 the pattern matching can be used from if/elif/while and match statement
 ```
 [if/elif/while] [ref/mut] <pattern> = <expression> [if <condition>] {...}
@@ -17,7 +16,7 @@ pattern element kind | e.g. | info |
 | form pattern | `Player{CId{name: name, id 10}} = <expression>` |
 | facet pattern | `CId{name: name, id: 10} = <expression>` |
 
-## Pattern Binding Mode
+# Pattern Binding Mode
 | Binding Mode | syntax | info |
 |-|-|-|
 | Bind | `ref (a)` | Copy all primitives, Ref all complex types |

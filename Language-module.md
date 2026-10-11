@@ -1,5 +1,3 @@
-# Modules
-
 Modules are namespace and script interface representation.
 
 There are two types of modules:

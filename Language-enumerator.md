@@ -1,4 +1,3 @@
-# Enumerator
 > Use `enum` keyword to declare a enumerator
 
 rust like enum (typed):
@@ -19,7 +18,7 @@ Enum usage
 | access to a typed element | `EName::elem1` or `EName::elem1(val)` |
 
 
-## Match Enumerator
+# Match Enumerator
 enums are linked to the match mecanism
 ```
 enum Optional<T> {

@@ -1,4 +1,3 @@
-# SFM Paradigm 
 **(Structural Facet Model)**
 SFM, short for Structural Facet Model, is a programming paradigm where forms are built through the static composition of facets, without inheritance, without polymorphism, and without dynamic facets
 it's itended to be flexible with a deterministic syntax

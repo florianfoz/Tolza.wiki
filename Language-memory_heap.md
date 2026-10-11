@@ -1,11 +1,10 @@
-# Memory Managment
 The memory use a fine managment, there is no GC
 
 There is two types of management of memory:
 - Pointers -> memory on heap
 - Capabilities -> memory on stack
 
-# Memory Managment: Pointers
+# Pointers
 | name | syntax | info |
 |-|-|-|
 | non typed memory address | `ptr'u0` | useful for C interop (`void*`) but prefer explicit memory buffer `[u0; c]` |
@@ -15,7 +14,7 @@ There is two types of management of memory:
 
 > Note: the capability checker will ignore all operations on pointers excepts the `move=` operation to invalidate the origin
 
-## Pointer Creation (on heap)
+# Pointer Creation (on heap)
 To use a memory space by pointer creation use `new` key, uses the C malloc
 
 Allocate new memory space like:
@@ -28,7 +27,7 @@ e.g.
 var halicarnassus: ptr'City::Monument = new ptr'City::Monument()
 ```
 
-## Pointer on variables
+# Pointer on variables
 Not recommended but permitted to avoid capabilities:
 ```
 var a: i32 = 100
@@ -38,7 +37,7 @@ var b: i32 = val'my_ptr       // get pointer value
 
 > Pointer on `ref` and `mut` are prohibied !
 
-## Pointer Operations
+# Pointer Operations
 No standard arithmetic notation is permitted to avoid any ambiguous memory manipulation
 
 | operation | syntax | return type | info |
@@ -50,7 +49,7 @@ offset | `my_ptr'offset(+-i)` | `ptr'T` | add/remove offset of type size * index
 diff | `my_ptr1 <-> my_ptr2` | `ptrdiff` | distance between two pointers |
 
 
-## Pointer usage
+# Pointer usage
 Pointers are handled by the language, despite of the capability rule.
 It's designed for low-level operations
 You can use them for some operations: (non-exhaustive list)

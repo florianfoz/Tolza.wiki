@@ -1,11 +1,10 @@
-# Format String
 formatted text literal:
 ```
 "text ${variable} and other ${variable}"
 ```
 same as: `"text " + variable.str() + "and other" + variable.str()`
 
-## Format Specifier
+# Format Specifier
 you can use some parameter to specify the out formatation of variable formatted
 ```
 [[<fill>]<align>][<sign>]["#"]["0"][<width>][<grouping_option>]["."<precision>][<type>]
@@ -17,7 +16,7 @@ use in format string like:
 "duration ${<expression>:<format_specifier>} s"
 ```
 
-## Format Conditional (experimental)
+# Format Conditional (experimental)
 you can specify some reaction with a comparison from the expression returned value:
 ```
 (<value>:"<return_text>", ...)

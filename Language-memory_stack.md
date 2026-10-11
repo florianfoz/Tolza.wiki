@@ -1,4 +1,3 @@
-# Memory Managment: Capabilities
 Access to a variable wihout any copy/clone/pointers, use the **explicit capabilities** for better code safety.
 | capability | operation | declaration syntax |
 |-|-|-|
@@ -11,7 +10,7 @@ capabilities is based on xor reference/mutable:
 - multiple ref are allowed
 - exclusive mut is allowed
 
-## Origin Usage: Revocation of Previous Capabilities
+# Origin Usage: Revocation of Previous Capabilities
 | Operation on origin | e.g. | consequence |
 |-|-|-|
 | Read only / copy | `println(player.CId.name)` | **revokes any previous mut** |
@@ -25,7 +24,7 @@ capabilities is based on xor reference/mutable:
 
 > note: all revoked capabilities **cannot be reused**
 
-## Revocation of Capabilities (other cases)
+# Revocation of Capabilities (other cases)
 | Case | syntax | consequence |
 |-|-|-|
 | **Explicit drop** | `drop a_ref` | the capability is removed |
@@ -37,7 +36,7 @@ capabilities is based on xor reference/mutable:
 
 > note: for parameter passage, see parameters section
 
-### Mut capability returned revoke all potential mut parameters 
+## Mut capability returned revoke all potential mut parameters 
 Remined: capabilities are determined at compilation time -> static resolution.
 
 Axiom: if a `mut`/`ref` is returned, the function have at least the same number of `mut`/`ref` as parameters. 
@@ -82,5 +81,5 @@ Consequence:
 
 > Note: arguments revocation is reserved on `mut` and `ref` capabilities, simples variables are not concerned
 
-#### Single Responsibility Principle (SRP)
+# Single Responsibility Principle (SRP)
 As the `mut` arguments can be consumed by a `mut` return, the language requires a single resposibility principle design in his functions 

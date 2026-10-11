@@ -1,4 +1,3 @@
-# Extension
 An extension is a function callable by the dot access '.' on any data with the same type of the first special parameter function
 
 To define a extension, use the keyword `extend` then function syntax with the type before the name use as a path access, the compiler will allow to call this function on any data with the same type
@@ -37,7 +36,7 @@ b.print()
 
 > Avoid extension functions when a more elaborated data managment is required, use SFM paradigm instead
 
-## operation extension
+# operation extension
 
 | type | syntax | consequence | call |
 |-|-|-|-|
@@ -54,7 +53,7 @@ b.print()
 | delete operator | `extend T op del {...}` | drop self | `del my_type`
 | predicat | `extend T op predicat {...}` (self is the origin, returns boolean) | the extension is marked predicat | `if my_type {...}` |
 
-## Generics
+# Generics
 It's possible to set generics on extension parameters, even on `self`.
 
 e.g.

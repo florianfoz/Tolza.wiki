@@ -1,4 +1,3 @@
-# Function
 > Use `fn` keyword to declare a function
 ```
 fn name([<pass_mode> <name>: <type> [= <default_value>] [, ...]]) [-> <return_type>] { ... }
@@ -24,7 +23,7 @@ calling:
 | unpack result | `var (a, _, c) = name()` | `_` is for ignore field, see patterns section 
 
 
-## Return
+# Return
 multiple returns is handled with the tuple logic 
 ```fn() -> (a, b, c, ...)```
 
@@ -42,7 +41,7 @@ return element kind:
 
 
 
-## Local Variables
+# Local Variables
 No name shadowing permitted
 ```
 <kind> <name> [: <type>] = <value>

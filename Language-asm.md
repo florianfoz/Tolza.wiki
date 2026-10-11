@@ -1,4 +1,3 @@
-# Literal asm Instruction
 > To make inline assembly code directly added in the final generation
 
 Useful for low-level coding like asm { } in C

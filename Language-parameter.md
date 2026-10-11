@@ -1,7 +1,6 @@
-# Parameters
 parameters are managed by a pass mode and a type base
 
-## Pass Modes
+# Pass Modes
 There is 6 pass modes:
 | mode | syntax | info |
 |-|-|-|
@@ -15,7 +14,7 @@ There is 6 pass modes:
 >Note: variadic is technically not a pass mode, it's permit multiple parameters with a pass mode and type 
 >any pass mode can be optional with the type modifier `?`, not necessary for parameters with a default value
 
-### by Type
+## by Type
 | mode | primitive | complex type |
 |-|-|-|
 | `ref` | `copy` | add `ref`
@@ -24,7 +23,7 @@ There is 6 pass modes:
 | `move` | `copy` | `move` and invalidate origin 
 | `addr` | only `b8`-`b128` | only `ptr'T`
 
-### by Capability
+## by Capability
 | mode | regular variable | ref | mut
 |-|-|-|-|
 | `ref` | local ref, no add ref | add ref to origin | X 
@@ -33,7 +32,7 @@ There is 6 pass modes:
 | `move` | consumed | ref consumed | mut consumed 
 | `addr` | only raw pointer `ptr'T` | X | X
 
-### by Pointer
+## by Pointer
 | mode | ptr | uptr | sptr |
 |-|-|-|-|
 | `ref` | read only ptr and pointee | X | read only sptr and pointee |
@@ -42,7 +41,7 @@ There is 6 pass modes:
 | `move` | ptr consumed | uptr consumed | uptr consumed | 
 | `addr` | mutable ptr, mutable pointee | X | X
 
-## Parameter Arrangement Rules
+# Parameter Arrangement Rules
 
 call parameter ordering left to right: positional -> named -> variadic args
 > Note: optional arguments are from parameter with optional type modifier `?` of with a default value

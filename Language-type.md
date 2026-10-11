@@ -1,5 +1,4 @@
-# Type
-## Primitives
+# Primitives
 | type | syntax | literal | size |
 |-|-|-|-|
 | boolean | `bool` | `true` `false` | 1 bit (but 8 bit aligned) |
@@ -20,7 +19,7 @@
 | shared ptr | `sptr'u0` | `sptr'i32` | bsize bit |
 | function prototype | `fn() -> ()` | `fn(i32, i32) -> (i32)` | |
 
-## Literal strings
+# Literal strings
 For more info about string interpolation, check [textual.md](/docs/wiki/language/textual.md)
 
 Literal type annotation
@@ -40,7 +39,7 @@ Literal reading mode
 
 > Note: Literal type annotation and literal reading mode are cumulative on the same literal
 
-## Complex
+# Complex
 | type | syntax | literal | size |
 |-|-|-|-|
 | enumeration | `enum EMyEnum<T>{ Some(T), None }` | `EMyEnum::Some(10)` | size of the biggest type + index `usize`
@@ -50,7 +49,7 @@ Literal reading mode
 | facet | `facet FID { name: str = "", age: i32 = 20, id: b64 = 0x0 }` | `var marc = CID{ .name= "Marc", .age= 40, .id= 0x00FFF }` | list of related data | sum of type + offset on largest
 | form | `form Player { use CPosition, use CID { .name= "Player" } }` | `var player2 = Player{ CID.name= "Player2", CID.id= 0x00AAA }` | list of facet for static composition | sum of facets (and offset)
 
-### Implicit Cast
+## Implicit Cast
 no memory loss allowed 
 
 |      type      |                   cast to                 |
@@ -65,7 +64,7 @@ no memory loss allowed
 
 > note a casting with binary is always a reinterpret cast 
 
-### Forbid/Allow implicit cast
+## Forbid/Allow implicit cast
 ```
 # no cast implicit
 # scope

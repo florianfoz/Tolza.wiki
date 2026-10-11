@@ -1,4 +1,3 @@
-# Rule
 A rule is a static match case based only on the evaluation of form facets.<br>
 A rule guarantees that any form allowed to execute it will follow at least one valid case path derived from its composition, case path evaluation resolved at compile time.
 ```
@@ -52,7 +51,7 @@ Flow explanation :
 > Note: It's possible to define any instructions, but it's not recommended to keep the Single Responsibility Principle. Rules must be considered like a function dispatcher on forms  
 
 
-## Rules Simplification
+# Rules Simplification
 ```
 rule move(copy new_pos: xyz_pos, copy vel: f32) {
   CPosition(pos) + CPhysic(phy) {
