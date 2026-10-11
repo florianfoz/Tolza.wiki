@@ -20,6 +20,7 @@
 - [Module](Language-Module)
   - [Bindgen](Language-Bindgen)
 - [Flow](Language-Flow)
+  - [Binding](Language-Binding)
 - [Operators](Language-Operators)
 - [Memory Heap](Language-Memory-Heap)
 - [Memory Stack](Language-Memory-Stack)
