@@ -11,7 +11,7 @@ git clone https://github.com/florianfoz/Tolza.git
 
 2 - install dependencies
 
-check [dependencies](Home-Contributing.md#install-dependencies)
+check [dependencies](Home-Contributing)
 
 3 - install command
 
