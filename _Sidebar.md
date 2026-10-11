@@ -1,5 +1,5 @@
 # [Home](Home)
-- [How to Install](Home-How-to-Install)
+- [How to Install](How-to-Install)
 ## [Contributing](Contributing)
 - [Getting Started](Getting-Started)
 - [Template Pull Request](https://github.com/florianfoz/Tolza/blob/main/docs/Contributing-PR-Template.md)
