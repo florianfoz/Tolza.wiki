@@ -76,31 +76,3 @@ extend T fn PI<T: floating>(self: T) { self = 3.14159265359 }
 
 let my_pi = f32::PI()
 ```
-
-# Pipe-call 
-Extensions permit to use pipe call to show the data flow intention
-
-The call start by a value and a extension function, then the next call must be a compatible extension on the returned type of the anterior call.
-
-The execution flow is left to right 
-
-e.g.
-```
-var filtered = MyCollection::normalize(MyCollection::exclude(my_collection.sort(), "NONE"))
-
-// this is equivalent to
-var filtered = my_collection.sort().exclude("NONE").normalize()
-```
-
-> Avoid pipe-call when there is only one call
-
-## Pipe-call with SFM rules
-Rules call are also a pipeline, it's possible to combine rule pipes with extension pipes 
-
-e.g.
-```
-let success = my_form->rule_operate()->rule_get_sub_collection().is_empty()
-//            ^--------^----------------------------------------^-----------
-//            |        rules pipelines                        extension pipeline
-//            form call
-```
