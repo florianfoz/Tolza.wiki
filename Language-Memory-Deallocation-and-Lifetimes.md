@@ -45,8 +45,18 @@ This rule applies equally to stack-allocated and heap-allocated memory.
 # 4. Escaped Pointers
 **escaped from return**
 ```
-
+fn make_pretty_ptr(ref some_data: T) {
+  var p = new ptr'T(some_data)
+  return p // pointer p escaped
+}
 ```
+
+**escaped from move**
+fn add_room(mut house: House) {
+  var p = new ptr'Room("Living Room")
+  // signature add(move item: T)
+  house.rooms.add(p) // pointer p escaped, p is moved 
+}
 
 # 5. Core Invariants
 
