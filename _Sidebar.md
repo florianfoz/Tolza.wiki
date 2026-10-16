@@ -38,7 +38,7 @@
   - [Examples](Language-SFM-Examples)
 - [Metacode](Language-Metacode)
   - [Macro](Language-Macro)
-  - [Reflexion](Language-Reflexion)
+  - [Reflection](Language-Reflection)
 - Other
   - [IO](Language-IO) (very experimental)
   - [Threading](Language-Threading) (very experimental)
