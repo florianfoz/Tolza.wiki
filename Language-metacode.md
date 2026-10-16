@@ -2,42 +2,46 @@
 metaprogrammation is a compilation time behaviour designed to add some information to the compiler, change the ast from compile time expressions, macros, and for code reflexion
 
 # meta statement
-Meta statements are block of code designed to modify the ast from compilation time conditions
+Meta statements are bultin macro designed to modify the ast from compilation time conditions
 
-> use the keyword `meta` to indicate a meta statement
+> use the symbol `#` to indicate a meta statement
 
 > they can be used in global scope and local scopes
 
 | statement | syntax | effect |
 |-|-|-|
-| if | `meta if <compiletime cond> {...} meta elif {...} meta else {...}` | Only code inside the valid branch will remain in the final AST after compile-time evaluation |
-| for | `meta for i in <range/collection/enum/union> {}` | will duplicate code inside his scope, the index/element can be used to inject token inside the scope. Can iterate on enum and union. A meta loop variable is a compile-time symbol bound to a compile-time value |
-| match | `meta match <compiletime expr> {}` | only code inside the valid case will be parsed |
+| if | `#if <compiletime cond> {...} #elif {...} #else {...}` | Only code inside the valid branch will remain in the final AST after compile-time evaluation |
+| for | `#for i in <range/collection/enum/union> {}` | will duplicate code inside his scope, the index/element can be used to inject token inside the scope. Can iterate on enum and union. A meta loop variable is a compile-time symbol bound to a compile-time value |
+| match | `#match <compiletime expr> {}` | only code inside the valid case will be parsed |
 
-> condiition can be a defined macro
+> condition can be a defined macro
 
 > for index/item interpolation : use string like interpolation `${i}` next to the identifier to parse with e.g. `fn myfunction_${T}(); var _local_${T}_result = ...`
 
-# meta expression
-Meta expressions are defined at compilation time, consider as special function like inside the module `meta`
+# meta expression as reflection
+Meta expressions are defined at compilation time, consider as reflection
 
-> Note: the `const` variable is _de facto_ a meta expression and usable inside meta statment and expressions
+> Note: the `const` variables are evaluated at compile time
 
-There is some builtin meta expressions
+Use the access symbol `\` to access to the reflected data (ast info)
+
+There is some builtin 
 | expression | syntax | effect |
 |-|-|-|
-| size | `meta::size(...)` | returns the memory size of the node: variable/definition/type... |
-| typeof | `meta::typeof(...)` | returns the type of the expression |
-| name | `meta::name(...)` | returns the symbolic name of the node: variable/field/definition/identifier/type... |
+| size | `item\size` | returns the memory size of the item variable/definition/type... |
+| typeof | `item\type` | returns the type of the expression |
+| name | `item\name` | returns the symbolic name of the node: variable/field/definition/identifier/type... |
+
+> see [Reflection](reflection)
 
 # meta declaration
 Consider as compiler helper ans tips. Resolvers (type/symbol/semantic) will use them to check the user intention declared thought his meta declarations. 
 
 > Use the keyword `#` to indicate a meta declaration
 
-> Meta declarations can be cumulates on same line or next lines
+> Meta declarations can be accumulates on same line or next lines
 
-## behaviour
+## behavior
 If the new line don't have `#`, the metacode is no longer cumulative
 ```
 # const
@@ -46,7 +50,7 @@ If the new line don't have `#`, the metacode is no longer cumulative
 fn function<T>(a: T) -> i32 {...}
 ```
 
-> for more elaborated behaviour, use macros
+> for more elaborated behavior, use macros
 
 Explanation: 
 - The function will only be generic and not exported and not promise const because an new line without `#` separate them
@@ -77,8 +81,8 @@ see [macro.md](/docs/wiki/macro.md)
 
 # Scoped Metacode
 The replication of the metacode is permitted by:
-- `meta {...}` metacode scope 
-- `meta name {...}` named metacode scode
+- `# {...}` metacode scope 
+- `# name {...}` named metacode scope
 
 >The scope is the end of the metacode block influence
 
@@ -90,10 +94,10 @@ It's possible to filter metacode parent/child scoping with:
 
 e.g.
 ```
-meta if os == windows or os == linux {
+#if os == windows or os == linux {
 
 # async
-meta {
+# {
 export operations {
   fn add() {...}
   facet CMap_pos { 
@@ -111,19 +115,19 @@ export operations {
     } 
   }
   
-  meta if os == linux {
-  fn lin_convert_pos(lat: i32, long: i32) { ... }
-  } meta elif os == windows {
-  fn win_convert_pos(lat: i32, long: i32) { ... }
-  } meta elif other { // compilation macro 
+  #if os == linux {
+    fn lin_convert_pos(lat: i32, long: i32) { ... }
+  } #elif os == windows {
+    fn win_convert_pos(lat: i32, long: i32) { ... }
+  } #elif other { // compilation macro 
   ...
   }
 
   # exclude // meta scope excluded
   fn update_pos_ui() { ... }
 }
-} // end meta scope
-} // end meta if os == windows or os == linux
+} // end # scope
+} // end #if os == windows or os == linux
 ```
 
 # builtin declarations
