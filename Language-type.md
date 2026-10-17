@@ -142,7 +142,7 @@ val m: mut i32 = origin // illegal pseudo borrow
 
 **bad use**
 ```
-facet {
+facet my_facet {
   ID: s32
   data: mut PlayerData
 }
