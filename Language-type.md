@@ -113,3 +113,40 @@ type <name>: <expression>
 | reinterpret cast | `<value> as! <type>` | getelementptr on speficied type 
 
 
+# Capability specifier
+Capabilities on type are specified by the prefix `ref` or `mut`
+
+Capability type specifier is designed to refine the borrowings on complex types.
+
+Do not use to simulate a borrow on variable, param, field, ... 
+
+> The language use explicit borrow instruction on variables, params, fields etc...
+
+**good use**
+```
+var my_tuple: (mut s32, ref str, f64) = ...
+```
+**good use**
+```
+// constant list (do not change the list) of mutable items 
+// param passmode set to mutable because items are mutable but the list stay constant
+fn update_players_stats(mut players: $[mut Players]) 
+```
+
+**bad use**
+```
+var origin = 10
+val m: mut i32 = origin // illegal pseudo borrow
+// use borrow instruction: mut m = origin
+```
+
+**bad use**
+```
+facet {
+  ID: s32
+  data: mut PlayerData
+}
+// illegal pseudo borrow
+// use borrow field: mut data: PlayerData 
+```
+
