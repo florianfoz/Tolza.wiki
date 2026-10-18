@@ -10,6 +10,8 @@ All primitive tables are fat pointers, there is no raw table like in C
 | slice | `[T; ..]` | `ref'<variable>[]` `mut'<variable>[]` or standard literal array | view of any table
 | static map | `[T: U; N]` | `[a: 0, b: 1, ...]` | 
 | dynamic map | `[T: U; _]` | `[a: 0, b: 1, ...]_` | 
+| C static array | `T[N]` | NONE | C convention, changed to pointer at first element |
+| C incomplete array | `T[]` | NONE | C convention, changed to pointer at first element |
 
 ## Primitive table fields
 Access to any table field by the suffix operator like `my_table'size` 
