@@ -11,12 +11,10 @@
 | no type | `u0` |  | 
 | cunei | `cune` | `"a"cune` `"a"cu` default one character | 8 bits textual storage, can be partial codepoint or simple ascii character |
 | string | `str` | `"hello"s` `"hello"str` default literal text | fat pointer `{ data: ptr'cune, size: i32 }` null terminated, i/o encoding dependent  |
-| C string | `c_str` | `"hello"c_str` `"hello"c` | raw pointer `ptr'cune` , null terminated : C convention |
+| C string | `cstr` | `"hello"cstr` `"hello"c` | raw pointer `ptr'cune` , null terminated : C convention |
 | rune | `rune` | `"⚜"rune` `"⚜"r` `"⚜"` | 32 bits : 1 code point, encoding utf32  |                   
 | text | `text` | `"hello"t` `"world"` | fat pointer `{ data: ptr'rune, size: i32 }`, encoding utf32 |
-| opaque ptr | `ptr'u0` |  | bsize bit |
-| unique ptr | `uptr'T` | `uptr'i32` | bsize bit |
-| shared ptr | `sptr'u0` | `sptr'i32` | bsize bit |
+| opaque ptr | `ptr'u0` `ptr'opaque` |  | bsize bit |
 | function prototype | `fn() -> ()` | `fn(i32, i32) -> (i32)` | |
 
 # Literal strings
@@ -26,7 +24,7 @@ Literal type annotation
 | type | syntax | position | info |
 |-|-|-|-|
 | literal string | `"my string"` | none | default string, returns `str` type (`{ ptr'cune, i32 }`) |
-| literal c string | `"my c string"c` | suffix | c convention string, returns `c_str` type (`ptr'cune`) |
+| literal c string | `"my c string"c` | suffix | c convention string, returns `cstr` type (`ptr'cune`) |
 | literal text string | `"my text string"t` | suffix | explicit utf32, returns `text` type (`{ ptr'rune, i32 }`) |
 
 Literal reading mode
@@ -82,8 +80,6 @@ There is 6 main type modifiers:
 | optional | `T?` | sugar syntax of `Option<T>` |
 | volatile | `T!` | value can be modified by the hardware, avoid optimization | 
 | raw ptr  | `ptr'T` | raw pointer |
-| unique ptr | `uptr'T` | unique pointer |
-| shared ptr | `sptr'T` | shared pointer |
 
 > Note: the modifier can be placed before or after the type (except pointers), is only must be juxtaposed outside the targereted type
 > Note: `$` `?` `!` are cumulatives : `i32?!`-> optional i32 with volatile possibility 
