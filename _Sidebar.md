@@ -23,6 +23,7 @@
   - [Contract](Language-Contract)
   - [Extension](Language-Extension)
   - [Call](Language-Call)
+  - [Lambda and Closure](Language-Closure)
 - [Module](Language-Module)
   - [Bindgen](Language-Bindgen)
 - [Flow](Language-Flow)
