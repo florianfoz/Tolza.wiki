@@ -1,33 +1,25 @@
-> To make inline assembly code directly added in the final generation
+To make inline assembly code directly added in the final generation use asm codeblock:
+```
+asm [<closure>] {...}
+```
 
-Useful for low-level coding like asm { } in C
-```
-asm {...}
-```
-Rules:
-- Any in variable must be marked `# asm in`
-- Any out/inout variable result must be marked `# asm out`
-- The function who contains the `asm` instruction must be marked `# unsafe`
+> For the closure syntax, check [lambda and closure](Language-Closure)
+
+LLVM can check some code error inside assembly instructions, but use asm codeblock wisely.
 
 e.g.
 ```
-# unsafe
-fn add(copy a: i32, copy b: i32) -> i32 {
-  # asm in
-  let _a: i32 = a
-  # asm in
-  let _b: i32 = b
-  # asm out
-  let result: i32
+fn add(val a: i32, val b: i32) -> i32 {
+  val result = 0
   
-  asm {
-    mov eax, _a
-    mov ebx, _b
+  asm [ref a, ref b, mut result] {
+    mov eax, @a
+    mov ebx, @b
     add eax, ebx
-    mov _result, eax
+    mov @result, eax
   }
   return result
 }
 ```
 
->Note: Considered unsafe by nature. Syntax error will creates a compilation error.
+>Note: Considered unsafe by nature.
