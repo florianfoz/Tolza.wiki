@@ -73,7 +73,7 @@ Tolza is designed to cover a broad range of software development, from low-level
 
 Potential application areas include:
 
-- **Systems programming** — Operating system components, runtime infrastructure, and low-level utilities.
+- **Systems programming** — Operating system facets, runtime infrastructure, and low-level utilities.
 - **Native applications** — Command-line tools, desktop software, and standalone executables.
 - **Libraries and interoperability** — Native libraries, C-compatible APIs, and integration with existing software ecosystems.
 - **Performance-sensitive software** — Applications that benefit from predictable resource usage and direct control over execution.

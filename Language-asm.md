@@ -1,16 +1,22 @@
 To make inline assembly code directly added in the final generation use asm codeblock:
-```
-asm [<closure>] {...}
+
+**EBNF**
+```ebnf
+asm = "asm", "[" closure "]" {...}
 ```
 
-> For the closure syntax, check [lambda and closure](Language-Closure)
+> For more information about `closures`, check [lambda and closure](Language-closure)
+
+Captured variables permit to use them inside the assembly code with the prefix `@`
 
 LLVM can check some code error inside assembly instructions, but use asm codeblock wisely.
 
-e.g.
-```
+The machine code inside the codeblock will be transferred directly to llvm.
+
+**e.g.**
+```rust
 fn add(val a: i32, val b: i32) -> i32 {
-  val result = 0
+  var result = 0
   
   asm [ref a, ref b, mut result] {
     mov eax, @a

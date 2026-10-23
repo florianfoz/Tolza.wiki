@@ -20,31 +20,39 @@ A `ref` capability provides shared read access. A `mut` capability provides excl
 The compiler enforces capability rules statically. Raw pointer operations remain outside ordinary capability guarantees and must not be used to bypass those guarantees in safe code.
 
 # 2. Pointers
-
 Pointers provide direct memory addressing and support low-level operations that are not available through ordinary capabilities.
 
-Tolza defines two pointer types:
+**EBNF**
+```ebnf
+pointer = "ptr", "'", type ;
+```
 
-| Type | Description |
-|---|---|
-| `ptr'T` | Pointer to a value of type `T` |
-| `ptr'opaque` | Untyped memory address, suitable for low-level operations and C interoperability |
+A pointer does not grant the access guarantees of a `ref` or `mut` capability. Its validity depends on the allocation, provenance, alignment, and other applicable memory rules.
 
-A raw pointer does not grant the access guarantees of a `ref` or `mut` capability. Its validity depends on the allocation, provenance, alignment, and other applicable memory rules.
+## 2.1. opaque pointer
+a opaque pointer `ptr'opaque`, is a untyped memory address, suitable for low-level operations and C interoperability (`ptr'opaque` <=> `void*`).
+
 
 ## 2.1. Heap Allocation
 
-The `new` operation allocates a value on the heap and returns a pointer to the allocated object.
+To allocate a value to the heap then return the pointer at the start of the allocated memory region, use the `new` operator.
 
-```text
-var monument = new ptr'City::Monument()
+**EBNF**
+```ebnf
+new_ptr = "new", "ptr", "'", type, "()";
+```
+**e.g.**
+```rust
+var monument = new ptr'Monument()
 ```
 
 The pointer identifies the allocated object. Ownership and destruction remain governed by Tolza's ownership and deallocation rules.
 
-Raw pointers can also be obtained from existing variables:
+> For more information about `deallocation and lifetime`, check [Language-memory-deallocation-and-lifetime]
 
-```text
+Raw pointers can also be obtained from existing variables (not recommended):
+
+```rust
 var a: i32 = 100
 var p: ptr'i32 = addr'a
 var b: i32 = val'p
@@ -54,17 +62,23 @@ Here, `p` stores an address associated with `a`. Reading through `p` does not cr
 
 A raw pointer cannot be converted into a `ref` or `mut` capability merely because its address appears valid. Capability creation requires an operation that establishes the required access rights and provenance.
 
+> For more information about `capability`, check [Capabilities](#3-capabilities)
+
 ## 2.2. Pointer Operations
 
 Pointer operations use explicit syntax rather than ordinary arithmetic notation.
 
 | Operation | Syntax | Result |
 |---|---|---|
-| Index offset | `p'at(i)` | `ptr'T` |
-| Read pointed value | `val'p` | `T` |
-| Get size | `size'p` | `usize`, where applicable to fat pointers |
-| Move pointer position | `p'offset(i)` | `ptr'T` |
-| Pointer difference | `p1 <-> p2` | `ptrdiff` |
+| Index offset | `p\at(i)` | `ptr'T` |
+| Read pointed value | `p\val` | `T` |
+| Get size | `p\size` | `usize`, where applicable to fat pointers |
+| Move pointer position | `p\offset(i)` | `ptr'T` |
+| Pointer difference | `p1\diff(p2)` | `ptrdiff` |
+
+> The `\` operator is a reflection operator
+
+> For more information about `reflection`, check [reflection](Language-reflection)
 
 The exact validity conditions for these operations depend on the pointer's provenance, the referenced allocation, and the operation performed.
 
@@ -93,12 +107,22 @@ Raw pointers may alias other pointers and capabilities. Consequently, unsafe ope
 
 Capabilities provide controlled access to an existing value or memory region.
 
+> Tips: if you are new: Consider a capability as an access authorisation (write, read) that can be revoked based on the most recent use, or which generates sub-authorisations (sub-capabilities).
+> Tips: if you are from Rust: Consider capabilities as simplified borrow.
+> Tips: if you are from C/C++: Consider capabilities as special pointers with access and aliasing protection.
+
 Tolza defines two primary capability modes:
 
-| Capability | Access rights | Declaration |
-|---|---|---|
-| `ref` | Shared read access | `ref r = x` |
-| `mut` | Exclusive read/write access | `mut m = x` |
+| Capability | Access rights
+|-|-|-|
+| `ref` | Shared read access
+| `mut` | Exclusive read/write access
+
+**EBNF**
+```ebnf
+capability_declaration = mode, name, "=", expression ;
+mode = "ref" | "mut";
+```
 
 A capability records its origin, governed region, access rights, and applicable lifetime constraints.
 
@@ -110,7 +134,7 @@ A `ref` capability provides read-only access to its governed region.
 
 Multiple compatible `ref` capabilities may coexist when their lifetimes and regions permit shared access.
 
-```text
+```rust
 var counter = 10
 
 ref first = counter
@@ -128,7 +152,7 @@ Shared access does not permit mutation through either capability. A conflicting 
 
 A `mut` capability provides exclusive read/write access to its governed region.
 
-```text
+```rust
 var counter = 0
 
 mut m = counter
@@ -146,7 +170,7 @@ Creating a mutable capability over a region requires that the compiler establish
 
 A capability is created through an operation that establishes both its access rights and its relationship to the underlying memory.
 
-```text
+```rust
 var counter = 0
 mut m = counter
 
@@ -155,7 +179,7 @@ m += 1
 
 While `m` holds exclusive access, an ordinary direct access to `counter` invalid that exclusivity.
 
-```text
+```rust
 var counter = 0
 mut m = counter
 
@@ -190,7 +214,7 @@ A subordinate capability records its relationship to its parent and is constrain
 
 ## 4.1. Sub-Capability Creation
 
-```text
+```rust
 var col = [1, 2, 3, 4]
 
 mut m = col
@@ -201,14 +225,14 @@ Here, `m` governs the collection, while `first` governs the first element.
 
 The two capabilities are related: `first` does not establish an independent right to access the element outside the parent's authority.
 
-Creating a subordinate mutable capability suspends the parent's access to the overlapping region for the duration of the subordinate borrow.
+Creating a subordinate mutable capability suspends the parent's access to the overlapping region for the duration of the subordinate capability.
 
-The parent remains valid and may regain its access when the subordinate borrow ends.
+The parent remains valid and may regain its access when the subordinate capability ends.
 
 ## 4.2. Allowed Sub-Capability Modes
 
 | Parent | Sub-capability | Allowed |
-|---|---|---|
+|-|-|-|
 | `mut` | `mut` | Yes, subject to exclusivity |
 | `mut` | `ref` | Yes, subject to suspension of conflicting parent access |
 | `ref` | `mut` | No |
@@ -220,7 +244,7 @@ The table describes subordinate capabilities. It does not authorize independent 
 
 A reborrow creates a temporary capability derived from an existing capability.
 
-```text
+```rust
 var value = 10
 
 mut parent = value
@@ -228,7 +252,7 @@ mut child = parent // parent temporary suspended
 
 use(child)
 
-// The child borrow ends when its lifetime permits.
+// The child capability ends when its lifetime permits.
 
 use(parent) // child invalided, parent restore
 ```
@@ -238,7 +262,7 @@ The intended semantics are:
 1. `parent` grants exclusive access to the value.
 2. `child` temporarily receives subordinate access.
 3. While `child` is actively borrowed, conflicting use of `parent` is prohibited.
-4. When the child borrow ends, `parent` regains its access, provided it remains valid.
+4. When the child capability ends, `parent` regains its access, provided it remains valid.
 
 A reborrow is not an independent duplicate of the parent's mutable rights.
 
@@ -248,11 +272,11 @@ The parent and child may have the same capability type while having different or
 
 A reborrow ends when its lifetime constraints permit the subordinate access to cease.
 
-The compiler may infer the end of a borrow from the last relevant use of the subordinate capability, subject to control flow, escape analysis, and other lifetime constraints.
+The compiler may infer the end of a capability from the last relevant use of the subordinate capability, subject to control flow, escape analysis, and other lifetime constraints.
 
 An explicit scope can also delimit a reborrow:
 
-```text
+```rust
 var value = 10
 mut parent = value
 
@@ -261,7 +285,7 @@ mut parent = value
     child += 1
 }
 
-// The child borrow has ended.
+// The child capability has ended.
 
 parent += 1
 ```
@@ -274,11 +298,11 @@ A parent must not be permanently invalidated merely because it has been reborrow
 
 The following rules apply:
 
-- Ending a child borrow restores the parent's access when no other conflict remains.
+- Ending a child capability restores the parent's access when no other conflict remains.
 - Permanently invalidating a parent invalidates its dependent subordinate capabilities.
 - A child cannot outlive the memory or origin on which it depends.
 - A child cannot expand its access rights beyond those granted by its parent.
-- Access through the parent is prohibited while an incompatible child borrow remains active.
+- Access through the parent is prohibited while an incompatible child capability remains active.
 
 These rules separate temporary access suspension from permanent capability invalidation.
 
@@ -286,7 +310,7 @@ These rules separate temporary access suspension from permanent capability inval
 
 Capabilities may coexist over distinct, non-overlapping subregions.
 
-```text
+```rust
 facet Point {
     x: i32 = 0,
     y: i32 = 0
@@ -305,7 +329,7 @@ If Tolza establishes that `x` and `y` occupy disjoint governed regions, both mut
 
 For dynamically indexed collections, the compiler must establish non-overlap or require an explicit runtime check or separation operation.
 
-```text
+```rust
 var col = [1, 2, 3, 4]
 mut m = col
 
@@ -330,7 +354,7 @@ A capability's provenance allows the compiler to reason about:
 - The parent-child relationship between capabilities.
 - The validity and lifetime of derived capabilities.
 - Whether two capabilities overlap.
-- Whether an access conflicts with an active borrow.
+- Whether an access conflicts with an active capability.
 
 Raw pointers and capabilities follow different access rules. Pointer provenance alone does not grant capability rights.
 
@@ -347,9 +371,9 @@ Capability invalidation permanently removes the right to use a capability. It mu
 | Read through a compatible `ref` | Preserves compatible capabilities |
 | Read through an active `mut` | Permitted while exclusive access is maintained |
 | Write through an active `mut` | Preserves that capability if its origin and lifetime remain valid |
-| Create a shared borrow | Suspends conflicting mutable access for the borrow's duration |
-| Create a mutable borrow | Suspends conflicting parent access for the borrow's duration |
-| End a subordinate borrow | Restores parent access when permitted |
+| Create a shared capability | Suspends conflicting mutable access for the capability's duration |
+| Create a mutable capability | Suspends conflicting parent access for the capability's duration |
+| End a subordinate capability | Restores parent access when permitted |
 | Move an origin using `move=` | Invalidates capabilities dependent on the moved origin |
 | Destroy an allocation or end its lifetime | Invalidates capabilities into that allocation |
 | Explicitly drop a capability | Ends that capability's availability |
@@ -362,7 +386,7 @@ These rules apply to the relevant origin and governed region. Independent fields
 
 Direct access to a source variable must obey the capabilities currently governing its memory.
 
-```text
+```rust
 var value = 10
 
 mut m = value
@@ -373,13 +397,13 @@ use(m)     // Valid while m retains exclusive access.
 
 A conflicting direct access is rejected rather than being treated as an implicit revocation mechanism.
 
-After the mutable borrow ends, the source may become accessible again, provided the underlying value remains alive and no other conflicting capability exists.
+After the mutable capability ends, the source may become accessible again, provided the underlying value remains alive and no other conflicting capability exists.
 
 ## 6.3. Collection and Subregion Invalidation
 
 A subordinate capability depends on the validity of its parent and the continued existence of its governed region.
 
-```text
+```rust
 var col = [1, 2, 3, 4]
 
 mut m = col
@@ -395,7 +419,7 @@ Operations that may relocate collection storage, such as reallocation, must resp
 
 Function parameter modes express access rights and participate in static capability checking.
 
-```text
+```rust
 fn inspect(ref value: i32) {
     // Shared read access.
 }
@@ -413,7 +437,7 @@ Passing a capability to a function must not silently create an independent confl
 
 A function call may receive a temporary reborrow of an existing capability.
 
-```text
+```rust
 fn modify(mut value: i32) {
     value += 1
 }
@@ -431,7 +455,7 @@ The intended behavior is:
 
 1. Each call receives temporary mutable access derived from `m`.
 2. The function may modify the governed value within its permitted access rights.
-3. The temporary parameter borrow ends when the call's borrow requirements permit.
+3. The temporary parameter capability ends when the call's capability requirements permit.
 4. The caller's capability becomes usable again if it remains valid.
 
 This behavior allows capabilities to be composed through functions without transferring ownership unnecessarily.
@@ -442,7 +466,7 @@ The exact parameter syntax and inference rules must distinguish a reborrow from 
 
 Different parameter names do not imply different memory regions.
 
-```text
+```rust
 fn process(mut a: i32, mut b: i32) {
     // The compiler must establish that the accesses are compatible.
 }
@@ -458,7 +482,7 @@ Function signatures must expose the origin and region relationships needed for s
 
 A function returning a capability must declare the origin from which the returned capability may derive.
 
-```text
+```rust
 fn return_mut(mut a: i32) -> mut'i32(a) {
     return a
 }
@@ -496,7 +520,7 @@ For example, copying an integer into a new variable creates a separate integer v
 
 A move transfers a value according to Tolza's ownership rules.
 
-```text
+```rust
 var source = SomeValue
 var destination = move=source
 ```
@@ -529,7 +553,7 @@ Consequently, safe capability guarantees require a clear boundary between ordina
 
 An unsafe raw pointer write may modify memory governed by a capability without going through that capability.
 
-```text
+```rust
 var value = 10
 mut m = value
 
@@ -555,7 +579,7 @@ A raw pointer stored inside a structure governed by `mut` remains a raw pointer.
 
 The containing capability governs the structure's own region. It does not automatically govern the allocation reachable through the raw pointer.
 
-```text
+```rust
 facet Node {
     value: i32 = 0,
     next: ptr'Node
@@ -599,7 +623,7 @@ Incorrect aliasing metadata may permit LLVM to generate code whose behavior diff
 
 Tolza's memory model is based on the following invariants:
 
-1. Pointers provide memory addressing; capabilities provide tracked access rights.
+1. Pointers provide memory addressing ; capabilities provide tracked access rights.
 2. Ownership, provenance, and access rights are distinct concepts.
 3. A `ref` capability provides shared read access to its governed region.
 4. A `mut` capability provides exclusive read/write access to its governed region.

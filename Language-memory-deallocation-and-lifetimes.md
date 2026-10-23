@@ -1,4 +1,4 @@
-You can deallocate memory with the deletion operator `del`
+You can deallocate memory with the deletion operator `del` or `drop`
 
 # 1. Automatic Deallocation
 
@@ -6,7 +6,7 @@ Memory allocated by a pointer creation is automatically deallocated when its dec
 
 An allocation is considered **escaped** only when its pointer is moved (`move=`) outside its declaration scope, for example into a global variable, function move argument or a function's return value. Copying a pointer does not constitute an escape.
 
-```text
+```rust
 fn example() {
   var p = new ptr'T()
   mut m = new ptr'T()
@@ -24,7 +24,7 @@ Moving a pointer outside its declaration scope does not extend the lifetime of t
 
 A pointer created from a `ref` or `mut` is bound to its declaration scope. If it is not moved outside that scope, the pointer is destroyed when the scope ends.
 
-```text
+```rust
 fn example() {
   var p = new ptr'T()
   mut m = p
@@ -44,7 +44,7 @@ This rule applies equally to stack-allocated and heap-allocated memory.
 
 # 4. Escaped Pointers
 **escaped from return**
-```
+```rust
 fn make_pretty_ptr(ref some_data: T) {
   var p = new ptr'T(some_data)
   return p // pointer p escaped

@@ -1,35 +1,57 @@
-> Use `enum` keyword to declare a enumerator
+Enumerators are discrimated unions.
 
-rust like enum (typed):
+Use `enum` keyword to declare a enumerator
+
+**EBNF**
+```ebnf
+enum = "enum", name, "{",
+  elem_list,
+"}", [";"];
+elem_list = elem, {",", elem}, ",";
+elem = [mode], name, [":", type];
+mode = "val" | "ref" | "mut";
 ```
+**e.g.**
+```rust
 enum EInteractIssue {
   val ItemPickUp: (Item, isize),
   val Damage: isize,
   val EarnCoins: isize
-  val None,
+  None,
 }
 ```
->Note: for untyped enum prefer the `flag` to keep performances
 
-Enum usage
-| type | syntax |
-|-|-|
-| access to a C like element | `EName::elem1` |
-| access to a typed element | `EName::elem1` or `value as EName::elem1` |
+A untyped enum element must not have mode keyword. 
 
+>Note: for a true untyped enum, prefer the `flag` bultin type
 
-# Match Enumerator
-enums are linked to the match mechanism
+>For more information about `flag`, check (flag)[Language-flag]
+
+# Instance usage
+
+To create a new instance of enum, use the new instruction:
+```rust
+var my_enum = new EInteractIssue::Damage(10)
 ```
-enum Optional<T> {
-  val Some: T,
-  val None,
+To access at enum instance, the type resolution is mandatory
+
+# check by bind cast  
+```rust
+if mut damage as EInteractIssue::Damage in my_enum {
+  damage += 1
 }
+elif mut coins as EInteractIssue::EarnCoins in my_enum ? coins > 0 {
+  coins -= 1
+}
+...
+```
 
-let result = 10.0 as Optional // type Optional<f32>
-
-match result {
-  ref i as Some => println("{i}")
-  None => println("Failure")
+# check bu match
+match control flow is designed to be operational on enumerators
+```rust
+match my_enum {
+  mut damage as EInteraction::Damage => damage += 1
+  mut coins as EInteraction::EarnCoins ? coins > 0 => coins -= 1
+  _ => {}
 }
 ```

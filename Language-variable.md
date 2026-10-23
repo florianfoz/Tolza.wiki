@@ -1,26 +1,31 @@
-Variables are statically typed or type inferred
+Variables are statically typed or type inferred.
 
-A variable always must be declared with a value before any read
+**EBNF**
+```ebnf
+variable = kind, name, (variable_typed | variable_inferred) ;
+variable_typed = (":", type), ["=", expression] ;
+variable_inferred = "=", expression ;
+kind = "var" | "val" | "const" ;
+```
 
-| type | syntax |
-|-|-|
-| mutable typed | `var name: T` |
-| mutable typed setted | `var name: T = ...` |
-| mutable inferred setted | `var name = ...` |
-| immutable typed | `let name: T = ...` |
-| immutable inferred | `let name = ...` |
-| compiletime typed | `const name: T = ...` |
-| compiletime inferred | `const name = ...` |
+# variable kind
+
+There three variable kind:
+- `var` mutable variable
+- `val` immutable variable (named value)
+- `const` compile time evaluated variable
+
 
 # Assignation
 variables are managed by a explicit move mode and capacity assignation
 the default affectation `=` is a move semantic except for primitives who are a copy (performance reason)
-> See Capabilities
+
+> For more information about `capability`, check [memory and capability](Language-memory-and-capability)
 
 | assignation mode | syntax | note |
 |-|-|-|
-| Copy | `lhs copy= rhs`    | For complex types: check for a copy method. For primitives: copy |
-| Clone | `lhs clone= rhs`     | For complex types: check for a clone method. For primitives: copy |
+| Copy | `lhs copy= rhs`    | For complex types, check for a copy method. For primitives: copy |
+| Clone | `lhs clone= rhs`     | For complex types, check for a clone method. For primitives: copy |
 | Move | `lhs move= rhs` or `lhs = rhs`   | Revokes all previous capabilities (ref + mut) see explicit Capabilities |
 
 # Operation Assignation

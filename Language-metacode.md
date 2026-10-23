@@ -16,7 +16,7 @@ Meta statements are bultin macro designed to modify the ast from compilation tim
 
 > condition can be a defined macro
 
-> for index/item interpolation : use string like interpolation `${i}` next to the identifier to parse with e.g. `fn myfunction_${T}(); var _local_${T}_result = ...`
+> for index/item interpolation : use string like interpolation `${i}` next to the identifier to parse with e.g. `fn myfunction_${T}() ; var _local_${T}_result = ...`
 
 # meta expression as reflection
 Meta expressions are defined at compilation time, consider as reflection
@@ -55,8 +55,8 @@ fn function<T>(a: T) -> i32 {...}
 Explanation: 
 - The function will only be generic and not exported and not promise const because an new line without `#` separate them
 
-e.g.
-```
+**e.g.**
+```rust
 # const
 fn functionOnThreads() {}
 
@@ -71,7 +71,7 @@ fn sum() {}
 ```
 
 Cumulative metacode can be in a unique line:
-```
+```rust
 # const # extern
 fn sum() {}
 ```
@@ -92,8 +92,8 @@ It's possible to filter metacode parent/child scoping with:
 
 > Note: Scopes are not interdependent, an exclusion of an specific scope disable only the named scope, the superiors or inferiors scopes will not be impacted.
 
-e.g.
-```
+**e.g.**
+```rust
 #if os == windows or os == linux {
 
 # async

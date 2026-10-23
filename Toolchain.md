@@ -18,7 +18,7 @@ The source tree defines the following command modules:
  - **`package`** — Handles package operations.
  - **`workspace`** — Handles workspace-related operations.  The exact behavior, available options, and maturity of each command depend on its implementation.
 # Source Structure
-```text
+```bash
 toolchain/ 
 └── src/
     ├── cli_wrapper.cpp

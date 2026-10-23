@@ -1,12 +1,17 @@
-Bindgen is external binds auto generated scripts when a user use `import bind::<lang>::<lib> as <alias>`
+Bindgen is external binds auto generated scripts when a user use a bind import.
+
+**EBNF**
+```ebnf
+import = "bind", "::", lang, "::", lib, "as", alias ;
+```
 
 The bindgen will store the importations of the external lib and generate all the wrapper needed when the user use the external lib in his script
 
 user script: 
-```
+```rust
 // form_messages.tlz
 
-import ext: C::stdio
+import bind::C::stdio
 
 fn speak(s: str) {
   C::printf(s)
@@ -14,8 +19,8 @@ fn speak(s: str) {
 ```
 
 bindgen script:
-```
-// file: bindings/C/stdio.tlzbind
+```rust
+// file: project/build/**/C/stdio.tlz
 
 export {
 extern "C" {

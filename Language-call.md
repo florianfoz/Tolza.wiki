@@ -1,83 +1,125 @@
 The language supports two function call conventions: the **C convention**, which uses parentheses, and the **idiomatic convention**, which emphasizes linear execution flow.
 
 | Convention | Syntax | Example |
-|---|---|---|
+|-|-|-|
 | C | `<callee>(<arguments>)` | `add(a, b)` |
-| Idiomatic | `call <callee> <arguments>;` | `call add a b;` |
+| Idiomatic | `call <callee> <arguments>;` | `call add a b ;` |
 
 # C Convention and Hybrid Calls
 
 The C convention uses parentheses to delimit arguments. It is required for nested calls within an expression.
 
-```c
-add(a, b);
-add(foo(10), b);
-````
-
+**EBNF**
+```ebnf
+c_call = name, "(", args, ")";
+args = {arg, [",", arg]} ;
+arg = expression | named_arg ;
+named_arg = ".", param_name, ":", expression ;
+```
+**e.g.**
+```rust
+add(a, b) ;
+add(foo(10), b) ;
+```
 The two conventions can be combined. An idiomatic call may contain a nested C-style call:
 
-```
-call add foo(10) b;
+**e.g.**
+```rust
+call add foo(10) b ;
 ```
 
 Equivalent C expression:
 
-```
-add(foo(10), b);
+**e.g.**
+```rust
+add(foo(10), b) ;
 ```
 
 Unparenthesized nested calls are not allowed. To express sequential operations without nesting, use a pipeline instead.
 
-```
-call add foo 10; b;  // Invalid
-call add foo(10) b;  // Valid: hybrid call
-call foo 10 | add b; // Valid: pipeline
+**e.g.**
+```rust
+call add foo 10; b ;  // Invalid
+call add foo(10) b ;  // Valid: hybrid call
+call foo 10 | add b ; // Valid: pipeline
 ```
 
 # Named Arguments
 
-Named arguments use the syntax `.param_name=value` and must appear after all positional arguments.
+Named arguments use the syntax `named_arg = ".", param_name, ":", expression ;` and must appear after all positional arguments.
 
-```
-fn connect(host: string, port: u16 = 443, timeout: u32 = 5000);
+**e.g.**
+```rust
+fn connect(host: string, port: u16 = 443, timeout: u32 = 5000) ;
 
-call connect "example.com";
-call connect "example.com" 8080 .timeout=1000;
-call connect "example.com" .timeout=1000;
+connect("example.com") ;
+connect("example.com", 8080, .timeout=1000) ;
+connect("example.com", .timeout=1000) ;        
 ```
 
 Parameters with default values can be supplied positionally or by name. A parameter cannot receive multiple values in the same call.
 
 # Idiomatic Convention and Pipelines
 
-The idiomatic convention begins with `call` and ends with `;`. The pipe operator (`|`) passes the preceding call's return value to the next call as its first argument by default.
+The idiomatic convention begins with `call` and ends with `;`.
 
-```
-call foo a
-    | add b;
-```
+## Idiomatic call
 
+**EBNF**
+```ebnf
+calling = "call", name, args, ";";
+args = {arg} ;
+arg = expression | named_arg ;
+named_arg = ".", param_name, ":", expression ;
+```
+**e.g.**
+```rust
+call add a b ;
+```
 Equivalent C expression:
+**e.g.**
+```rust
+add(a, b)
+```
 
-```
-add(foo(a), b);
-```
+## Pipeline call
+
+The pipe operator (`|`) passes the preceding call's return value to the next call as its first argument by default.
 
 The `call` keyword is unnecessary after the first pipeline stage because `|` already establishes the call context.
+
+**EBNF**
+```ebnf
+pipe = precedent_expr, "|", name, args ;
+```
+
+**e.g.**
+```rust
+call foo a
+   | add b ;
+```
+Equivalent C expression:
+**e.g.**
+```rust
+add(foo(a), b)
+```
+
+> Hint: The pipeline syntax shows the order of calls left to right, unlike C calls
+
 
 ## The `last` Keyword
 
 Use `last` to specify a different argument position for the preceding call's result.
 
-```
+**e.g.**
+```rust
 call foo b
-    | remove a last;
+   | rem a last ;
 ```
-
 Equivalent C expression:
-
-```
-remove(a, foo(b));
+**e.g.**
+```rust
+rem(a, foo(b)) ;
 ```
 
 Rules:
@@ -89,22 +131,22 @@ Rules:
 
 ## Complete Example
 
-```
+```rust
 call math::subtract 20 5
-    | math::multiply 2 last
-    | math::add 10
-    | console::print;
+   | math::multiply 2 last
+   | math::add 10
+   | console::print ;
 ```
 
 Equivalent C expression:
 
-```
+```rust
 console::print(
     math::add(
         math::multiply(2, math::subtract(20, 5)),
         10
     )
-);
+) ;
 ```
 
 Execution proceeds from left to right: `subtract` returns `15`, `multiply` returns `30`, `add` returns `40`, and `print` receives `40`.
@@ -113,7 +155,7 @@ Execution proceeds from left to right: `subtract` returns `15`, `multiply` retur
 
 The language uses a universal namespace: all named symbols share one namespace within a given scope, regardless of category. Variables, functions, constants, and types therefore cannot have the same name in the same scope.
 
-```
+```rust
 fn foo(x: s32) -> s32 {
     return x + 1;
 }
@@ -127,5 +169,5 @@ This rule simplifies name resolution. Argument boundaries remain governed by the
 
 - Linear execution: pipelines follow the order in which operations execute.
 - Explicit nesting: parentheses delimit nested-call arguments.
-- Predictable binding: positional arguments follow parameter order; named arguments identify parameters explicitly.
+- Predictable binding: positional arguments follow parameter order ; named arguments identify parameters explicitly.
 - Universal naming: symbol names cannot collide across categories within the same scope.

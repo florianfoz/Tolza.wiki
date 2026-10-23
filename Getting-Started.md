@@ -40,15 +40,15 @@ Install the `.exe` installer and **make sure to check**:
 ### I.B Install on Linux / UNIX
 
 **Debian-based**
-```
+```bash
 sudo apt install llvm-19 llvm-19-dev clang-19 clangd clang-tidy ninja-build cmake
 ```
 **Fedora-based**
-```
+```bash
 sudo dnf install llvm19 llvm19-devel clang19 clangd clang-tidy ninja-build cmake
 ```
 **Arch-based**
-```
+```bash
 sudo pacman -S llvm clang clangd clang-tidy ninja cmake
 ```
 
@@ -59,7 +59,7 @@ sudo pacman -S llvm clang clangd clang-tidy ninja cmake
 
 ### I.C Install on macOS (Homebrew)
 **brew-command**
-```
+```bash
 brew install llvm@19 clang@19 clangd clang-tidy ninja cmake 
 ```
 

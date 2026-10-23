@@ -16,11 +16,11 @@ check [dependencies](Getting-Started#install-dependencies)
 3 - install command
 
 install toolchain: 
-```
+```bash
 cd REPO_LOCATION/tolza/toolchain && cmake --preset release && cmake --install build/release
 ```
 
 install compiler:
-```
+```bash
 cd REPO_LOCATION/tolza/compiler && cmake --preset release && cmake --install build/release
 ```

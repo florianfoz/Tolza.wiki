@@ -1,28 +1,40 @@
-macro are AST transformers
+macro are AST transformers (metacode), so interpreted at compilation time
 
-syntax:
-```
-macro name(<params>) -> <target> {...}
+**EBNF**
+```ebnf
+macro = "macro", name, "(", params, ")", "->", target, "{", codeblock, "}";
+target = "fn" | "type" | "lam" | "var" | "let" | "gen" | "_";
 ```
 Explanation:
-Target permit to precise the object applied `fn|type|lam|var|let|gen|...`, `_` means any
+- Target permit to precise the object applied, `_` means any
+- params must be builtin type `ast`
+
+**e.g.**
+```rust
+macro pure_async() -> fn { 
+  quote {
+    #pure
+    #async
+  }
+  fn
+}`
+```
 
 If the target is not specified the macro is a inplace code constructor
 
 the target can be modified by some fields
-> e.g. `macro name() -> fn { fn.name fn.code fn.attributes ... }`
 
-macro e.g.
-```
-macro print(val: ast::Expression) {
-  quote { std::console::log(val) }
+examples:
+```rust
+macro print(expr: ast::Expression) {
+  quote { std::console::print(expr) }
 }
 
-macro error(val: ast::Expression) {
-  quote { std::console::error(val) }
+macro error(expr: ast::Expression) {
+  quote { std::console::error(expr) }
 }
 
-macro panic(val: ast::Expression) {
+macro panic(expr: ast::Expression) {
   ...
 }
 
@@ -50,11 +62,11 @@ macro log_async(timeout_: f32) -> fn {
 }
 
 #log_async(10)
-fn fonc_example() {};
+fn fonc_example() {} ;
 ```
 
 macros can be exported
-```
+```rust
 export {
   macro metacode_reused() -> fn {...}
 }

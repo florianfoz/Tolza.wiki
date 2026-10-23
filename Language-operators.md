@@ -1,18 +1,19 @@
 # Memory
-> See Memory section
 
 | memory | syntax | info |
 |-|-|-|
 | move           | `move=`, complex type default: `=` | assignation by move semantic
 | copy           | `copy=`, primitive default: `=` | assignation by copy method
-| drop           | `drop my_var` | revoke `ref`/`mut`
-| new            | `new ptr'T()` | memory allocation on heap
-| delete         | `del my_ptr` | free pointer
+| drop           | `drop my_var` | free pointer (and invalidate), or invalidate `ref`/`mut` or variable, not recommended.
+| new            | `new T()` | new instance, call type constructor 
+| new            | `new ptr'T()` | allocate memory on heap 
+| delete         | `del my_ptr` | free pointer (and invalidate), or invalidate `ref`/`mut` or variable, not recommended.
 | val of ptr     | `val'my_ptr` | get pointer value (return always optional -> None if ptr is None)
 | address of     | `addr'my_val` | get the memory address of value -> returns raw ptr'T of val type| 
 
+> For more information about `memory`, check (memory and capabilities)[Language-memory-and-capabilities]
+
 # Arithmetic
-> See SFM section
 
 | arithmetic | syntax | info |
 |-|-|-|
@@ -29,8 +30,9 @@
 | increment      | `++`         |                         |
 | decrement      | `--`         |                         |
 
+> For more information about `SFM`, check (structural facet model)[Language-structural-facet-model]
+
 # Comparison
-> See SFM section
 
 | comparison | syntax | info |
 |-|-|-|
@@ -44,7 +46,6 @@
 | not eq strictly| `!==`        | for string and float    |
 
 # Logical
-> See SFM section
 
 | logical | bitwise | syntax | syntax bitwise |
 |-|-|-|-|
@@ -56,7 +57,7 @@
 | xnor  | xnor.b  |`xnor` `!xor` | `b.xnor` `!b.xor` |
 
 # Binary
-> Only on `flag` and `b8`-`b128`
+> Designed to be used on `flag` and `b8`-`b128` types
 
 | binary | syntax | info |
 |-|-|-|
@@ -69,3 +70,16 @@
 | left rotate    | `b.rol` | rotate bits to the left |
 | right rotate   | `b.ror` | rotate bits to the right |
 
+> For more information about `flag`, check (flag)[Language-flag]
+
+# operation affectation
+
+handled for:
+- Arithmetic
+- Logical
+- Binary
+
+**EBNF**
+```ebnf
+affectation = operation, "=";
+```

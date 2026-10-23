@@ -1,28 +1,25 @@
-tuples are implicit they a deduced most of the time in `( ... )`
+Tuples are defined around parentheses for type definition and instance:
+**EBNF**
+```ebnf
+tuple = "(", (types | values), ")" ;
+types = type, [",", type] ;
+values = expression, [",", expression] ;
+```
 
 tuple cases:
-
 | name | syntax | info
 |-|-|-|
 | tuple type | `(T, U, ...)` | |
 | tuple instance | `(val1, val2, ...)` | |
-| named tuple type | `(name1: T, name2: U, ...)` | |
-| named tuple instance | `(name1= val1, name2= val2)` | |  
-| static access | `let first = a.0` | |
-| static access named | `let first = a.name` | |
-| dynamic access | `let first = a.get(k)` | |
-| function return | `fn name() -> (T, U, ...)` | tuple return |
-| function return | `fn name() -> (name1: T, name2: U, ...)` | named tuple return | 
-| unpack tuple from call | `var (a, b, c) = name()` | |
-| unpack tuple from variable | `var (a, _, c) = var_tuple` | |
+| static access | `let first = a\members[0]` | |
+| dynamic access | `let first = a\members[k]` | |
+| unpack tuple from call | `mut [a, b, c] in name()` | |
+| unpack tuple from variable | `mut [a, _, c] in var_tuple` | |
 
 # Tuple Cast
-Tuples and named tuples are the same for the compilator but need to de distinguished for users to makes proprer conversion.
-
-Conversions:
-
-| cast type | base | syntax | result | info |
-|-|-|-|-|-|
-| positional | `let t1 = (10, 2.0, "hello")` | `t2 = t1 as (2, 1, 0)` | `t2 = ("hello", 2.0, 10)` | in each position, set the new position by the index |
-| nomenclature | `let t1 = (a= 10, b= 2.0, c= "hello")` | `t2 = t1 as (c, b, a)` | `t2 = ("hello", 2.0, 10)` | in each position, set the new position by the field name | 
-
+There is no cast for tuples, but it's possible to create a pseudo casting with unpacking:
+```rust
+val my_tuple = (10, "test", 1.0f)
+move [a, b, c] in my_tuple // my_tuple is invalidate (explicit move binding)
+val my_new_tuple move= (c, b, a) // a, b, c are invalidate (explicit move affectation) 
+```

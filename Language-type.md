@@ -96,7 +96,7 @@ Placement e.g. (place possible: `@`)
 
 # Type Alias
 designed to reuse parametred type
-```
+```rust
 type <name>: <expression>
 ```
 
@@ -114,12 +114,12 @@ Capabilities on type are specified by the prefix `ref` or `mut`
 
 Capability type specifier is designed to refine the borrowings on complex types.
 
-Do not use to simulate a borrow on variable, param, field, ... 
+Do not use to simulate a capability on variable, param, field, ... 
 
-> The language use explicit borrow instruction on variables, params, fields etc...
+> The language use explicit capability instruction on variables, params, fields etc...
 
 **good use**
-```
+```rust
 var my_tuple: (mut s32, ref str, f64) = ...
 ```
 **good use**
@@ -130,19 +130,19 @@ fn update_players_stats(mut players: $[mut Players])
 ```
 
 **bad use**
-```
+```rust
 var origin = 10
-val m: mut i32 = origin // illegal pseudo borrow
-// use borrow instruction: mut m = origin
+val m: mut i32 = origin // illegal pseudo capability
+// use capability instruction: mut m = origin
 ```
 
 **bad use**
-```
+```rust
 facet my_facet {
   ID: s32
   data: mut PlayerData
 }
-// illegal pseudo borrow
-// use borrow field: mut data: PlayerData 
+// illegal pseudo capability
+// use capability field: mut data: PlayerData 
 ```
 

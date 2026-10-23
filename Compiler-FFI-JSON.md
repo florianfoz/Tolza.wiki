@@ -1,15 +1,15 @@
 **JSON convention** used to represent an **Abstract Syntax Tree (AST)** for FFI (Foreign Function Interface) bindings.  
 
-The JSON file contains all the necessary information to define **functions, types, structures, entities, enums, unions, flags, and aliases** exposed by an external library.
+The JSON file contains all the necessary information to define **functions, types, structures, forms, enums, unions, flags, and aliases** exposed by an external library.
 
-Each AST section is represented by a JSON object with specific fields, strictly defined to ensure reliable conversion into the corresponding Tolza structures (`functions`, `type`, `components`, `entities`, `globals`, `enums`, `unions`, `flags`, `typealiases`).
+Each AST section is represented by a JSON object with specific fields, strictly defined to ensure reliable conversion into the corresponding Tolza structures (`functions`, `type`, `facets`, `forms`, `globals`, `enums`, `unions`, `flags`, `typealiases`).
 
 # Key conventions
 - **Types** are described by objects containing the base type (`base_type`) and additional attributes such as pointer, array, const/volatile qualifiers, and atomicity.
 - **Imports** (`imports`) contain name, path, importation type.
 - **Functions** (`functions`) include the name, calling convention, prototype, and parameter names.
-- **Components** (`components`) contain fields and memory layout information.
-- **Entites** (`entities`) contain components.
+- **Facets** (`facets`) contain fields and memory layout information.
+- **Entites** (`forms`) contain facets.
 - **Flags** (`flags`) define his members and underlying types.
 - **Enums** (`enums`) define his members with members type list.
 - **Unions** (`unions`) define his members with member type. 
@@ -35,12 +35,12 @@ Binding script compilation:
 `EMBinder phase` ► `Lexing` ► `Preprocess` ► `Parsing` ► push to the main compilation pipeline...
 
 # JSON root file
-``` json
+```json
 {
   "bind": { <bind> },
   "functions": [ { <function> }, ... ],
-  "components": [ { <component> }, ... ],
-  "entities": [ { <entity> }, ... ],
+  "facets": [ { <component> }, ... ],
+  "forms": [ { <entity> }, ... ],
   "flags": [ { <flag> }, ... ],
   "enums": [ { <enum> }, ... ],
   "unions": [ { <union> }, ... ],
@@ -50,7 +50,7 @@ Binding script compilation:
 ```
 
 # Bind base
-``` json
+```json
 "bind": {
   "abi": "",
   "lang": "",
@@ -77,18 +77,18 @@ Binding script compilation:
 # Type
 `kind` must have one of this value: `primitive` `textual` `Tuple` `static_array` `ptr` `dynamic_array` `prototype` `identifier`
 
-`primitive` must have one of this value: `u0` `bool` `cune` `rune` `ssize` `s8` `s16` `s32` `s64` `s128` `usize` `u8` `u16` `u32` `u64` `u128` `bsize` `b8` `b16` `b32` `b64` `b128` `ptrdiff` `fsize` `f16` `f32` `f64` `f80` `f128` `dsize` `d32` `d64` `d128` `udsize` `ud32` `ud64` `ud128` `ptr` 
+`primitive` must have one of this value: `opaque` `u0` `bool` `cune` `rune` `ssize` `s8` `s16` `s32` `s64` `s128` `usize` `u8` `u16` `u32` `u64` `u128` `bsize` `b8` `b16` `b32` `b64` `b128` `ptrdiff` `fsize` `f16` `f32` `f64` `f80` `f128` `dsize` `d32` `d64` `d128` `udsize` `ud32` `ud64` `ud128` `ptr` 
 
-`decorator` must have some or nothing of this value: `const` `volatile` `optional` (concatenate with `,`)
+`decorator` must have some or nothing of this value: `const` `volatile` `optional` `restrict` (concatenate with `,`)
 
 `str_kind` must have one of this value: `c_str` `str` `rune` `cune` `text`
 
 `type_data` must be the type name or the type json structure 
 
-> if you have already define a named type by his declaration (`comp` `role` `entity` `flag` `enum` `union`), use directly `Identifier` type
+> if you have already define a named type by his declaration (`facet` `view` `form` `flag` `enum` `union`), use directly `Identifier` type
 
 ## base type
-``` json
+```json
 "type": {
   "kind": "my_kind",
   "decorator": "volatile,const",
@@ -96,38 +96,38 @@ Binding script compilation:
 }
 ```
 ## primitive type
-``` json
+```json
 "data": {
   "primitive": "bool"
 }
 ```
 ## Ptr type
-``` json
+```json
 "data": {
   "inner": { <type_data> }
 }
 ```
 ## Textual type
-``` json
+```json
 "data": {
   "kind": "str"
 }
 ```
 ## Static array type
-``` json
+```json
 "data": {
   "inner": { <type_data> }
 "size": 10
 }
 ```
 ## dynamic array type
-``` json
+```json
 "data": {
   "inner": { <type_data> }
 }
 ```
 ## Tuple type
-``` json
+```json
 "data": {
   "types": [
     { <type_data> }
@@ -137,7 +137,7 @@ Binding script compilation:
 ## Prototype type
 for params, check function section
 
-``` json
+```json
 "data": {
   "ret_type": { <type> },
   "is_variadic": false, 
@@ -145,9 +145,9 @@ for params, check function section
 }
 ```
 ## Identifier type
-``` json
+```json
 "data": {
-  "name": "my_role" 
+  "name": "my_view" 
 }
 ```
 
@@ -155,8 +155,8 @@ for params, check function section
 
 
 # Component
-``` json
-"components": [
+```json
+"facets": [
   "my_comp_name": {
     "fields": [
       <field>
@@ -177,10 +177,10 @@ for params, check function section
 ```
 
 # Entity
-``` json
-"entities": [
+```json
+"forms": [
   "my_entity_name": {
-    "components": [
+    "facets": [
       "my_component_name",
       ...
     ]
@@ -190,7 +190,7 @@ for params, check function section
 ```
 
 # Enum
-``` json
+```json
 "enums": [
   "my_enum_name": {
     "variants": [
@@ -199,11 +199,11 @@ for params, check function section
     ]
   },
   ...
-}
+]
 ```
 
 # Union
-``` json
+```json
 "unions": [
   "my_union_name": {
     "variants": [
@@ -212,11 +212,11 @@ for params, check function section
     ]
   },
   ...
-}
+]
 ```
 
 # Flag
-``` json
+```json
 "flags": [
   "my_flag_name": {
     "fields": [
@@ -224,15 +224,13 @@ for params, check function section
       ...
     ],
     "underlying_type": "<base_type>"
-    },
-    ...
   },
   ...
 ]
 ```
 
 # Global
-``` json
+```json
 "globals": [
   "my_global_name": {
     "type": { <type> },
@@ -243,7 +241,7 @@ for params, check function section
 ```
 
 # Typealias
-``` json
+```json
 "typealiases": [
   "my_typealias_name": {
     "type": { <type> }
@@ -258,7 +256,7 @@ for params, check function section
 `param_names` must have the same size as `prototype` parameter list
 
 
-``` json
+```json
 "functions": [
   "my_func_name": {
     "call_convention": "unknown",
@@ -273,7 +271,7 @@ for params, check function section
 ## Parameter
 `pass_mode` must have one string value: `copy` `ref` `mut` `move` `addr`
 
-``` json
+```json
 [
   {
     "pass_mode": "my_passmode",

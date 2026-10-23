@@ -1,19 +1,32 @@
-> use `lam` keyword to declare a lambda, considered as anonymous function
-```
-lam [<name>]['['<capture>']'][(<params>)] [-> <return_type>] { ... }
-```
+use `lam` keyword to declare a lambda, considered as anonymous function
 
-| type | syntax | utility |
-|-|-|-|
-| named lambda | `lam l_name[capture](parameters) -> return {...}` | for local logic reusable |
-| anonymous lambda | `lam [capture](parameters) -> return {...}` | for call argument typed as prototype |
-| pure lambda | `lam {...}` | for local return |
+**EBNF**
+```ebnf
+lambda = [name], [closure], ["(" params ")"], ["->" return_type], (("=>" instruction) | codeblock) ;
+```
 
 > same calling as function
 
-# Capture
-to capture variables in scopes
 
+# closure
+closure determine which variables captured to pass inside the codeblock
+
+**EBNF**
+```ebnf
+closure = "[", [mode], closure_list, "]";
+closure_list = closure_elem, {",", closure_elem}, [","];
+closure_elem = mode, name ;
+mode = "val" | "ref" | "mut" | "move";
+```
+
+
+## capture
+to capture variables in declaration scopes
+
+if a alone mode is declared (`[mode]`, `[mode, ...]`), the context will be captured with this mode, 
+it remain possible to specify explicit pass mode to variables `[..., mode name, ...]`
+
+e.g.
 | target | capture all | explicit capture |
 |-|-|-|
 | capture as mutable | `[mut]` | `[val, mut a, mut b]` |

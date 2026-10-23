@@ -1,12 +1,12 @@
 # Compiler Architecture
 
-The Tolza compiler is primarily written in C++. Its architecture is organized into specialized modules, using pooled storage, strongly typed identifiers, and dedicated mapping tables to manage compilation entities and semantic information.
+The Tolza compiler is primarily written in C++. Its architecture is organized into specialized modules, using pooled storage, strongly typed identifiers, and dedicated mapping tables to manage compilation forms and semantic information.
 
 # Architectural Principles
 
 **Pool-based storage and identifier-driven references**
 
-Compilation entities such as AST nodes, types, tokens, modules, and compilation units are managed through dedicated storage structures and identifiers. This reduces reliance on direct object ownership between subsystems and provides a consistent way to reference compiler entities.
+Compilation forms such as AST nodes, types, tokens, modules, and compilation units are managed through dedicated storage structures and identifiers. This reduces reliance on direct object ownership between subsystems and provides a consistent way to reference compiler forms.
 
 **Centralized semantic mappings**
 
@@ -41,7 +41,7 @@ The exact responsibilities and implementation status of individual stages may ev
 
 ## Directory Overview
 
-```text
+```bash
 compiler/src/
 ├── ast/        # Abstract syntax tree and node storage
 ├── codegen/    # Code generation, evaluation, and type lowering

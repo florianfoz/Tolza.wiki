@@ -1,50 +1,55 @@
 # If Elif Else
 control flow by condition
 
-| flow | syntax codeblock | syntax inline |
-|-|-|-|
-| if | `if <condition> { ... }` | `if <condition> => ...` |
-| elif | `elif <condition> { ... }` | `elif <condition> => ...` |
-| else | `else { ... }` | `else ...` |
+```ebnf
+flow = ("if", condition | "elif", condition | "else"), ("=>", instruction | codeblock) ;
+```
 
 ## binding condition
-you can declare a local [binding](language-binding) inside the condition:
+you can declare a local binding inside the condition:
+```ebnf
+cond_bind = ("if" | "elif"), bind, ["?", additive_condition], ("=>", instruction | codeblock) ;
 ```
-if/elif <mode> bind_name as <T> { ... }
+**e.g.**
+```rust
+if ref my_val as Some in result => print("val: ${my_val}")
 ```
 A additive condition is possible after the binding condition:
-```
-if/elif <mode> bind_name as <T>; <condition> {}
+```ebnf
+if ref my_val as Some in result ? my_val > 0 => print("val: ${my_val}")
 ```
 
-> Note: the capability binded must be respect the origin variable capability : check [Capabiliy](Language-Capability)
+> For more information about `binding`, check [Binding](Language-binding)
+
+Note: the capability binded must be respect the origin variable capability.
+
+> For more information about `capability`, check [Capabiliy](Language-Capability)
 
 ## Ternary if
-Ternary if is a control flow for value fields
+Ternary if is a control flow returnable:
+```ebnf
+ternary = expression, "if", condition, ("=>", instruction | codeblock), [("else", ("=>", instruction | codeblock)) | ternary];
 ```
-if <condition> => <true statement>
-if <condition> { }
-if <condition> => <true_statement> else <false_statement>
-if <condition> {} else {}
-```
+
+> Note: returnable can be a affectation, a return, a argument, ...
 
 # Match
 Match statement control flow for code logic by matching comparison on value. 
 
-Execution stop to the case executed. Or use metacode `# fallthrough`
-```
-match <value> {
-  // case states ...
-}
+Execution stop to the case executed. Or use metacode `# fallthrough`.
+
+```ebnf
+match = "match", expression_value, "{",
+  match_list,
+  [default_case],
+"}";
+match_list = match_case, {",", match_case}, ",";
+match_case = (literal | comparison | bind), "=>", (instruction | codeblock) ;
+default_case = "_", "=>", (instruction | codeblock), [","];
 ```
 
-## Case Statement
-Define inside match
-
-| statement case | syntax |
-|-|-|
-| codeblock | `<evaluator> => { ... }` |
-| inline | `<evaluator> => ...` |
+## Match Cases
+There is some cases to match the targered variable.
 
 e.g.
 | type | syntax |
@@ -53,48 +58,108 @@ e.g.
 | compare literal string | `"hello" =>` |
 | compare value | `_ > 100 =>` |
 | compare in range | `10..=30 =>` |
-| match [binding](language-binding) | `<mode> bind_name as <T> =>` |
-| match [binding](language-binding) and compare | `<mode> bind_name as <T>; bind_name > 10 =>` |
-| match on enum | `EEnum::Elem =>` |
+| match binding  | `ref bind_name as MyEnum::MyElem =>` |
+| match binding and compare | `ref bind_name as MyEnum::MyElem ? bind_name > 10 =>` |
+| match on untyped enum elem or flag | `EEnum::Elem =>` |
 | other case | `_ =>` | 
 
-# Loop
-Highlty not recommended
+Note: the `_` keyword is the placeholder of the targered variable, useful for comparison.
 
-| statement type | syntax |
-|-|-|
-| codeblock | `loop { ... }` |
-| inline | `loop => ...` |
+Warning: the `_` keyword alone before `=>` is simply the default case, not a placeholder logic. 
+
+> For more information about `binding`, check [Binding](Language-binding)
+
+
+# Loop
+Highlty not recommended.
+
+**EBNF**
+```ebnf
+loop = "loop", ("=>", instruction | codeblock) ;
+```
+
+> The loop must be ended by a no-return call, or a `break`, or a `return` instruction 
 
 # While
-| statement type | syntax |
-|-|-|
-| codeblock | `while <condition> { ... }` |
-| inline | `while <condition> => ...` |
+Better than loop.
+
+**EBNF**
+```ebnf
+while = "while", condition, ("=>", instruction | codeblock) ;
+```
+
+> The while covers `break` and `continue` instructions. 
+
 
 # Do-while Statement
-| statement type | syntax |
-|-|-|
-| codeblock | `do { ... } while <condition>;` |
-| inline | `do => ... while <condition>;` |
+A while executed before checking the condition.
+
+**EBNF**
+```ebnf
+do_while = "do", ("=>", instruction | codeblock), "while", condition, ";";
+```
+
+> Warning, the instruction ending `;` is mandatory after the condition, to avoid any ambiguity.
+
 
 # For Loop Statement
-For loop can be used on range, slice, collection and map
+For loop can be used on range, slice, collection, map, iterables...
 
-Syntax:
+**EBNF**
+```ebnf
+for = "for", ([idx_name, ","], bind | [idx_name, "in"], target) ; 
+```
+e.g. index
+```rust
+for i in 0..10 {...}
+```
+e.g. controlled loop
+```rust
+for 0..10 {...}
+```
+e.g. binding
+```rust
+for ref item in inventory {...}
+```
 
-| statement type | syntax | info |
-|-|-|-|
-| for index | `for <index> in <range> [step <constant>] { ... }` | can use `step` after `<range>` |
-| for [binding](language-binding) item | `for [index] <mode> bind_item in <slice/collection> { ... }` |  |
+> For more information about `binding`, check [Binding](Language-binding)
 
->Inline case: `for ... => <expression>`
+# Once Statement
+A once is executed only one time depending of his scope:
+- `function scope`: only one time on the first function call.
+- `loop scope`: one one time on the first iteration.
+
+**EBNF**
+```ebnf
+once = "once", ("=>", instruction | codeblock) ; 
+```
+
+> Note: do NOT consider this flow statement as a compile time statement such as a static variable.
 
 # Goto Statement
-The goto statement is scoped, you can use it without fear.
+The goto statement is scoped, jumps can't be realised outside a function scope, goto labels are unreacheable outside a goto jump, you can use it without fear `:)`.
 
-| state | syntax |
-|-|-|
-| go to and label | `goto name` |
-| label definition | `label name {...}` `label name => ...` |
+A goto label executed will resume the execution flow after the label definition.
+
+**EBNF**
+```ebnf
+goto = "goto", name ;
+goto_label = "label", name, ("=>", instruction | codeblock) ;
+```
+**e.g.**
+```rust
+fn safe_div(val a: ssize, val b: ssize) -> ssize? {
+  if (b == 0) goto div_zero
+
+  print("valid division terms")
+
+  label div_zero => return None
+
+  return a / b
+}
+```
+scenario 1: if b == 1, the goto jump is not realised, the goto label is never executed, the print will be called and the function will return a / b
+scenario 1: if b == 0, the goto jump is realised, the goto label is executed, the function will return None
+
+> Note: if the label div_zero dosen't have a return, the division return a / b will be executed after the goto jump
 

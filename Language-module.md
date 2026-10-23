@@ -4,6 +4,18 @@ There are two types of modules:
 - inline module: `mod <name> {...}`
 - file module: `my_script.tlz`
 
+**EBNF**
+```ebnf
+inline_module = "mod", name, "{", code, "}";
+```
+
+module access:
+```ebnf
+module_access = anchor, naming ;
+naming = name, {"::", name} ;
+anchor = "::" | "super" | "self"; 
+```
+
 # Access logic
 
 Access resolution order:
@@ -39,16 +51,16 @@ They are file scope by default.
 Modules names are in a different namespace of values and types.
 
 **Usage:**
-- namespace creation: `mod <name> {...}`
+- namespace creation: `mod name {...}`
 - namespace access: `My_Namespace::my_function`
 
 ## Access rules
 
-| access type         | definition                                                      | example                        | mode                 |
-|---------------------|-----------------------------------------------------------------|--------------------------------|----------------------|
-| vertical ascending  | parent module accessing child elements                          | `fn z() { a::x() }`            | explicit only        |
-| vertical descending | child accessing parent or sibling modules                       | `fn x() { b::z() }`            | explicit only |
-| horizontal          | sibling-to-sibling access (are in same module)                  | `fn x() { y() }`               | explicit or relative |
+| access type | definition | example | mode |
+|-|-|-|-|
+| vertical ascending | parent module accessing child elements | `fn z() { a::x() }` | explicit only        |
+| vertical descending | child accessing parent or sibling modules | `fn x() { b::z() }` | explicit only |
+| horizontal | sibling-to-sibling access (are in same module) | `fn x() { y() }` | explicit or relative |
 
 Unqualified identifiers are resolved only within:
 1. lexical scope
@@ -68,11 +80,11 @@ They MUST NOT resolve to parent, sibling, or cross-file modules implicitly.
 ## Module alias
 
 You can simplify module access:
-```
+```rust
 mod fs = core::filerule
 ```
 **Usage:**
-```
+```rust
 fs::path
 ```
 
@@ -87,8 +99,9 @@ Only exported file members are cross-file scope.
 ## Export file
 
 To expose a file module, define a unique export scope:
-```
-export { ... }
+**EBNF**
+```ebnf
+export = "export", "{", code, "}";
 ```
 This is the file interface.
 
@@ -100,8 +113,11 @@ This is the file interface.
 ## Import file
 
 To use other file code you must indicate explicitly a importation:
-```
-import <path> [as <alias>]
+**EBNF**
+```ebnf
+import = "import", [source, "::"], module_access, [items], ["as", alias];
+items = "::", "{", name, {",", name}, "}";
+source = "std" | "src" | "pkg" | "bind";
 ```
 It will make a shortcut to the last identifier(s) (or alias) in the current scope 
 
@@ -124,16 +140,16 @@ special path prefix:
 
 **Examples:**
 Import module
-```
-import std::math::scientific
+```rust
+import std::math::scientific as sci
 
 fn sin() {
-  return scientific::sin(10)
+  return sci::sin(10)
 }
 ```
 
 Import items
-```
+```rust
 import std::math::{ foo, cos, sin }
 import std::math::scientific::{ foo, cos, sin } as { sfoo, scos, ssin }
 import std::random::linear_rand as lrand
@@ -153,9 +169,11 @@ depending on parent module structure
 
 ## Export imported file
 
-To expose an imported module, use:
-```
-reexport <path> [as <alias>]
+To expose an imported module.
+
+**EBNF**
+```ebnf
+reexport = "reexport", [source, "::"], module_access, ["as", alias];
 ```
 
 > Trick: it's like a export import of module
