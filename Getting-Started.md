@@ -54,7 +54,8 @@ sudo pacman -S llvm clang clangd clang-tidy ninja cmake
 
 > Arch Linux provides a single system-wide LLVM version
 
-> Note: If LLVM 19 is not available in your distribution repositories, install it from the official LLVM releases.  
+> Note: If LLVM 19 is not available in your distribution repositories, install it from the official LLVM releases.
+
 > Using a newer version may work, but the code **must remain compatible with LLVM 19**.
 
 ### I.C Install on macOS (Homebrew)

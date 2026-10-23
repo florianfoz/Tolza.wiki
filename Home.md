@@ -55,7 +55,8 @@ This project uses the following open-source libraries:
 - https://github.com/CLIUtils/CLI11 - for CLI commands.
 
 
-> Thanks to the authors for their excellent open-source work!</br>
+> Thanks to the authors for their excellent open-source work!
+
 > header-only, no installation required
 
 # License

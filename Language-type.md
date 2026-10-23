@@ -57,11 +57,17 @@ Literal reading mode
 # Complex
 
 > For more information about `enumerator`, check [enumerator](Language-enumerator)
+
 > For more information about `flag`, check [flag](Language-flag)
+
 > For more information about `union`, check [union](Language-union)
+
 > For more information about `generic`, check [generic](Language-generic)
+
 > For more information about `facet`, check [facet](Language-facet)
+
 > For more information about `view`, check [view](Language-view)
+
 > For more information about `form`, check [form](Language-form)
 
 ## Implicit Cast

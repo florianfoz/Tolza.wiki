@@ -6,7 +6,9 @@ An form is defined by composition ; facets exist only within the form, and rules
 - rule is a behaviour who contains block of statement according to facet combinaison
 
 > For more information about `facet`, check [facet](Language-sfm-facet)
+
 > For more information about `form`, check [form](Language-sfm-form)
+
 > For more information about `rule`, check [rule](Language-sfm-rule)
 
 # SFM in Function Parameters

@@ -108,7 +108,9 @@ Raw pointers may alias other pointers and capabilities. Consequently, unsafe ope
 Capabilities provide controlled access to an existing value or memory region.
 
 > Tips: if you are new: Consider a capability as an access authorisation (write, read) that can be revoked based on the most recent use, or which generates sub-authorisations (sub-capabilities).
+
 > Tips: if you are from Rust: Consider capabilities as simplified borrow.
+
 > Tips: if you are from C/C++: Consider capabilities as special pointers with access and aliasing protection.
 
 Tolza defines two primary capability modes:
