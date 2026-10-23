@@ -7,6 +7,11 @@ types = type, [",", type], [","] ;
 values = expression, [",", expression], [","] ;
 mode = "ref" | "mut" ;
 ```
+e.g.
+```rust
+val my_tuple = (5, 1.0f, "test")
+val explicit_tuple: (ssize, f32, str)
+```
 
 tuple cases:
 | name | syntax | info

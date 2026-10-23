@@ -5,7 +5,7 @@ Entites have a static composition of facets who define his behaviour for rules a
 **EBNF**
 ```ebnf
 form = "form", name, [generic], "{", facets, "}";
-facets = facet, {",", facet}, ",";
+facets = facet, {[","], facet}, [","];
 facet = "use", facet_name, [generic], ["=", literal_facet]; 
 ```
 **e.g.**
