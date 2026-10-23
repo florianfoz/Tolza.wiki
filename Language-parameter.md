@@ -34,7 +34,7 @@ There is 6 pass modes:
 
 ## variable and capability effect on pass mode
 | mode | `var` variable | `val` variable | `const` variable | ref capability | mut capability
-|-|-|-|-|
+|-|-|-|-|-|-|
 | `ref` | `ref` capability | `ref` capability  | `ref` capability | sub `ref` capability | ILLEGAL 
 | `mut` | `mut` capability | ILLEGAL | ILLEGAL | ILLEGAL | sub `mut` capability 
 | `val` | copy | copy | copy | copy | copy
