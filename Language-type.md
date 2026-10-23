@@ -96,7 +96,7 @@ no memory loss allowed
 
 
 # Type Modifier
-There is 6 main type modifiers:
+There is three main type modifiers:
 | modifier | syntax | info
 |-|-|-|
 | constant | `$` | cannot be modified, force readonly on mutable variables `val`, and on `mut` capability field, param, binding, |
