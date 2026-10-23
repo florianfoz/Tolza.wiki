@@ -99,7 +99,7 @@ no memory loss allowed
 There is 6 main type modifiers:
 | modifier | syntax | info
 |-|-|-|
-| constant | `$` | cannot be modified, convert `mut` capability field, param, binding, as `ref` capability |
+| constant | `$` | cannot be modified, force readonly on mutable variables `val`, and on `mut` capability field, param, binding, |
 | optional | `?` | builtin enum (Some, None) |
 | volatile | `!` | value can be modified by the hardware, avoid optimization | 
 
