@@ -2,8 +2,8 @@ parameters are managed by a pass mode and a type base
 
 **EBNF**
 ```ebnf
-parameter = mode, name, ":", type, ["=", default_expr];
-mode = "val" | "ref" | "mut" | "move" | "addr";
+parameter = mode, name, ":", type, ["=", default_expr] ;
+mode = "val" | "ref" | "mut" | "move" | "addr" | "const" ;
 ```
 
 > default parameters always ordered at the end
