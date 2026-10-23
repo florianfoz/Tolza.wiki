@@ -166,6 +166,37 @@ The exclusivity guarantee applies to the region governed by the capability, not 
 
 Creating a mutable capability over a region requires that the compiler establish the required exclusivity.
 
+### 3.2.1. Mutable capability on type constant
+
+A type marked constant with the modifier `$` forbid any modification of the concerned type.
+
+This is a exception of the mutable capabiliy governed region.
+
+**How a mutable field/param/variable manage a constant type ?**
+
+Assume a constant complex type with his inner type modifiable : `$[Item; _]`
+- The list can't be modified on his size and capacity, but items seems to be mutables.
+
+Assume a function with a parameter of the same type : `fn get_item(mut items: $[Item; _], ref name: str) -> Item(items)?`
+- `get_item` take a list of items and a name to find the item, the result is optional item with the same borrow as the items parameter.
+- `items` parameter pass by mutation, but the mutation can only be on inner type Item, because the list is marked constant `$`
+
+The parameter type `$[Item; _]` is a mutability exception:
+- The parameter stay mutable by default (by the passmode) on all non constant types
+- The list is constant `$`, so the list is not mutable, the list is considered like a partial `mut` with the read access only.
+- The inner type Item stay mutable thanks to the passmode `mut`.
+
+**Why the constant list is not considered as a reference ?**
+- Because consider the list as reference will be a capability violation for the mutable Item.
+- A reference capability (the list) cannot permit a mutable sub capability (Item).
+ 
+**Why not pass the parameter as reference `ref` directly ?**
+- Because the list and all types (const marked or not), they will be a reference.
+- All types (list and Item) cannot be modified.
+
+> Tips: consider the const modifier `$` as a write prohibition on mutable capability.
+
+
 ## 3.3. Capability Creation
 
 A capability is created through an operation that establishes both its access rights and its relationship to the underlying memory.

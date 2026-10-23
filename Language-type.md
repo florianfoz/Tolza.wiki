@@ -93,9 +93,11 @@ no memory loss allowed
 There is 6 main type modifiers:
 | modifier | syntax | info
 |-|-|-|
-| constant | `$` | cannot be modified |
-| optional | `?` | Some or None |
+| constant | `$` | cannot be modified, convert `mut` capability field, param, binding, as `ref` capability |
+| optional | `?` | builtin enum (Some, None) |
 | volatile | `!` | value can be modified by the hardware, avoid optimization | 
+
+> For more information about `capability`, check [memory and capability](Language-memory-and-capability)
 
 **EBNF**
 ```ebnf
@@ -132,42 +134,3 @@ typealias = "type", name, "=", type ;
 | static cast | `as` | always successful |
 | safe cast | `as?` | optional return `T?` |
 | reinterpret cast | `as!` | getelementptr on speficied type 
-
-
-# Capability specifier
-Capabilities on type are specified by the prefix `ref` or `mut`
-
-Capability type specifier is designed to refine the borrowings on complex types.
-
-Do not use to simulate a capability on variable, param, field, ... 
-
-> The language use explicit capability instruction on variables, params, fields etc...
-
-**good use**
-```rust
-var my_tuple: (mut s32, ref str, f64) = ...
-```
-**good use**
-```rust
-// constant list (do not change the list) of mutable items 
-// param passmode set to mutable because items are mutable but the list stay constant
-fn update_players_stats(mut players: $[mut Players]) 
-```
-
-**bad use**
-```rust
-var origin = 10
-val m: mut s32 = origin // illegal pseudo capability
-// use capability instruction: mut m = origin
-```
-
-**bad use**
-```rust
-facet my_facet {
-  val ID: s32
-  val data: mut PlayerData
-}
-// illegal pseudo capability
-// use capability field: mut data: PlayerData 
-```
-

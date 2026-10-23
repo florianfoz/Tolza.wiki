@@ -3,8 +3,7 @@ Tuples are defined around parentheses for type definition and instance:
 **EBNF**
 ```ebnf
 tuple = "(", (types | values), ")" ;
-types = t_type, [",", t_type], [","] ;
-t_type = [mode], type ;
+types = type, [",", type], [","] ;
 values = expression, [",", expression], [","] ;
 mode = "ref" | "mut" ;
 ```
@@ -26,3 +25,5 @@ val my_tuple = (10, "test", 1.0f)
 move [a, b, c] in my_tuple // my_tuple is invalidate (explicit move binding)
 val my_new_tuple move= (c, b, a) // a, b, c are invalidate (explicit move affectation) 
 ```
+
+> Note: here move is marked explicitly, but the language moves by default even if is marked `val`.
