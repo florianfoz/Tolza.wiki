@@ -116,7 +116,7 @@ Capabilities provide controlled access to an existing value or memory region.
 Tolza defines two primary capability modes:
 
 | Capability | Access rights
-|-|-|-|
+|-|-|
 | `ref` | Shared read access
 | `mut` | Exclusive read/write access
 
