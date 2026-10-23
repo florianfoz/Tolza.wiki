@@ -3,7 +3,7 @@
 ## [Contributing](Contributing)
 - [Getting Started](Getting-Started)
 - [Template Pull Request](https://github.com/florianfoz/Tolza/blob/main/docs/Contributing-PR-Template.md)
-- [Template RFC](https://github.com/florianfoz/Tolza/blob/main/docs/Contributing-RFC-Template.md)
+- [Template Design Proposal (RFC)](https://github.com/florianfoz/Tolza/blob/main/docs/Contributing-RFC-Template.md)
 - [Template Philosophical](https://github.com/florianfoz/Tolza/blob/main/docs/Contributing-Philo-Template.md)
 ## [Compiler](Compiler)
 ## [Toolchain](Toolchain)

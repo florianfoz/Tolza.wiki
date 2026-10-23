@@ -77,7 +77,8 @@ fn sum() {}
 ```
 
 ## macro
-see [macro.md](/docs/wiki/macro.md)
+
+> For more information about `macro`, check [macro](Language-macro)
 
 # Scoped Metacode
 The replication of the metacode is permitted by:

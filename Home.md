@@ -23,11 +23,11 @@ This wiki covers three main areas:
 
 ## Repository structure
 
-- [Manifest](/MANIFEST.md) - Language design and core concepts
-- [Compiler](/compiler) - Compiler implementation
-- [Toolchain](/toolchain) - Compiler toolchain 
-- [Common](/common) - Some shared features between the compiler and the toolchain
-- [Utils](/bash_utils) - Development tools
+- [Manifest](https://github.com/florianfoz/Tolza/blob/main/MANIFEST.md) - Language design and core concepts
+- [Compiler](https://github.com/florianfoz/Tolza/blob/main/compiler) - Compiler implementation
+- [Toolchain](https://github.com/florianfoz/Tolza/blob/main/toolchain) - Compiler toolchain 
+- [Common](https://github.com/florianfoz/Tolza/blob/main/common) - Some shared features between the compiler and the toolchain
+- [Utils](https://github.com/florianfoz/Tolza/blob/main/bash_utils) - Development tools
 
 
 ## Copiler Status

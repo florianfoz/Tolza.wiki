@@ -107,10 +107,10 @@ Any pull request must be made with some minimal requirements:
 - No undefined behavior under the C++23 standard.
 - No memory leak
 - No unformatted code (use `.clang-format` by running the bash script `format-all.sh`)
-- No syntax and/or behaviour innovations without a ![RFC template](RFC_TEMPLATE.md) to explain and justify the innovation
+- No syntax and/or behaviour innovations without a [Design Proposal (RFC)](https://github.com/florianfoz/Tolza/blob/main/docs/Contributing-RFC-Template.md) to explain and justify the innovation
 - No mixed pull request: one pull request for one concept/innovation/domains, excepts necessary multi coverage
 - English only comments (or french with english version)
-- No pull request without a ![pull request template](PULL_REQUEST_TEMPLATE.md) to explain your pull request
+- No pull request without a [pull request template](https://github.com/florianfoz/Tolza/blob/main/docs/Contributing-PR-Template.md) to explain your pull request
 
 ## Code design
 - No reinterpret_cast without a strong justification

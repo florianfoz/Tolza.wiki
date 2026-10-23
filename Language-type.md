@@ -18,7 +18,8 @@
 | function prototype | `fn() -> ()` | `fn(i32, i32) -> (i32)` | |
 
 # Literal strings
-For more info about string interpolation, check [textual.md](/docs/wiki/language/textual.md)
+
+> For more information about `string interpolation`, check [textual](Language-textual)
 
 Literal type annotation
 | type | syntax | position | info |
