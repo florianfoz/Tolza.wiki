@@ -15,7 +15,7 @@ The machine code inside the codeblock will be transferred directly to llvm.
 
 **e.g.**
 ```rust
-fn add(val a: i32, val b: i32) -> i32 {
+fn add(val a: s32, val b: s32) -> s32 {
   var result = 0
   
   asm [ref a, ref b, mut result] {

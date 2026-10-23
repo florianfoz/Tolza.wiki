@@ -53,9 +53,9 @@ The pointer identifies the allocated object. Ownership and destruction remain go
 Raw pointers can also be obtained from existing variables (not recommended):
 
 ```rust
-var a: i32 = 100
-var p: ptr'i32 = addr'a
-var b: i32 = val'p
+var a: s32 = 100
+var p: ptr's32 = addr'a
+var b: s32 = val'p
 ```
 
 Here, `p` stores an address associated with `a`. Reading through `p` does not create a capability and does not establish shared or exclusive access rights.
@@ -312,8 +312,8 @@ Capabilities may coexist over distinct, non-overlapping subregions.
 
 ```rust
 facet Point {
-    x: i32 = 0,
-    y: i32 = 0
+    x: s32 = 0,
+    y: s32 = 0
 }
 
 var p = Point
@@ -420,11 +420,11 @@ Operations that may relocate collection storage, such as reallocation, must resp
 Function parameter modes express access rights and participate in static capability checking.
 
 ```rust
-fn inspect(ref value: i32) {
+fn inspect(ref value: s32) {
     // Shared read access.
 }
 
-fn modify(mut value: i32) {
+fn modify(mut value: s32) {
     value += 1
 }
 ```
@@ -438,7 +438,7 @@ Passing a capability to a function must not silently create an independent confl
 A function call may receive a temporary reborrow of an existing capability.
 
 ```rust
-fn modify(mut value: i32) {
+fn modify(mut value: s32) {
     value += 1
 }
 
@@ -467,7 +467,7 @@ The exact parameter syntax and inference rules must distinguish a reborrow from 
 Different parameter names do not imply different memory regions.
 
 ```rust
-fn process(mut a: i32, mut b: i32) {
+fn process(mut a: s32, mut b: s32) {
     // The compiler must establish that the accesses are compatible.
 }
 ```
@@ -483,7 +483,7 @@ Function signatures must expose the origin and region relationships needed for s
 A function returning a capability must declare the origin from which the returned capability may derive.
 
 ```rust
-fn return_mut(mut a: i32) -> mut'i32(a) {
+fn return_mut(mut a: s32) -> mut's32(a) {
     return a
 }
 ```
@@ -581,7 +581,7 @@ The containing capability governs the structure's own region. It does not automa
 
 ```rust
 facet Node {
-    value: i32 = 0,
+    value: s32 = 0,
     next: ptr'Node
 }
 ```

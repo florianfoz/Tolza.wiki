@@ -39,8 +39,8 @@ filter = typename | type_expression ;
 | facet filter | `facet` | `T facet Position` |
 | view filter | `view` | `T view Merchant` |
 | rule filter | `rule` | `T rule Move` |
-| cast filter | `cast to`<br> `cast from` | `T cast to i32` `T cast from i32` `T cast to U` (commutative : valid if at least one cast is compatible) |
-| generic filter | `is` | `T is gen::base_of<CAnimal> \| ...` or `T is Integral \| Signed \| i128 \| ...` (first arg is left of `is`) can have alternative |
+| cast filter | `cast to`<br> `cast from` | `T cast to s32` `T cast from s32` `T cast to U` (commutative : valid if at least one cast is compatible) |
+| generic filter | `is` | `T is gen::base_of<CAnimal> \| ...` or `T is Integral \| Signed \| s128 \| ...` (first arg is left of `is`) can have alternative |
 
 Named generic example: 
 ```rust
@@ -71,7 +71,7 @@ kind = "op" | "facet" | "view" | "rule" | "as" | "is";
 
 **e.g.**
 ```rust
-fn add<T: is (i32 or i64) ; U: op +, is integral>(a: T, b: U) {
+fn add<T: is (s32 or s64) ; U: op +, is integral>(a: T, b: U) {
   return a + b
 }
 ```
@@ -80,7 +80,7 @@ It's a very bad syntax in this context,
 use generic declaration instead:
 ```rust
 gen GNumeric<T, U> {
-  T is (i32 or i64),
+  T is (s32 or s64),
   U op +,
   U is integral,
 }

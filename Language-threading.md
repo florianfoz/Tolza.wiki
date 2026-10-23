@@ -39,7 +39,7 @@ The optional message declaration specifies the type of intermediate values emitt
 
 **e.g.**
 ```rust
-fn calculate(val a: i32, val b: i32) -> i32
+fn calculate(val a: s32, val b: s32) -> s32
     => str
 {
     let c = a / b - a * b
@@ -54,7 +54,7 @@ fn calculate(val a: i32, val b: i32) -> i32
 
 In this example:
 
-- The function returns an `i32`.
+- The function returns an `s32`.
 - The message type is `str`.
 - Each `send` emits a string message.
 - The final return value is distinct from the emitted messages.
@@ -112,13 +112,13 @@ await_val = "await", variable ;
 - The current thread is blocked until the result becomes available.
 - Once the future is resolved, execution continues with the next instruction.
 
-For example, awaiting a `Future<i32>` produces an `i32`.
+For example, awaiting a `Future<s32>` produces an `s32`.
 
 ```rust
 let future = async calculate(10, 2)
 
 val result = await future
-// result has type i32
+// result has type s32
 ```
 
 The asynchronous computation continues independently while the calling thread waits.
@@ -172,14 +172,14 @@ When a function declares a message type using `=> type`, every value emitted wit
 For example:
 
 ```rust
-fn process() -> i32 => str {
+fn process() -> s32 => str {
     send "Processing"
     send "Completed"
     return 42
 }
 ```
 
-The function returns an `i32` and emits messages of type `str`.
+The function returns an `s32` and emits messages of type `str`.
 
 ## 5. Runtime Guarantees
 

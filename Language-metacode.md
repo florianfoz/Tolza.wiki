@@ -47,7 +47,7 @@ If the new line don't have `#`, the metacode is no longer cumulative
 # const
 # extern
 
-fn function<T>(a: T) -> i32 {...}
+fn function<T>(a: T) -> s32 {...}
 ```
 
 > for more elaborated behavior, use macros
@@ -62,7 +62,7 @@ fn functionOnThreads() {}
 
 # align 8
 facet City {
-  code: i32 = 0,
+  code: s32 = 0,
   name: str = "",
 }
 
@@ -102,24 +102,24 @@ It's possible to filter metacode parent/child scoping with:
 export operations {
   fn add() {...}
   facet CMap_pos { 
-    var lat: i32 = 0
-    var long: i32 = 0 
+    var lat: s32 = 0
+    var long: s32 = 0 
   }
 
   form THouse {
     use CMap_pos
   }
 
-  rule get_map_pos -> (lat: i32, long: i32) {
+  rule get_map_pos -> (lat: s32, long: s32) {
     CMap_pos(pos) {
       return pos.lat, pos.long    
     } 
   }
   
   #if os == linux {
-    fn lin_convert_pos(lat: i32, long: i32) { ... }
+    fn lin_convert_pos(lat: s32, long: s32) { ... }
   } #elif os == windows {
-    fn win_convert_pos(lat: i32, long: i32) { ... }
+    fn win_convert_pos(lat: s32, long: s32) { ... }
   } #elif other { // compilation macro 
   ...
   }
@@ -171,4 +171,4 @@ export operations {
 ## Enum Target
 | name | syntax | info 
 |-|-|-|
-|  | `# repr(type)` | define underlying representation (e.g. `i8`, `u32`). |
+|  | `# repr(type)` | define underlying representation (e.g. `s8`, `u32`). |

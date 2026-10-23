@@ -107,7 +107,7 @@ There some different ranges:
 | range end include | `0..=10` | will go from 0 to 10 |
 | range all | `collection[..]` | will return the collection, not very useful there |
 | range from 0 | `..11` | will go from 0 or the start of the collection to the 10th index (so 11 elements slice) |
-| range to max | `5..` | will go from 5 to the end of the collection or the max value `i64` |
+| range to max | `5..` | will go from 5 to the end of the collection or the max value `s64` |
 
 # Slice
 Returns a view according to specified range, can be mutable and immutable.

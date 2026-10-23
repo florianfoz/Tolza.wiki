@@ -1,9 +1,12 @@
 Tuples are defined around parentheses for type definition and instance:
+
 **EBNF**
 ```ebnf
 tuple = "(", (types | values), ")" ;
-types = type, [",", type] ;
-values = expression, [",", expression] ;
+types = t_type, [",", t_type], [","] ;
+t_type = [mode], type ;
+values = expression, [",", expression], [","] ;
+mode = "ref" | "mut" ;
 ```
 
 tuple cases:
