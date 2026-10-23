@@ -29,7 +29,7 @@
 - [Flow](Language-Flow)
   - [Binding](Language-Binding)
 - [Operators](Language-Operators)
-- [Memory and Capabilities](Language-Memory-and-Capabilities)
+- [Memory and Capability](Language-Memory-and-Capability)
   - [Deallocation and Lifetimes](Language-Memory-Deallocation-and-Lifetimes) 
 - [ASM](Language-ASM)
 - [Structural Facet Model](Language-Structural-Facet-Model)
