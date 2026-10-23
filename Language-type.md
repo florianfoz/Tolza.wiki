@@ -124,7 +124,7 @@ Do not use to simulate a capability on variable, param, field, ...
 var my_tuple: (mut s32, ref str, f64) = ...
 ```
 **good use**
-```
+```rust
 // constant list (do not change the list) of mutable items 
 // param passmode set to mutable because items are mutable but the list stay constant
 fn update_players_stats(mut players: $[mut Players]) 
