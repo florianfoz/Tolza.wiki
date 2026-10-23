@@ -56,6 +56,8 @@ Literal reading mode
 
 # Complex
 
+> For more information about `tuple`, check [tuple](Language-tuple)
+
 > For more information about `enumerator`, check [enumerator](Language-enumerator)
 
 > For more information about `flag`, check [flag](Language-flag)
