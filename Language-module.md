@@ -74,7 +74,7 @@ They MUST NOT resolve to parent, sibling, or cross-file modules implicitly.
 | mode   | syntax                         | info                          |
 |--------|--------------------------------|-------------------------------|
 | root   | `::my_module::my_fn()`         | resolves from root scope      |
-| self   | `self::my_sub_module::my_fn()` | resolves from current scope   |
+| self   | `my_sub_module::my_fn()` | resolves from current scope   |
 | parent | `super::my_module::my_fn()`    | resolves from parent scope    |
 
 ## Module alias
@@ -115,11 +115,12 @@ This is the file interface.
 To use other file code you must indicate explicitly a importation:
 **EBNF**
 ```ebnf
-import = "import", [source, "::"], module_access, [items], ["as", alias];
-items = "::", "{", name, {",", name}, "}";
-source = "std" | "src" | "pkg" | "bind";
+import = "import", [source, "::"], module_access, [items], ["as", alias] ;
+items = "::", "{", name, {",", name}, [","] "}" ;
+source = "std" | "src" | "pkg" | "bind" ;
+alias = name | "::";
 ```
-It will make a shortcut to the last identifier(s) (or alias) in the current scope 
+It will make a shortcut in the current scope 
 
 special path prefix:
 - `std::` search on standard library
@@ -129,6 +130,10 @@ special path prefix:
 - none search first on relative file (filerule structure)
   - then try other path -> src -> std -> pkg -> bind
 
+**Alias**
+- no alias means the filename by default
+- an alias will replace the filename
+- an root alias "::" will remove the module name then insert all symbols inside the scope of the importation 
 
 **Rules:**
 - Import is lexical scope only
@@ -151,13 +156,13 @@ fn sin() {
 Import items
 ```rust
 import std::math::{ foo, cos, sin }
-import std::math::scientific::{ foo, cos, sin } as { sfoo, scos, ssin }
-import std::random::linear_rand as lrand
+import std::math::scientific::{ foo, cos, sin } as sci
+import std::random::{linear_random} as {lrand}
 
 fn main() {
-  let result = cos(10)
+  let result = math::cos(10)
   let w = lrand(1)
-  let a = sfoo(10)
+  let a = sci::foo(10)
 }
 ```
 
@@ -173,7 +178,7 @@ To expose an imported module.
 
 **EBNF**
 ```ebnf
-reexport = "reexport", [source, "::"], module_access, ["as", alias];
+reexport = "reexport", [source, "::"], module_access, [items], ["as", alias] ;
 ```
 
 > Trick: it's like a export import of module
@@ -182,7 +187,4 @@ reexport = "reexport", [source, "::"], module_access, ["as", alias];
 - reexport is file scope
 - it can be included in export { ... }
 - it exposes a sub file module as part of the current file interface
-
-
-
 
