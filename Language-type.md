@@ -87,46 +87,65 @@ no memory loss allowed
 
 > note a casting with binary is always a reinterpret cast 
 
-## Forbid/Allow implicit cast
+## no implicit cast
 ```rust
-  let a: s32 = 10
+  val a: s32 = 10
   var c: s64 = a // compilation error
   var d: s64 = a as s64 // no compilation error
 ```
 
+**but type inference is allowed e.g.**
+```
+  val txt_val = "my text" // type inferred default str
+  C::printf(txt_val as cstr) // explicit cast needed, no lazy variable type allowed  
+  C::printf("my inferred cstr text") // literal text type is inferred as cstr (not as default str)
+``` 
+
 > For more information about `variable type inference`, check [variable](Language-variable)
 
 
-# Type Modifier
-There is three main type modifiers:
-| modifier | syntax | info
-|-|-|-|
-| constant | `$` | cannot be modified, force readonly on mutable variables `val`, and on `mut` capability field, param, binding, |
-| optional | `?` | builtin enum (Some, None) |
-| volatile | `!` | value can be modified by the hardware, avoid optimization | 
+# Type Qualifier
+There is some type qualifiers:
+| modifier | syntax | info | memo |
+|-|-|-|-|
+| reference | `$` | `ref` capability (read-only access) | `$` represents immutability
+| mutation | `&` | `mut` capability (read/write access) | `&` represents access to a memory address and the ability to modify the referenced value
+| write restriction | `!` | Forces read-only access without changing the underlying capability. The restriction cannot be removed through safe operations | `!` represents a warning or prohibition: the value can be inspected but not modified through this access
+| optional | `?` | An optional value, represented by the built-in Option type (Some, None) | `?` expresses uncertainty about whether a value is present
+| volatile | `~` | Marks a value as volatile, preventing optimizations that would violate the language's volatile-access semantics | `~` represents something unpredictable or subject to external change
 
 > For more information about `capability`, check [memory and capability](Language-memory-and-capability)
 
 **EBNF**
 ```ebnf
-type = [modifier], type, [modifier] | [modifier], pointer;
-modifiers = modifier, {modifier} ;
-modifier = "$" | "?" | "!" ;
+type       = { qualifier }, base-type, { qualifier } ;
+base-type  = type-name | pointer ;
+qualifier  = capability | "?" | "!" | "~" ;
+capability = "$" | "&" ;
 ```
 
-Exception: pointer "ptr'" can only have modifiers at the left.
-
-> Note: `$` `?` `!` are cumulatives : `s32?!`-> optional s32 with volatile possibility 
+Restrictions:
+- The `$` and `&` capability qualifiers are mutually exclusive at the same qualification level.
+- Pointer types (`ptr'`) may only have qualifiers on their left-hand side.
+- The write restriction `!` cannot be removed through safe operations once applied.
+- Qualifier combinations must obey the language's capability and mutability rules.
 
 Placement e.g.
 | syntax | info |
 |-|-|
-| `s32?` | `s32` is optional `?`
-| `Vec<s32$>?` | `Vec` is optional `?`, `s32` is constant `$`
-| `[s32?; _]$` | Dynamic table is constant `$`, `s32` is optional `?`
+| `s32?` | `s32` is optional
+| `Vec<s32$>?` | `Vec` is optional, `s32` is reference
+| `[s32?; _]$` | Dynamic table is reference, `s32` is optional
 | `ptr'[s32; _]` | Raw pointer on dynamic table of `s32`
-| `$ptr'[s32; _]` | Constant raw pointer on dynamic table of `s32`
-| `[uptr's32; _]` | dynamic table of unique pointer on `s32` 
+| `!ptr'[s32; _]` | constant raw pointer on dynamic table of `s32`
+| `[ptr's32; _]` | dynamic table of pointers on `s32` 
+| `$[&s32; _]` | dynamic table reference of mutable items
+
+**Qualification Scope**
+
+Qualifiers apply only to the type they directly qualify. They are not recursive and do not automatically propagate to nested types, fields, elements, or referenced values. Each nested type retains its own capabilities and qualifiers.
+
+For example, qualifying a collection does not automatically qualify the types of its elements, and qualifying a reference does not automatically qualify the type of the referenced value. Any restrictions on nested types must be specified explicitly.
 
 # Type Alias
 designed to reuse specific type construction
