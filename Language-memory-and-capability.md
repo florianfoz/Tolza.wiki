@@ -404,10 +404,10 @@ Capability invalidation permanently removes the right to use a capability. It mu
 | Read through a compatible `ref` | Preserves compatible capabilities |
 | Read through an active `mut` | Permitted while exclusive access is maintained |
 | Write through an active `mut` | Preserves that capability if its origin and lifetime remain valid |
-| Create a shared capability | Suspends conflicting mutable access for the capability's duration |
-| Create a mutable capability | Suspends conflicting parent access for the capability's duration |
+| Create a `ref` capability | Suspends conflicting mutable access for the capability's duration |
+| Create a `mut` capability | Suspends conflicting parent access for the capability's duration |
 | End a subordinate capability | Restores parent access when permitted |
-| Move an origin using `move=` | Invalidates capabilities dependent on the moved origin |
+| Move an origin using `move=` `=` | Invalidates capabilities dependent on the moved origin |
 | Destroy an allocation or end its lifetime | Invalidates capabilities into that allocation |
 | Explicitly drop a capability | Ends that capability's availability |
 | End a scope | Ends capabilities whose lifetimes are limited to that scope |
@@ -417,20 +417,18 @@ These rules apply to the relevant origin and governed region. Independent fields
 
 ## 6.2. Direct Access to an Origin
 
-Direct access to a source variable must obey the capabilities currently governing its memory.
+Direct access to a source variable invalidate other capabilities
 
 ```rust
 var value = 10
 
 mut m = value
 
-use(value) // Rejected if it conflicts with m.
-use(m)     // Valid while m retains exclusive access.
+use(value) // allowed, the origin is the canonical access
+use(m)     // error, m invalidated
 ```
 
-A conflicting direct access is rejected rather than being treated as an implicit revocation mechanism.
-
-After the mutable capability ends, the source may become accessible again, provided the underlying value remains alive and no other conflicting capability exists.
+The revocation mechanism is at the last usage, it may seem implicit mechanism but this feature permit to avoid a revocation boilerplate.   
 
 ## 6.3. Collection and Subregion Invalidation
 
@@ -466,7 +464,7 @@ A `ref` parameter grants shared read access for the relevant duration. A `mut` p
 
 Passing a capability to a function must not silently create an independent conflicting capability.
 
-## 7.1. Reborrowing at Function Calls
+## 7.1. Re at Function Calls
 
 A function call may receive a temporary reborrow of an existing capability.
 
