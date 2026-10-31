@@ -12,20 +12,24 @@ There is 3 differents extensions:
 **function extension EBNF**
 ```ebnf
 fn_extension = "extend", type, "fn", name, "(", [mode, "self"], params, ")", ["->", type], codeblock ;
-mode = "ref" | "mut";
+mode = "ref" | "mut" | "move";
 ```
 
 **operator extension EBNF**
 ```ebnf
-op_extension = "extend", type, "op", (operation | indexer), ["->", type], codeblock ;
+op_extension = "extend", type, "op", (operation | indexer), "(ref self", [", ref other"],")->", type], codeblock ;
 indexer = ["?" | "~"], "[", (idx_name, ":", "usize") | (start_name, "..", end_name), "]";
 ```
 
 > For more information about `operators`, check (operators)[Language-operators]
 
+> The operation `del` for the extension is the type destructor.
+
+> The operation `predicat` for the extension is a special unary operator to use type as boolean comparison value
+
 **cast extension EBNF**
 ```ebnf
-as_extension = "extend", type, "as", type, codeblock ;
+as_extension = "extend", type, "as(ref self)", type, codeblock ;
 ```
 
 > Note: to use the targered type instance, use the keyword `self`
@@ -65,15 +69,24 @@ extend ssize fn opposite(mut self) -> self {
 }
 ```
 
+# move function extension
+to declare a movable function extension, define self parameter as `move self`.
+
+**e.g.**
+```rust
+extend Tmp_Val fn exit(move self) {...}
+```
+
+> the call of a movable function invalidates the instance.
+
 # operation extension
 operation extension contains some axioms:
-- a op extension is always a immutable operation (exception to affectation operation).
-- a op extension always reference a "self" term (left term if binary).
-- a op extension always reference a "other" term (right term if binary).
+- a op extension is always a immutable operation (exception to affectation operation auto generated).
+- a op extension must have theses parameters "ref self, ref other" (no other for unary op).
 - a **binary artihmetical** op extension is always operates with the same type in both terms and his return.
 - a **binary artihmetical** op extension is always doubled with the affectation operation (`+=, -=, ...`).
 - a **cast** op extension is always a "from cast".
-- a **del** and **move** op extension always invalidate the origin.
+- a **del** and **move** extension always invalidate the origin.
 - a **copy** op extension always override the default copy of the type.
 - a **predicat** op extension always returns a bool.
 - a **indexing**  op extension always returns a custom type.
