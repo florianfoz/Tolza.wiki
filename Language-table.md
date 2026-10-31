@@ -75,7 +75,7 @@ tensor_ranges = (range | binding), {",", (range | binding)}
 ```
 
 | type | e.g. | explicit form | info |
-|-|-|-|-|-|
+|-|-|-|-|
 | table population `[ 0..3 => 5 ]`,<br> `[ 0..3 => rand::uniform() ]` | `[ 5, 5, 5 ]`,<br> `[ 0.25f, 0.777f, 0.05f ]` | the most simple case |
 | table population index relative | `[ val i in 0..3 => i + 10 ]` | `[ 10, 11, 12 ]` | useful for position aware in population | 
 | map population index relative | `[ val i in 0..3 => i: number_text[i] ]` | `[ 0: "zero", 1: "one", 2; "two" ]` |  | 
