@@ -11,28 +11,35 @@ There is 3 differents extensions:
 
 **function extension EBNF**
 ```ebnf
-fn_extension = "extend", type, "fn", name, "(", [mode, "self"], params, ")", ["->", type], codeblock ;
+fn_extension = "extend", type, "fn", name, "(", [mode, "self"], params, ")", ["->", type], [contract], codeblock ;
 mode = "ref" | "mut" | "move";
 ```
 
 **operator extension EBNF**
 ```ebnf
-op_extension = "extend", type, "op", (operation | indexer), "(ref self", [", ref other"],")->", type], codeblock ;
+op_extension = "extend", type, "op", (operation | indexer), "(ref self", [", ref other"],")->", type], [contract], codeblock ;
 indexer = ["?" | "~"], "[", (idx_name, ":", "usize") | (start_name, "..", end_name), "]";
 ```
 
 > For more information about `operators`, check (operators)[Language-operators]
 
-> The operation `del` for the extension is the type destructor.
-
 > The operation `predicat` for the extension is a special unary operator to use type as boolean comparison value
+
+**del extension EBNF**
+```ebnf
+del_extension = "extend", type, "op del(move self)", codeblock ; 
+```
+
+no contract function permitted for `del` operator, a destructor must be certain.
+
+> The `del` extension is the type destructor. The instance will be invalidated.
 
 **cast extension EBNF**
 ```ebnf
-as_extension = "extend", type, "as(ref self)", type, codeblock ;
+as_extension = "extend", type, "as", type, "(ref self)", [contract], codeblock ;
 ```
 
-> Note: to use the targered type instance, use the keyword `self`
+> Note: to use the targeted type instance, use the keyword `self`, the return is the targeted type.
 
 # static function extension
 to declare a static function extension, do not define the self parameter.
