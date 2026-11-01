@@ -95,6 +95,7 @@ operation extension contains some axioms:
 - a **cast** op extension is always a "from cast".
 - a **del** and **move** extension always invalidate the origin.
 - a **copy** op extension always override the default copy of the type.
+- a **del** op extension always override the default destructor of the type.
 - a **predicat** op extension always returns a bool.
 - a **indexing**  op extension always returns a custom type.
 - a **bounded indexing**  op extension always returns a optional custom type.
