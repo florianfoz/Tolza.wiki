@@ -157,12 +157,12 @@ Import items
 ```rust
 import std::math::{ foo, cos, sin }
 import std::math::scientific::{ foo, cos, sin } as sci
-import std::random::{linear_random} as {lrand}
+import std::random::{linear_random as lrand}
 
 fn main() {
-  let result = math::cos(10)
+  let result = cos(10)
   let w = lrand(1)
-  let a = sci::foo(10)
+  let a = sci::cos(10)
 }
 ```
 
