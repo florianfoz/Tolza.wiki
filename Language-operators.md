@@ -3,7 +3,11 @@
 | memory | syntax | info |
 |-|-|-|
 | move           | `move=`, complex type default: `=` | assignation by move semantic
+| move expression           | `move'` (for binding and call args) | move semantic
 | copy           | `copy=`, primitive default: `=` | assignation by copy method
+| copy expression | `val'` (for binding and call args) | copy method
+| ref expression | `ref'` | ref access (for binding and call args)
+| mut expression | `mut'` | mut access (for binding and call args)
 | drop           | `drop my_var` | free pointer (and invalidate), or invalidate `ref`/`mut` or variable, not recommended.
 | new            | `new T()` | new instance, call type constructor 
 | new            | `new ptr'T()` | allocate memory on heap 
@@ -81,5 +85,7 @@ handled for:
 
 **EBNF**
 ```ebnf
-affectation = operation, "=";
+affectation = operation, "=" ;
 ```
+
+# memory 
