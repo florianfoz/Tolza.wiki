@@ -25,14 +25,32 @@ indexer = ["?" | "~"], "[", (idx_name, ":", "usize") | (start_name, "..", end_na
 
 > The operation `predicat` for the extension is a special unary operator to use type as boolean comparison value
 
-**del extension EBNF**
+**op `del` extension EBNF**
 ```ebnf
 del_extension = "extend", type, "op del(move self)", codeblock ; 
 ```
 
 no contract function permitted for `del` operator, a destructor must be certain.
 
-> The `del` extension is the type destructor. The instance will be invalidated.
+> The `del` extension is the type default destructor. The instance will be invalidated.
+
+**op `new` extension EBNF**
+```ebnf
+del_extension = "extend", SameType, "op new()", ["->", SameType], codeblock ; 
+```
+
+no contract function permitted for `new` operator, a constructor must be certain.
+
+> The `del` extension is the type default constructor. The call need the memory operation `new Type()`.
+e.g.
+```rust
+extend MyType new() -> MyType { 
+  global_ty_counter += 1
+  return MyType{.name = "INVALID"} 
+}
+
+var ty: MyType // default constructor `new` called: global_ty_counter incremented
+```
 
 **cast extension EBNF**
 ```ebnf
