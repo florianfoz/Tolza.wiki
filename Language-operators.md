@@ -9,8 +9,8 @@
 | ref expression | `ref'` | ref access (for binding and call args)
 | mut expression | `mut'` | mut access (for binding and call args)
 | drop           | `drop my_var` | free pointer (and invalidate), or invalidate `ref`/`mut` or variable, not recommended.
-| new            | `new T()` | new instance, call type constructor 
-| new            | `new ptr'T()` | allocate memory on heap 
+| new            | `new T()` | new instance, call type constructor on stack
+| new            | `new ptr'T()` | new instance, allocate memory on heap, call type constructor
 | delete         | `del my_ptr` | free pointer (and invalidate), or invalidate `ref`/`mut` or variable, not recommended.
 | val of ptr     | `val'my_ptr` | get pointer value (return always optional -> None if ptr is None)
 | address of     | `addr'my_val` | get the memory address of value -> returns raw ptr'T of val type| 
