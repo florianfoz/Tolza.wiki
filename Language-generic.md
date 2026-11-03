@@ -2,14 +2,13 @@ Use `gen` keyword to declare a generic type
 
 Technically, generic restriction return true (valid type) or false (invalid type).
 
-Generics are usable as typename or typeexpr.
+Generics are usable as typename or type expression.
 
 **EBNF**
 ```ebnf
 generic = "gen", name, "<", {typename, [",", typename]}, ">", "{"
-  cond_list,
+  type_expression,
 "}", [";"];
-cond_list = gen_cond, {",", gen_cond}, [","]
 ```
 
 Generics are usable on:
@@ -20,39 +19,52 @@ Generics are usable on:
 - facets
 - views (for generic facets)
 - type-alias
+- ...
 
 
-# Generics Conditions
-Conditions are cumulatives (chain of `and`)
+# Generics Filter
+Types are filtered according to a type expression (compile time conditional expression)
 
 **EBNF**
 ```ebnf
-
-gen_cond = typename, kind, filter ;
-kind = "op" | "facet" | "view" | "rule" | "as" | "is";
-filter = typename | type_expression ;
+type_expression = term, {(bin_op_bool, term)} ;
+term = operator | subscript | ext_call | ext_static_call | rule_call | cast | nested | is;
+operator = "(", type, "op", operator, ")" ;
+subscript = "(", type, "op", "[](", mode, "self,", subscript_index_type, ")->", subscript_out_type, ")" ;
+mode = "ref" | "mut" | "move" ;
+subscript_index_type = type | range ;
+subscript_out_type = type | slice ;
+ext_call = type, ".", name, "(", [mode, "self"], parameters, ")->", ret_type ;
+ext_static_call = type, "::", name, "(", parameters, ")->", ret_type ;
+rule_call = type, "->", name, "(", [mode, "self"], parameters, ")->", ret_type ;
+cast = type, "as", other_type ;
+nested = type, as, typename ;
+is = type, "is", ("enum" | "facet" | "form" | "fn" | typename | primitive);
 ```
 
-| filter kind | kind | syntax |
-|-|-|-|
-| operator filter | `op` | `T op *` |
-| facet filter | `facet` | `T facet Position` |
-| view filter | `view` | `T view Merchant` |
-| rule filter | `rule` | `T rule Move` |
-| cast filter | `cast to`<br> `cast from` | `T cast to s32` `T cast from s32` `T cast to U` (commutative : valid if at least one cast is compatible) |
-| generic filter | `is` | `T is gen::base_of<CAnimal> \| ...` or `T is Integral \| Signed \| s128 \| ...` (first arg is left of `is`) can have alternative |
+| filter kind | kind | syntax | info |
+|-|-|-|-|
+| operator filter | have operator | `(T op*)` | note: only symbol needed because the language restrict extended operators terms on types.
+| subscript operator index filter | have index operator | `(T op[](ref self, T)->U)` | or `mut self`
+| subscript operator slice filter | have slice operator | `(T op[](ref self, U)->[V; ..])` | or `mut self`
+| extension call filter | can call this extension | `T.get_all(mut self, params...)->U` |
+| static extension call filter | can call this static extension | `T::Apply(params...)->U` |
+| rule call filter | can call this rule | `T->ApplyAnyForm(mut self, params...)->U` |
+| cast filter | can cast to other type or form/view have this facet | `(T as s32)` | commutative : valid if at least one cast is compatible |
+| generic filter | type compatible with other generic filter | `gen::Clonable<T>` |
+| is | type is from a language item | `(T is enum)`
 
 Named generic example: 
 ```rust
 gen GMoveable<T> { 
-  T facet FPosition,
-  T use op +,
-  T use op -,
+  (T as FPosition) and
+  (T op+) and
+  (T op-)
 } 
 
 gen GVelocity_Applied<T> {
-  T is GMoveable
-  T facet FVelocity
+  GMoveable<T> and
+  (T as FVelocity)
 }
 ```
 
@@ -71,7 +83,7 @@ kind = "op" | "facet" | "view" | "rule" | "as" | "is";
 
 **e.g.**
 ```rust
-fn add<T: is (s32 or s64) ; U: op +, is integral>(a: T, b: U) {
+fn add<T, U: ((T is s32) or (T is s64)) and (U op+) and (U is integral)>(a: T, b: U) {
   return a + b
 }
 ```
@@ -80,9 +92,9 @@ It's a very bad syntax in this context,
 use generic declaration instead:
 ```rust
 gen GNumeric<T, U> {
-  T is (s32 or s64),
-  U op +,
-  U is integral,
+  ((T is s32) or (T is s64)) and
+  (U op+) and
+  (integral<U>)
 }
 
 fn add<T: GNumeric>(a: T, b: T) {
