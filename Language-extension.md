@@ -15,15 +15,30 @@ fn_extension = "extend", type, "fn", name, "(", [mode, "self"], params, ")", ["-
 mode = "ref" | "mut" | "move";
 ```
 
-**operator extension EBNF**
+**binary operator extension EBNF**
 ```ebnf
-op_extension = "extend", type, "op", (operation | indexer), "(ref self", [", ref other"],")->", type], [contract], codeblock ;
-indexer = ["?" | "~"], "[", (idx_name, ":", "usize") | (start_name, "..", end_name), "]";
+op_extension = "extend", type, "op", operation, "(ref self, ref other)", ["->", type], [contract], codeblock ;
 ```
+
+**unary operator extension EBNF**
+```ebnf
+op_extension = "extend", type, "op", operation, "(", ("mut" | "ref"), "self)", ["->", type], [contract], codeblock ;
+operation = "+", "-", "predicat" ;
+```
+
+The extended operator `predicat` is a special unary operator to use types as boolean inside comparison expression.
+
+**subscript operator extension EBNF**
+```ebnf
+op_extension = "extend", type, "op", subscript, "(ref self, ref", index_name, ":", index_type,")", ["->", type], [contract], codeblock ;
+subscript = ["?" | "~"], "[]" ;
+```
+
+The index type is restricted to usize, and range.
 
 > For more information about `operators`, check (operators)[Language-operators]
 
-> The operation `predicat` for the extension is a special unary operator to use type as boolean comparison value
+
 
 **op `del` extension EBNF**
 ```ebnf
