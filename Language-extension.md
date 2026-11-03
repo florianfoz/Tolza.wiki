@@ -36,8 +36,7 @@ subscript = ["?" | "~"], "[]" ;
 
 The index type is restricted to usize, and range.
 
-> For more information about `operators`, check (operators)[Language-operators]
-
+> For more information about `operators`, check [operators](Language-Operators)
 
 
 **op `del` extension EBNF**
