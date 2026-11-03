@@ -39,6 +39,16 @@ The index type is restricted to usize, and range.
 > For more information about `operators`, check [operators](Language-Operators)
 
 
+
+**op `clone` extension EBNF**
+```ebnf
+del_extension = "extend", same_type, "op clone(ref self)", ["->", same_type], codeblock ; 
+```
+
+no contract function permitted for `clone` operator, a cloning must be certain.
+
+> The `clone` extension is the user copy for the type. must returns the same type
+
 **op `del` extension EBNF**
 ```ebnf
 del_extension = "extend", type, "op del(move self)", codeblock ; 
