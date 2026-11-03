@@ -148,7 +148,7 @@ Qualifiers apply only to the type they directly qualify. They are not recursive 
 For example, qualifying a collection does not automatically qualify the types of its elements, and qualifying a reference does not automatically qualify the type of the referenced value. Any restrictions on nested types must be specified explicitly.
 
 # Type Alias
-designed to reuse specific type construction
+designed to reuse specific type construction, there are transparent types.
 
 **EBNF**
 ```ebnf
