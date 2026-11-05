@@ -6,21 +6,21 @@ The default contract condition mode is `static`
 **EBNF**
 ```ebnf
 contract = contract_elem, {",", contract_elem}, [","];
-contract_elem = ("pre" | "post"), condition, ["->", cond_effect];
-cond_effect = "assert", [literal_message] | error_type | "panic", [literal_message]
+contract_elem = ("pre" | "post"), condition, "->", cond_effect;
+cond_effect = "const", [literal_message] | "assert", [literal_message] | "error", error_literal | "panic", [literal_message]
 ```
 
-Preconditions :
+**Preconditions:**
 | mode | syntax | info |
 |-|-|-|
-| static | `pre cond` | static proof mandatory, no runtime check |
+| static | `pre cond -> const "msg"` | static proof mandatory, no runtime check |
 | debug | `pre cond -> assert "msg"` | makes an assertion before the call, only in debug build |
-| runtime | `pre cond -> MyError` | transform the function return to Result<T, E | ...>, check before the call, condition violation will not execute the function then return the error |
-| runtime | `pre cond -> panic("msg")` | engage a panic behavior before the call, panic can be catched or will terminate the process |
+| return runtime | `pre cond -> return MyError` | transform the function return to Result<T, MyError | ...>, check before the call, condition violation will not execute the function then return the error |
+| panic runtime | `pre cond -> panic "msg"` | engage a panic behavior before the call, panic can be catched or will terminate the process |
 
 > on `debug` and runtime mode, the compiler will try to avoid runtime checking if the values are statically evaluable
 
-Postcondition :
+**Postcondition:**
 | mode | syntax | info |
 |-|-|-|
 | static | `post cond` | static contract verification |
@@ -28,11 +28,13 @@ Postcondition :
 | runtime | `post cond -> MyError` | transform the function return to Result<T, ... | E>, check after the call, condition violation return the error |
 | runtime | `post cond -> panic "msg"` | engage a panic behavior after the call, panic can be catched or will terminate the process |
 
-syntax example:
+On postconditions, the returned value is reachable with the special keyword `ret`
+
+e.g.
 ```rust
 fn foo(x: ssize) -> ssize // real return Result<ssize, error::bad_sign | error::bad_value>
-  pre x > 0 -> error::bad_sign
-  post ret >= x -> error::bad_value
+  pre x > 0 -> return math::bad_sign
+  post ret >= x -> return math::bad_value
 { ... }
 
 fn main() {
