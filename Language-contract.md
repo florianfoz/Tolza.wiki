@@ -28,7 +28,7 @@ cond_effect = "const", [literal_message] | "assert", [literal_message] | "error"
 | runtime | `post cond -> MyError` | transform the function return to Result<T, ... | E>, check after the call, condition violation return the error |
 | runtime | `post cond -> panic "msg"` | engage a panic behavior after the call, panic can be catched or will terminate the process |
 
-On postconditions, the returned value is reachable with the special keyword `ret`
+On postconditions, the returned value is reachable with the special keyword `last`
 
 e.g.
 ```rust
