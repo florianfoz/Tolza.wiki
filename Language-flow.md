@@ -103,13 +103,13 @@ do_while = "do", ("=>", instruction | codeblock), "while", condition, ";";
 
 
 # For Loop Statement
-For loop can be used on range, slice, collection, map, iterables...
+For loop can be used on range, and iterable types...
 
 **EBNF**
 ```ebnf
 for = "for", ([idx_name, ","], bind | [idx_name, "in"], target) ; 
 ```
-e.g. index
+e.g. indexed
 ```rust
 for i in 0..10 {...}
 ```
@@ -122,7 +122,32 @@ e.g. binding
 for ref item in inventory {...}
 ```
 
+
 > For more information about `binding`, check [Binding](Language-binding)
+
+
+## For Loop on iterable types
+to iterate through a for loop, the type must have a cast extension to `std::Iterator<T>`
+
+**user code:**
+```rust
+for mut item in my_iterable {...}
+```
+**conceptual code generated:**
+```rust
+{
+  var iter = my_iterable as std::Iterator<T>;
+
+  loop {
+    match iter {
+      None => break
+      mut item as Some => {...}
+    }
+  }
+}
+```
+
+> For more information about `extension`, check [Extension](Language-Extension)
 
 # Once Statement
 A once is executed only one time depending of his scope:
