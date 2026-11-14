@@ -21,9 +21,9 @@ When the pattern need to bind or compare on specific field, facet, use a accesso
 
 accessors need a explicit type context: facet or form targered
 
-> For more information about `facet`, check [SFM Facet](Langauge-sfm-facet)
+> For more information about `facet`, check [SFM Facet](Language-SFM-Facet)
 
-> For more information about `form`, check [SFM Form](Langugage-sfm-form)
+> For more information about `form`, check [SFM Form](Language-SFM-Form)
 
 # indicator
 indicators permit to specify if the user want a binding or a inplace comparison:
