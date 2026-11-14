@@ -100,5 +100,5 @@ player.move((10.0, 20.0, 30.0), 5.0) // will check if player is vMovable compile
 vMovable::move(player, (10.0, 20.0, 30.0), 5.0) // explicit move call from vMovable extension, will check if player is vMovable compile time compatible
 ```
 
-> For more information about `form`, check (form)[Language-sfm-form]
+> For more information about `form`, check [form](Language-SFM-Form)
 
