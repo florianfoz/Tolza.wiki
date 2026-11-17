@@ -33,8 +33,8 @@ On postconditions, the returned value is reachable with the special keyword `las
 e.g.
 ```rust
 fn foo(x: ssize) -> ssize // real return Result<ssize, error::bad_sign | error::bad_value>
-  pre x > 0 -> return math::bad_sign
-  post last >= x -> return math::bad_value
+  pre x > 0 -> math::bad_sign
+  post last >= x -> math::bad_value
 { ... }
 
 fn main() {
