@@ -34,7 +34,7 @@ e.g.
 ```rust
 fn foo(x: ssize) -> ssize // real return Result<ssize, error::bad_sign | error::bad_value>
   pre x > 0 -> return math::bad_sign
-  post ret >= x -> return math::bad_value
+  post last >= x -> return math::bad_value
 { ... }
 
 fn main() {
