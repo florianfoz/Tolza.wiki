@@ -23,7 +23,7 @@ cond_effect = "const", [literal_message] | "assert", [literal_message] | "error"
 **Postcondition:**
 | mode | syntax | info |
 |-|-|-|
-| static | `post cond` | static contract verification |
+| static | `post cond -> const "msg"` | static contract verification |
 | debug | `post cond -> assert "msg"` | makes an assertion after the call, only in debug build |
 | runtime | `post cond -> MyError` | transform the function return to Result<T, ... | E>, check after the call, condition violation return the error |
 | runtime | `post cond -> panic "msg"` | engage a panic behavior after the call, panic can be catched or will terminate the process |
