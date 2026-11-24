@@ -44,7 +44,7 @@ There is some builtin
 | typeof | `\(a + b).type` | returns the type of the expression |
 | name | `\item.name` | returns the symbolic name of the node: variable/field/definition/identifier/type... |
 
-> see [Reflection](reflection)
+> see [Reflection](Language-Reflection)
 
 # meta declaration
 Consider as compiler helper and tips. Resolvers (type/symbol/semantic) will use them to check the user intention declared thought his meta declarations. 
