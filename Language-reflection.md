@@ -1,17 +1,17 @@
 Reflection is a ast modifier and access.
 
-To get a code item ast info, use the introspect syntax `:>`, the type returned will be a builtin special metainfo according to the compiler ast nodes
+To get a code item ast info, use the introspection syntax `:>`, the type returned will be a builtin special info according to the compiler ast nodes
 
-A reflected info is spliced with the inject syntax `<:`.
+A reflected info is spliced with the syntax `<:`.
 
 **EBNF**
 ```ebnf
 introspection = ":>", (expression | type) ;
-injection = "<:", info
+splicing = "<:", info
 bijection = "<::>", (expression | type) ;
 ```
 
-A bijection is a injection combined with a introspection : `<::>expr` <=> `<:(:>(expr))`
+A bijection is a splice combined with a introspection : `<::>expr` <=> `<:(:>(expr))`
 
 flags reflexion:
 ```rust
