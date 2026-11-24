@@ -20,8 +20,8 @@ comptime_query = "#", (statement | codeblock | function | expression) ;
 | if | `# if <cond> {...} # elif {...} # else {...}` | Only code inside the valid branch will remain in the final AST after compile-time evaluation |
 | for | `# for i in <range/collection/enum/union> {}` | will duplicate code inside his scope, the index/element can be used to inject token inside the scope. Can iterate on enum and union. A meta loop variable is a compile-time symbol bound to a compile-time value |
 | match | `# match <compiletime expr> {}` | only code inside the valid case will be parsed |
-| codeblock | `# {...}` the code inside will be executed at compilation time |
-| function | `# fn foo()` the function will be executed at compilation time, his calls are resolved with the result directly |
+| codeblock | `# {...}` | the code inside will be executed at compilation time |
+| function | `# fn foo()` | the function will be executed at compilation time, his calls are resolved with the result directly |
 | expression | `let a = #(b + c)` | the expression will be evaluated at compilation time (equivalent to `const a = b + c`) |
 | expression | `let a = #b + c` | only b will be evaluated at compilation time |
 | call | `var start = #get_first()` | the call will be executed at compilation time, the function must be evaluable at compilation time (the compile time indicator `#` forward the function definition is not mandatory)
