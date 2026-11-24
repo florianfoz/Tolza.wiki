@@ -7,10 +7,10 @@ A reflected info is spliced with the inject syntax `<:`.
 flags reflexion:
 ```rust
 flags FPermissions { Read, Write, Execute }
-let first_flag = ^^FPermissions.flags[0]
+let first_flag = :>FPermissions.flags[0]
 
 fn main() {
-  let current_permission = :>first_flag b.and FPermissions::Execute
+  let current_permission = <:first_flag b.and FPermissions::Execute
   let val_metainfo = :>current_permission.value
 
   print("all permissions: ")
