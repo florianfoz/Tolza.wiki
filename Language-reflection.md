@@ -7,7 +7,7 @@ A reflected info is spliced with the syntax `<:`.
 **EBNF**
 ```ebnf
 introspection = ":>", (expression | type) ;
-splicing = "<:", info
+splicing = "<:", info ;
 bijection = "<::>", (expression | type) ;
 ```
 
