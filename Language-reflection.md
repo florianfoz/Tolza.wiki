@@ -4,6 +4,15 @@ To get a code item ast info, use the introspect syntax `:>`, the type returned w
 
 A reflected info is spliced with the inject syntax `<:`.
 
+**EBNF**
+```ebnf
+introspection = ":>", (expression | type) ;
+injection = "<:", info
+bijection = "<::>", (expression | type) ;
+```
+
+A bijection is a injection combined with a introspection : `<::>expr` <=> `<:(:>(expr))`
+
 flags reflexion:
 ```rust
 flags FPermissions { Read, Write, Execute }
