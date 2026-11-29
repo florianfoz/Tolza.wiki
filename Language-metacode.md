@@ -111,7 +111,6 @@ It's possible to filter metacode parent/child scoping with:
 
 @ async
 @ {
-export operations {
   fn add() {...}
   facet CMap_pos { 
     var lat: s32 = 0
@@ -138,7 +137,6 @@ export operations {
 
   @ exclude // meta scope excluded
   fn update_pos_ui() { ... }
-}
 } // end @ scope
 } // end # if os == windows or os == linux
 ```
