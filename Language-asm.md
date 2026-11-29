@@ -19,10 +19,10 @@ fn add(val a: s32, val b: s32) -> s32 {
   var result = 0
   
   asm [ref a, ref b, mut result] {
-    mov eax, @a
-    mov ebx, @b
+    mov eax, [a]
+    mov ebx, [b]
     add eax, ebx
-    mov @result, eax
+    mov [result], eax
   }
   return result
 }
