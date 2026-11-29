@@ -61,7 +61,7 @@ mod game_form_data {
  }
 
   rule move(x: fsize = 0, y: fsize = 0, z: fsize = 0) {
-    mut p as Position, mut as Velocity => {
+    mut p as Position, mut v as Velocity => {
       v.calculate_speed(p, Position{.x= x, .y= y, .z= z}) // extension called
       p->move(x, y, z) // rule called only on facet position
       return
