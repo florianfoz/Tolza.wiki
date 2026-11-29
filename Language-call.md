@@ -41,7 +41,7 @@ Unparenthesized nested calls are not allowed. To express sequential operations w
 ```rust
 call add foo 10; b ;  // Invalid
 call add foo(10) b ;  // Valid: hybrid call
-call foo 10 | add b ; // Valid: pipeline
+call foo 10 | add last b ; // Valid: pipeline
 ```
 
 # Named Arguments
