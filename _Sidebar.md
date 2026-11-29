@@ -7,7 +7,7 @@
 - [Template Philosophical](https://github.com/florianfoz/Tolza/blob/main/docs/Contributing-Philo-Template.md)
 ## [Compiler](Compiler)
 ## [Toolchain](Toolchain)
-- [Profile](Toolchain‐Profile)
+- [Profile](Toolchain-Profile)
 ## [Tolza Language](Language)
 - [Variable](Language-Variable)
 - [Type](Language-Type)
