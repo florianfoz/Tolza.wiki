@@ -40,7 +40,7 @@ mod game_form_data {
   facet Vitality { health: fsize = 0.0f, stamina: fsize = 0.0f, mana: fsize = 0.0f, max_mana: fsize = 0.0f }
   facet Combat {strength: fsize = 0.0f, protection: fsize = 0.0f}
 
-  extend Velocity::calculate_speed(mut pos1: Position, mut pos2: Position) {
+  extend Velocity fn calculate_speed(mut self, mut pos1: Position, mut pos2: Position) {
     self.speed = ((pos1.x - pos2.x) + (pos1.y - pos2.y) + (pos1.z - pos2.z)) / 3
   }
 
