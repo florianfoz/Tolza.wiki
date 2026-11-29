@@ -35,14 +35,14 @@ comptime_query = "#", (statement | codeblock | function | expression) ;
 Meta expressions are defined at compilation time, consider as reflection
 
 
-Use the symbol `\` to access to the reflected data (ast info)
+Use the symbol `:>` to access to the reflected data (ast info)
 
 There is some builtin 
 | expression | syntax | effect |
 |-|-|-|
-| size | `\item.size` | returns the memory size of the item variable/definition/type... |
-| typeof | `\(a + b).type` | returns the type of the expression |
-| name | `\item.name` | returns the symbolic name of the node: variable/field/definition/identifier/type... |
+| size | `:>item.size` | returns the memory size of the item variable/definition/type... |
+| typeof | `:>(a + b).type` | returns the type of the expression |
+| name | `:>item.name` | returns the symbolic name of the node: variable/field/definition/identifier/type... |
 
 > For more information about `reflection`, see [Reflection](Language-Reflection)
 
