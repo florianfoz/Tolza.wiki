@@ -14,7 +14,7 @@ mode = "val" | "ref" | "mut";
 **e.g.**
 ```rust
 facet name<gen_args> {
-  field_name: type<gen_args> = default_value,
+  val field_name: type<gen_args> = default_value,
 }
 ```
 
