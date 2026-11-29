@@ -61,12 +61,12 @@ mod game_form_data {
  }
 
   rule move(x: fsize = 0, y: fsize = 0, z: fsize = 0) {
-    Position(p) + Velocity(v) => {
+    mut p as Position, mut as Velocity => {
       v.calculate_speed(p, Position{.x= x, .y= y, .z= z}) // extension called
       p->move(x, y, z) // rule called only on facet position
       return
     }
-    Position(p) => {
+    mut p as Position => {
       p.x += x
       p.y += y
       p.z += z
@@ -74,16 +74,16 @@ mod game_form_data {
   }
 
   rule apply_damage(ref combat: Combat) {
-    Vitality(v) => {
+    mut v as Vitality => {
       v.health -= combat.strength
     }
-    Vitality(v) + Combat(c) => {
+    ref v as Vitality, mut c as Combat => {
       if self->is_dead() { // self is the form, OK vitality binded 
         c.damage = 0
         c.protection = 0
       }
     }
-    Vitality(v) + Velocity(vel) => {
+    ref v as Vitality, mut vel as Velocity => {
       if self->is_dead() { // idem
         vel.speed = 0
       }
@@ -91,7 +91,7 @@ mod game_form_data {
   }
 
   rule is_dead() {
-    Vitality(v) => {
+    ref v as Vitality => {
       return v.health <= 0
     }
   }
