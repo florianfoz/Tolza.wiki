@@ -26,10 +26,9 @@
 | multiply       | `*`          | |
 | matrix multiplication | `@` | only on matrices |
 | divide         | `/`          | result always f32/f64   |
-| remain         | `%rem%`      | remainder singed with dividend |
-| modulo         | `%mod%`      | euclidian remainder (modulo not negative if divisor>0) |
-| quotient       | `%quo%`      | euclidian quotient      |
-| quotient       | `%divrem%`   | euclidian quotient      |
+| remain         | `%r`      | remainder singed with dividend |
+| modulo         | `%m`      | euclidian remainder (modulo not negative if divisor>0) |
+| quotient       | `%q`      | euclidian quotient      |
 | power          | `**`         |                         |
 | increment      | `++`         |                         |
 | decrement      | `--`         |                         |
