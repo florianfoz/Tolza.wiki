@@ -65,7 +65,7 @@ del_extension = "extend", SameType, "op new()", ["->", SameType], codeblock ;
 
 no contract function permitted for `new` operator, a constructor must be certain.
 
-> The `del` extension is the type default constructor. The call need the memory operation `new Type()`.
+> The `new` extension is the type default constructor. The call need the memory operation `new Type()`.
 e.g.
 ```rust
 extend MyType new() -> MyType { 
