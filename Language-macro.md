@@ -13,10 +13,9 @@ Explanation:
 ```rust
 macro pure_async() -> fn { 
   quote {
-    #pure
-    #async
+    @pure
+    @async
   }
-  fn
 }`
 ```
 
@@ -39,8 +38,10 @@ macro panic(expr: ast::Expression) {
 }
 
 macro log_async(timeout_: f32) -> fn {
-  fn.attributes.add(async)
-  fn.attributes.add(pure)
+  quote {
+    @async
+    @pure
+  }
   fn.call.before(
     quote {
       var timer = std::time::start()
@@ -48,20 +49,20 @@ macro log_async(timeout_: f32) -> fn {
   )
   fn.code.after(
     quote {
-      #print("run time: " + timer as str)
+      print("run time: " + timer as str)
     }
   )
   fn.call.after(
     quote {
       if timer > timeout_ {
-        #error("execution takes too long time")
-        #panic()
+        error("execution takes too long time")
+        panic()
       }
     }
   )
 }
 
-#log_async(10)
+@log_async(10)
 fn fonc_example() {} ;
 ```
 
