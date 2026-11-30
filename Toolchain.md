@@ -14,7 +14,6 @@ The source tree defines the following command modules:
  - **`build`** — Handles build operations.
  - **`check`** — Provides checking and validation operations.
  - **`audit`** — Handles auditing operations.
- - **`compiler`** — Provides compiler-related commands.
  - **`package`** — Handles package operations.
  - **`workspace`** — Handles workspace-related operations.  The exact behavior, available options, and maturity of each command depend on its implementation.
 
