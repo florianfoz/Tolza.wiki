@@ -1,3 +1,5 @@
+# Deprecated
+
 A rule is a static match case based only on the evaluation of form facets.
 
 A rule guarantees that any form allowed to execute it will follow at least one valid case path derived from its composition, case path evaluation resolved at compile time.
