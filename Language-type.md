@@ -66,11 +66,7 @@ Literal reading mode
 
 > For more information about `generic`, check [generic](Language-generic)
 
-> For more information about `facet`, check [facet](Language-facet)
-
-> For more information about `view`, check [view](Language-view)
-
-> For more information about `form`, check [form](Language-form)
+> For more information about `struct`, check [struct]Language-struct)
 
 ## Implicit Cast
 no memory loss allowed 
