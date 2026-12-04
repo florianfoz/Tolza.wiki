@@ -1,3 +1,5 @@
+# Deprecated
+
 ## Game Entity System
 
 store to a module
