@@ -1,3 +1,5 @@
+# Deprecated
+
 Use `form` keyword to declare a form
 
 Entites have a static composition of facets who define his behaviour for rules and the accepted parameter arugment of facet/view in fuctions.
