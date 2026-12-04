@@ -1,5 +1,3 @@
-# Overview
-
 A `struct` defines a type composed of fields and, optionally, other structures through the `using` declaration.
 
 The `use` mechanism provides structural composition. A composed structure exposes the members of its components while retaining the ability to access and explicitly convert to each component.
@@ -199,8 +197,6 @@ A structural pattern matching for `Position` can therefore match `Entity`, even 
 
 # Structural Composition
 
-## Overview
-
 Composition is transitive.
 
 When a structure composes another structure, the components of the nested structure are included in the effective composition.
@@ -242,13 +238,11 @@ This allows components to be organized into reusable structures without introduc
 
 # Duplicate Components
 
-## Overview
-
 A component type can occur only once in the effective composition.
 
 When the same component is reached through multiple composition paths, the compiler merges the duplicate occurrences into a single component.
 
-### Example
+## Example
 
 ```rust
 struct A {
@@ -279,8 +273,6 @@ Duplicate merging is based on component type identity.
 Structs with different types are not merged merely because their fields have identical names or types.
 
 ## Member Name Collisions
-
-### Overview
 
 Member-name collisions are prohibited in the effective composition.
 
@@ -326,8 +318,6 @@ The component remains present and can still be accessed through its qualified na
 
 # Explicit Component Conversion
 
-## Overview
-
 A composed structure can be explicitly converted to one of its components.
 
 Conversions are explicit by design.
@@ -336,7 +326,7 @@ The conversion produces a value of the component type.
 
 Implicit conversion to a component is not performed.
 
-### Example
+## Example
 
 ```rust
 struct Position {
@@ -358,8 +348,6 @@ The component is not implicitly substituted for the containing structure.
 
 # Structural Pattern Matching
 
-## Overview
-
 The language's pattern matching supports patterns based on the structural composition of a type.
 
 A structural pattern identifies the presence of components in the effective composition.
@@ -368,7 +356,7 @@ The compiler resolves structural patterns statically whenever the type is known.
 
 Structural matching does not depend on member exposure filters.
 
-### Example
+## Example
 
 ```rust
 struct Position {
