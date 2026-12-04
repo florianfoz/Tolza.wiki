@@ -2,7 +2,7 @@ use `lam` keyword to declare a lambda, considered as anonymous function
 
 **EBNF**
 ```ebnf
-lambda = [name], [closure], ["(" params ")"], ["->" return_type], (("=>" instruction) | codeblock) ;
+lambda = "lam", [name], [closure], ["(" params ")"], ["->" return_type], (("=>" instruction) | codeblock) ;
 ```
 
 > same calling as function
