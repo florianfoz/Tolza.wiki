@@ -30,19 +30,19 @@ A structure can contain ordinary fields and composed components.
 
 ```rust
 struct Position {
-    val x: f32
-    val y: f32
+    val x: f32,
+    val y: f32,
 }
 
 struct Velocity {
-    val dx: f32
-    val dy: f32
+    val dx: f32,
+    val dy: f32,
 }
 
 struct Entity {
-    use position: Position
-    use velocity: Velocity
-    val id: u32
+    use position: Position,
+    use velocity: Velocity,
+    val id: u32,
 }
 ```
 
@@ -84,13 +84,13 @@ The exact placement of the filter and component name follows the language's decl
 
 ```rust
 struct Transform {
-    val position: Position
-    val rotation: Rotation
+    val position: Position,
+    val rotation: Rotation,
 }
 
 struct Entity {
-    use transform: Transform
-    val health: f32
+    use transform: Transform,
+    val health: f32,
 }
 ```
 
@@ -103,8 +103,8 @@ The effective composition of `Entity` includes `Position`, `Rotation` and the `h
 Members exposed by a component can be accessed directly through the composed structure.
 
 ```rust
-entity.position.x = 10
-entity.rotation.angle = 90
+entity.position.x = 10,
+entity.rotation.angle = 90,
 ```
 
 When a member is exposed without a conflicting name, it can also be accessed directly:
@@ -139,7 +139,7 @@ They do not remove the component from the structural composition.
 
 ```rust
 struct Entity {
-    using only(x, y) position: Position
+    using only(x, y) position: Position,
 }
 ```
 
@@ -153,7 +153,7 @@ Other members remain accessible through the qualified component.
 
 ```rust
 struct Entity {
-    using except(x, y) position: Position
+    using except(x, y) position: Position,
 }
 ```
 
@@ -174,7 +174,7 @@ For example:
 
 ```rust
 struct Entity {
-    use except(x, y) position: Position
+    use except(x, y) position: Position,
 }
 ```
 
@@ -194,13 +194,13 @@ The compiler computes the effective composition statically.
 
 ```rust
 struct Transform {
-    use position: Position
-    use rotation: Rotation
+    use position: Position,
+    use rotation: Rotation,
 }
 
 struct Character {
-    use transform: Transform
-    use health: Health
+    use transform: Transform,
+    use health: Health,
 }
 ```
 
@@ -233,16 +233,16 @@ When the same component is reached through multiple composition paths, the compi
 
 ```rust
 struct A {
-    use position: Position
+    use position: Position,
 }
 
 struct B {
-    use position: Position
+    use position: Position,
 }
 
 struct C {
-    use a: A
-    use b: B
+    use a: A,
+    use b: B,
 }
 ```
 
@@ -273,16 +273,16 @@ The language does not resolve such collisions by selecting a component implicitl
 
 ```rust
 struct Position {
-    val x: f32
+    val x: f32,
 }
 
 struct Size {
-    val x: f32
+    val x: f32,
 }
 
 struct Entity {
-    use position: Position
-    use size: Size
+    use position: Position,
+    use size: Size,
 }
 ```
 
@@ -294,8 +294,8 @@ The collision can be resolved using `only` or `except`.
 
 ```rust
 struct Entity {
-    using position: Position
-    using except(x) size: Size
+    using position: Position,
+    using except(x) size: Size,
 }
 ```
 
@@ -317,13 +317,13 @@ Implicit conversion to a component is not performed.
 
 ```rust
 struct Position {
-    val x: f32
-    val y: f32
+    val x: f32,
+    val y: f32,
 }
 
 struct Entity {
-    use position: Position
-    val health: f32
+    use position: Position,
+    val health: f32,
 }
 ```
 
@@ -347,18 +347,18 @@ Structural matching does not depend on member exposure filters.
 
 ```rust
 struct Position {
-    val x: f32
-    val y: f32
+    val x: f32,
+    val y: f32,
 }
 
 struct Velocity {
-    val dx: f32
-    val dy: f32
+    val dx: f32,
+    val dy: f32,
 }
 
 struct Entity {
-    use position: Position
-    use velocity: Velocity
+    use position: Position,
+    use velocity: Velocity,
 }
 ```
 
