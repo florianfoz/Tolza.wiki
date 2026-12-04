@@ -20,14 +20,8 @@ The model is designed around the following principles:
 
 **EBNF**
 ```ebnf
-struct_declaration =
-    name, "::", "struct", "{",
-        { struct_member },
-    "}" ;
-
-struct_member =
-      field_declaration
-    | using_declaration ;
+struct_declaration = "struct", name, "{", { struct_member }, "}" ;
+struct_member = field_declaration | using_declaration ;
 ```
 
 A structure can contain ordinary fields and composed components.
@@ -80,15 +74,8 @@ A component introduced through `using` provides:
 
 **EBNF**
 ```ebnf
-using_declaration =
-    "use",
-    [ using_filter ],
-    [ name, ":" ],
-    type ;
-
-using_filter =
-      "only", "(", name_list, ")"
-    | "except", "(", name_list, ")" ;
+using_declaration = "use", [ use_filter ], [ name, ":" ], type ;
+using_filter = "only", "(", name_list, ")" | "except", "(", name_list, ")" ;
 ```
 
 The exact placement of the filter and component name follows the language's declaration grammar.
@@ -263,7 +250,7 @@ The effective composition of `C` contains one `Position` component.
 
 ```text
 C
- └── Position
+└── Position
 ```
 
 The component is not duplicated merely because it is reachable through two different paths.
@@ -403,7 +390,7 @@ Structural matching can be used with generic functions.
 When the concrete type of a generic parameter is known, the compiler can resolve the structural composition and specialize the function.
 
 ```rust
-fn update(mut entity: T, val dt: f32) {
+fn update<T>(mut entity: T, val dt: f32) {
     match entity {
         mut pos as Position, ref vel as Velocity => {
             // Specialized behavior
