@@ -1,3 +1,5 @@
+# Deprecated
+
 Use `facet` keyword to declare a facet
 
 Is a contigous list of variables, default values are required to avoid any undetermined value.
