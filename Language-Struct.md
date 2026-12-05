@@ -322,7 +322,7 @@ struct Position {
 }
 
 struct Entity {
-    @explicit
+    @implicit
     use position: Position,
     val health: f32,
 }
