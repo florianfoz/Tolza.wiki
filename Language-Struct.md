@@ -311,7 +311,7 @@ Conversions are explicit by design.
 
 The conversion produces a value of the component type.
 
-Implicit conversion to a component is not performed.
+Implicit conversion to a component is permitted with the `@explicit` attribute: 
 
 ## Example
 
@@ -322,12 +322,13 @@ struct Position {
 }
 
 struct Entity {
+    @explicit
     use position: Position,
     val health: f32,
 }
 ```
 
-An explicit conversion can be used to obtain a `Position` value from an `Entity`.
+An implicit conversion can be used to obtain a `Position` value from an `Entity`.
 
 The conversion is governed by the language's ordinary value-conversion semantics.
 
