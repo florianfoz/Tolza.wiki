@@ -311,7 +311,7 @@ Conversions are explicit by design.
 
 The conversion produces a value of the component type.
 
-Implicit conversion to a component is permitted with the `@explicit` attribute: 
+Implicit conversion to a component is permitted with the `@implicit` attribute: 
 
 ## Example
 
