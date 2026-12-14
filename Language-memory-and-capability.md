@@ -92,13 +92,12 @@ Pointer operations are explicit calls rather than ordinary operators such as `+`
 
 | Operation | Syntax | Result |
 | --- | --- | --- |
-| Index offset | `p\at(i)` | `ptr'T` |
-| Read pointed value | `p\val` | `T` |
-| Get size | `p\size` | `usize`, where applicable to fat pointers |
-| Move pointer position | `p\offset(i)` | `ptr'T` |
-| Pointer difference | `p1\diff(p2)` | `ptrdiff` |
+| Index offset | `p.at(i)` | `ptr'T` |
+| Read pointed value | `val'p` | `T` |
+| Get size | `p.size()` | `usize`, where applicable to fat pointers |
+| Move pointer position | `p.offset(i)` | `ptr'T` |
+| Pointer difference | `p1.diff(p2)` | `ptrdiff` |
 
-> The `\` operator is a reflection operator. For more information, see [reflection](https://github.com/florianfoz/Tolza/wiki/Language-reflection).
 
 The compiler cannot guarantee that these operations produce valid addresses, nor that accesses through their results are valid. Pointer arithmetic does not itself establish that the resulting address can be dereferenced.
 
