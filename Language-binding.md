@@ -6,13 +6,14 @@ A binding is not a distinct kind of variable. It is a way to declare a local var
 
 **EBNF**
 ```ebnf
-binding = mode, (name | "[", name_list, "]"), bind_specifier ;
+binding = mode, (bind_type | name | ("(", name_list, ")")), bind_specifier ;
+bind_type = type_name, "(", (name | name_list), ")"
 name_list = bind_elem, {",", bind_elem} ;
 bind_elem = [mode], name | "_";
 mode = "mut" | "ref" | "val" | "move";
 bind_specifier = [bind_target], [bind_condition];
-bind_target = "in", target ;
-bind_condition = "?", condition ;
+bind_target = "=", target ;
+bind_condition = "and", condition ;
 ```
 
 > the first mandatory mode is the default mode applied if a bind element don't have explicit mode
@@ -46,17 +47,18 @@ flow = ("if" | "elif" | "while"), binding, (("=>", instruction) | codeblock) ;
 ```
 **e.g.**
 ```rust
-if mut value in my_enum as MyEnum::Some ? value > 10 {...}
+if mut MyEnum::Some(value) = my_enum and value > 10 {...}
 ```
 
 ## Collection binding
 
-Bindings can be used to iterate over collections.
+Bindings can be used to iterate over collections and bind to collection item.
 
 classic collection:
 **EBNF**
 ```
 for = "for", [index_name ","], binding, (("=>", instruction) | codeblock) ;
+binding = mode, (name | ("(", name_list, ")")), "in", collection_target
 ```
 **e.g.**
 ```rust
@@ -66,7 +68,7 @@ for i, ref elem in my_list {
 ```
 map **e.g.**
 ```rust
-for mut [ref key, value] in my_map {
+for mut (ref key, value) in my_map {
   if key == "first" => value = 0
 }
 ```
@@ -77,7 +79,7 @@ for mut [ref key, value] in my_map {
 # Match binding
 Match binding permit to select enum state then bind values:
 
-> the target specification is not needed technically, however the placeholder `last` permit to keep the binding instruction syntax on match cases
+> the target specification is not needed technically
 
 **EBNF**
 ```ebnf
@@ -86,9 +88,9 @@ match_case = match_binding, "=>", (instruction | codeblock) ;
 **e.g.**
 ```rust
 match my_enum {
-  mut value in last as MyEnum::Some ? value > 10 => {...}
-  mut [a, _, c] in last as MyEnum::SomeTuple ? value > 10 => {...}
-  ref err in last as MyEnum::Error => {...}
+  mut MyEnum::Some(value) and value > 10 => {...}
+  mut MyEnum::SomeTuple(a, _, c) and c > 10 => {...}
+  ref MyEnum::Error(err) => {...}
 }
 ```
 
@@ -99,12 +101,12 @@ A binding can introduce multiple local variables by unpacking a tuple:
 
 **EBNF**
 ```ebnf
-unpacking = mode, bind_name, "in", target_expr ;
+unpacking = mode, "(", name_list, ")", "=", target_expr ;
 ```
 **e.g.**
 ```rust
 var my_tuple: (ssize, fsize, str) = (10, 5.0f, "my_tuple")
-mut [a, b, _] in my_tuple
+mut (a, b, _) = my_tuple
 ```
 
 Each variable can specify its own binding mode.
