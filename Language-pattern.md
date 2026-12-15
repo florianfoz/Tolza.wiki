@@ -7,7 +7,7 @@ the pattern matching can be used from a binding
 pattern = pattern_elem, {",", pattern_elem} ;
 pattern_elem = indicator | "_" | accessor ;
 indicator = name | literal ;
-accessor =  field, ":", indicator ;
+accessor =  field, {".", field}, ":", indicator ;
 ```
 
 
