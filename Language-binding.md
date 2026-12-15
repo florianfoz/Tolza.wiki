@@ -10,8 +10,7 @@ binding = mode, (name | "[", name_list, "]"), bind_specifier ;
 name_list = bind_elem, {",", bind_elem} ;
 bind_elem = [mode], name | "_";
 mode = "mut" | "ref" | "val" | "move";
-bind_specifier =  [bind_cast], [bind_target], [bind_condition];
-bind_cast = "as", type ;
+bind_specifier = [bind_target], [bind_condition];
 bind_target = "in", target ;
 bind_condition = "?", condition ;
 ```
@@ -21,7 +20,6 @@ bind_condition = "?", condition ;
 # Binding specifiers
 A binding can most of the time indicate some specifiers (cumulative):
 
-- `bind cast` if the target don't have a defined type, or elements need to access to specific type context
 - `bind target` a pattern need a variable to apply his pattern
 - `bind condition ` add a sub condition after successful binding 
 
@@ -48,7 +46,7 @@ flow = ("if" | "elif" | "while"), binding, (("=>", instruction) | codeblock) ;
 ```
 **e.g.**
 ```rust
-if mut value as MyEnum::Some in my_enum ? value > 10 {...}
+if mut value in my_enum as MyEnum::Some ? value > 10 {...}
 ```
 
 ## Collection binding
@@ -79,7 +77,7 @@ for mut [ref key, value] in my_map {
 # Match binding
 Match binding permit to select enum state then bind values:
 
-> no target specification needed inside the binding expression, because the match flow indicate already the target
+> the target specification is not needed technically, however the placeholder `last` permit to keep the binding instruction syntax on match cases
 
 **EBNF**
 ```ebnf
@@ -88,9 +86,9 @@ match_case = match_binding, "=>", (instruction | codeblock) ;
 **e.g.**
 ```rust
 match my_enum {
-  mut value as MyEnum::Some ? value > 10 => {...}
-  mut [a, _, c] as MyEnum::SomeTuple ? value > 10 => {...}
-  ref err as MyEnum::Error => {...}
+  mut value in last as MyEnum::Some ? value > 10 => {...}
+  mut [a, _, c] in last as MyEnum::SomeTuple ? value > 10 => {...}
+  ref err in last as MyEnum::Error => {...}
 }
 ```
 
