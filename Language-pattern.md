@@ -32,10 +32,10 @@ indicators permit to specify if the user want a binding or a inplace comparison:
 # examples
 | pattern kind | e.g. | info |
 |-|-|-|
-| enum pattern | `ref [a, _, 10] as MyEnum::Elem in my_enum_val` | cast enum element and bind
-| tuple pattern | `ref [a, _, 7, "hello"] in my_tuple` | 
-| unpack tuple | `move [a, _, c] in my_tuple` |  
-| struct pattern | `mut [name: name, id: 10] in player_id` |
-| form as facet pattern | `mut [name: name, id: 10] as ID in player_1` |
+| enum pattern | `ref MyEnum::Elem(a, _, 10) = my_enum_val` | cast enum element and bind
+| tuple pattern | `ref (a, _, 7, "hello") = my_tuple` | 
+| unpack tuple | `move (a, _, c) = my_tuple` |  
+| struct pattern | `mut (name: name, id: 10) = player_id` |
+| form as facet pattern | `mut ID(name: name, id: 10) = player_1` |
 
 
