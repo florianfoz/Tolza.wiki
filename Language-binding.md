@@ -3,17 +3,17 @@ A binding introduces a local variable(s) from a value provided by a specific con
 Bindings follow the same ownership, mutability, copying, and move semantics as regular local variable declarations. Their syntax varies depending on the context in which the variable is introduced.
 
 A binding is not a distinct kind of variable. It is a way to declare a local variable within a flow construct, where the construct determines how the value is obtained and when the variable becomes available.
+The binding node is a conditional expression (returns a boolean type), so a binding can be combined whith a "and" binary operator directly inside statement conditions. 
+
+Variables binded are projected to the right to the and condition and the success scope.
 
 **EBNF**
 ```ebnf
-binding = mode, (bind_type | name | ("(", name_list, ")")), bind_specifier ;
+binding = mode, (bind_type | name | ("(", name_list, ")")), "=", target ;
 bind_type = type_name, "(", (name | name_list), ")"
 name_list = bind_elem, {",", bind_elem} ;
 bind_elem = [mode], name | "_";
 mode = "mut" | "ref" | "val" | "move";
-bind_specifier = [bind_target], [bind_condition];
-bind_target = "=", target ;
-bind_condition = "and", condition ;
 ```
 
 > the first mandatory mode is the default mode applied if a bind element don't have explicit mode
