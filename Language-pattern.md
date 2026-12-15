@@ -15,7 +15,7 @@ accessor =  field, {".", field}, ":", indicator ;
 
 # field accessor
 When the pattern need to bind or compare on specific field, facet, use a accessor:
-- `accessor = field, ":", indicator ;` access to a specific field
+- `accessor = field, {".", field}, ":", indicator ;` access to a specific field
 
 accessors need a explicit type context of struct targeted
 
