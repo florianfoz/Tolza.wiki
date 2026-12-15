@@ -5,7 +5,7 @@ Bindings follow the same ownership, mutability, copying, and move semantics as r
 A binding is not a distinct kind of variable. It is a way to declare a local variable within a flow construct, where the construct determines how the value is obtained and when the variable becomes available.
 The binding node is a conditional expression (returns a boolean type), so a binding can be combined whith a "and" binary operator directly inside statement conditions. 
 
-Variables binded are projected to the right to the and condition and the success scope.
+Variables binded are projected to the right to the `and` condition and the success scope.
 
 **EBNF**
 ```ebnf
