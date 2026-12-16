@@ -19,11 +19,11 @@ mode = "mut" | "ref" | "val" | "move" ;
 
 > the first mandatory `mode` is the default mode applied if a bind element don't have explicit mode
 
-`corresponding_type` is for enum pattern matching, and for struct use composition
-`field_target` is the access by path or member access on any type field
-`bind` creates a local variable scoped inside the successful case and binded to the corresponding field
-`literal` creates a equal comparison between the corresponding field and the literal
-`ignore` avoid any comparison and variable binding
+- `corresponding_type` is for enum pattern matching, and for struct use composition
+- `field_target` is the access by path or member access on any type field
+- `bind` creates a local variable scoped inside the successful case and binded to the corresponding field
+- `literal` creates a equal comparison between the corresponding field and the literal
+- `ignore` avoid any comparison and variable binding
 
 > Hint: for more elaborated condition on field, bind a local variable on the field then define the condition after the pattern + `and` condition
 
