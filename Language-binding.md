@@ -54,8 +54,9 @@ if mut value: MyEnum::Some = my_enum and value > 10 {...}
 Bindings can be used to iterate over collections and bind to collection item.
 
 classic collection:
+
 **EBNF**
-```
+```ebnf
 for = "for", [index_name ","], binding, "in", collection (("=>", instruction) | codeblock) ;
 binding = mode, (name | "[", fields, "]") ;
 ```
