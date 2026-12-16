@@ -9,20 +9,19 @@ Variables binded are projected to the right to the `and` condition and the succe
 
 **EBNF**
 ```ebnf
-binding = mode, (bind_type | name | ("(", name_list, ")")), "=", target ;
-bind_type = type_name, "(", (name | name_list), ")"
-name_list = bind_elem, {",", bind_elem} ;
-bind_elem = [mode], name | "_";
-mode = "mut" | "ref" | "val" | "move";
+binding = mode, (name | "[", fields, "]"), [":", corresponding_type], ["=", target] ;
+fields = field, {",", field ;
+filed = [field_target], (bind | ignore | literal) ;
+bind = [mode], name ;
+ignore = "_" ;
+mode = "mut" | "ref" | "val" | "move" ;
 ```
 
 > the first mandatory mode is the default mode applied if a bind element don't have explicit mode
 
-# Binding specifiers
-A binding can most of the time indicate some specifiers (cumulative):
-
-- `bind target` a pattern need a variable to apply his pattern
-- `bind condition ` add a sub condition after successful binding 
+`corresponding_type` is for enum pattern matching, and for struct use composition
+`field_target` is the access by path or member access on any type field
+`bind` creates a local variable scoped inside the successful case and binded to the corresponding field
 
 # Binding modes
 A binding can use one of the following modes:
@@ -47,7 +46,7 @@ flow = ("if" | "elif" | "while"), binding, (("=>", instruction) | codeblock) ;
 ```
 **e.g.**
 ```rust
-if mut MyEnum::Some(value) = my_enum and value > 10 {...}
+if mut value: MyEnum::Some = my_enum and value > 10 {...}
 ```
 
 ## Collection binding
@@ -57,8 +56,8 @@ Bindings can be used to iterate over collections and bind to collection item.
 classic collection:
 **EBNF**
 ```
-for = "for", [index_name ","], binding, (("=>", instruction) | codeblock) ;
-binding = mode, (name | ("(", name_list, ")")), "in", collection_target
+for = "for", [index_name ","], binding, "in", collection (("=>", instruction) | codeblock) ;
+binding = mode, (name | "[", fields, "]") ;
 ```
 **e.g.**
 ```rust
@@ -68,7 +67,7 @@ for i, ref elem in my_list {
 ```
 map **e.g.**
 ```rust
-for mut (ref key, value) in my_map {
+for mut [ref key, value] in my_map {
   if key == "first" => value = 0
 }
 ```
@@ -88,9 +87,10 @@ match_case = match_binding, "=>", (instruction | codeblock) ;
 **e.g.**
 ```rust
 match my_enum {
-  mut MyEnum::Some(value) and value > 10 => {...}
-  mut MyEnum::SomeTuple(a, _, c) and c > 10 => {...}
-  ref MyEnum::Error(err) => {...}
+  mut value: MyEnum::Some and value > 10 => {...}
+  mut [a, _, c]: MyEnum::SomeTuple and c > 10 => {...}
+  ref err: MyEnum::Error => {...}
+  MyEnum::None => {...}
 }
 ```
 
@@ -101,12 +101,12 @@ A binding can introduce multiple local variables by unpacking a tuple:
 
 **EBNF**
 ```ebnf
-unpacking = mode, "(", name_list, ")", "=", target_expr ;
+unpacking = mode, "[", name_list, "]", "=", target_expr ;
 ```
 **e.g.**
 ```rust
 var my_tuple: (ssize, fsize, str) = (10, 5.0f, "my_tuple")
-mut (a, b, _) = my_tuple
+mut [a, b, _] = my_tuple
 ```
 
 Each variable can specify its own binding mode.
