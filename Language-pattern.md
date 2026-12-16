@@ -1,27 +1,31 @@
-A binding introduces a local variable(s) from a value provided by a specific context, such as a conditional expression, a collection iteration, or a pattern match.
+A pattern introduces a local variable(s) binded and/or some comparison logic from a value provided by a specific context, such as a conditional expression, a collection iteration, or a pattern match.
 
-Bindings follow the same ownership, mutability, copying, and move semantics as regular local variable declarations. Their syntax varies depending on the context in which the variable is introduced.
+Patterns follow the same ownership, mutability, copying, and move semantics as regular local variable declarations. Their syntax varies depending on the context in which the variable is introduced.
 
-A binding is not a distinct kind of variable. It is a way to declare a local variable within a flow construct, where the construct determines how the value is obtained and when the variable becomes available.
-The binding node is a conditional expression (returns a boolean type), so a binding can be combined whith a "and" binary operator directly inside statement conditions. 
+A pattern dose not generate a distinct kind of variable. It is a way to declare a local variable within a flow construct, where the construct determines how the value is obtained and when the variable becomes available.
+The pattern is a conditional expression (returns a boolean type), so a pattern can be combined whith a "and" binary operator directly inside statement conditions. 
 
 Variables binded are projected to the right to the `and` condition and the success scope.
 
 **EBNF**
 ```ebnf
 binding = mode, (name | "[", fields, "]"), [":", corresponding_type], ["=", target] ;
-fields = field, {",", field ;
+fields = field, {",", field} ;
 filed = [field_target], (bind | ignore | literal) ;
 bind = [mode], name ;
 ignore = "_" ;
 mode = "mut" | "ref" | "val" | "move" ;
 ```
 
-> the first mandatory mode is the default mode applied if a bind element don't have explicit mode
+> the first mandatory `mode` is the default mode applied if a bind element don't have explicit mode
 
 `corresponding_type` is for enum pattern matching, and for struct use composition
 `field_target` is the access by path or member access on any type field
 `bind` creates a local variable scoped inside the successful case and binded to the corresponding field
+`literal` creates a equal comparison between the corresponding field and the literal
+`ignore` avoid any comparison and variable binding
+
+> Hint: for more elaborated condition on field, bind a local variable on the field then define the condition after the pattern + `and` condition
 
 # Binding modes
 A binding can use one of the following modes:
@@ -34,8 +38,8 @@ A binding can use one of the following modes:
 These modes are also used in regular variable declarations and parameter passing. Their semantics remain consistent across contexts.
 
 
-# Conditionnal binding
-A conditional binding introduces a local variable from a source value subject to a type constraint:
+# Conditionnal pattern
+A conditional pattern introduces a local variable from a source value subject to a type constraint:
 The variable is available within the successful scope of the construct, such as an if, elif, or while body.
 
 All of this inside the flow condition:
@@ -49,9 +53,9 @@ flow = ("if" | "elif" | "while"), binding, (("=>", instruction) | codeblock) ;
 if mut value: MyEnum::Some = my_enum and value > 10 {...}
 ```
 
-## Collection binding
+## Collection pattern
 
-Bindings can be used to iterate over collections and bind to collection item.
+A **restricted form** of pattern can be used to iterate over collections and bind to collection item.
 
 classic collection:
 
@@ -59,6 +63,8 @@ classic collection:
 ```ebnf
 for = "for", [index_name ","], binding, "in", collection (("=>", instruction) | codeblock) ;
 binding = mode, (name | "[", fields, "]") ;
+fields = field, {",", field} ;
+filed = [field_target], (bind | ignore) ;
 ```
 **e.g.**
 ```rust
@@ -66,7 +72,8 @@ for i, ref elem in my_list {
   print("elem number ${i}: ${elem})
 }
 ```
-map **e.g.**
+map 
+**e.g.**
 ```rust
 for mut [ref key, value] in my_map {
   if key == "first" => value = 0
@@ -76,20 +83,20 @@ for mut [ref key, value] in my_map {
 > index_name is a conventional notation (specify any identifier) after "for" key to get the iteration counter, it's not a binding but a low-level access 
 
 
-# Match binding
-Match binding permit to select enum state then bind values:
+# Match pattern
+Match pattern permit to select enum state then bind values and define some conditions:
 
-> the target specification is not needed technically
+> the target expression for the pattern is already defined by `match` control flow
 
 **EBNF**
 ```ebnf
-match_case = match_binding, "=>", (instruction | codeblock) ;
+match_case = match_pattern, "=>", (instruction | codeblock) ;
 ```
 **e.g.**
 ```rust
 match my_enum {
   mut value: MyEnum::Some and value > 10 => {...}
-  mut [a, _, c]: MyEnum::SomeTuple and c > 10 => {...}
+  mut [5, _, c]: MyEnum::SomeTuple and c > 10 => {...}
   ref err: MyEnum::Error => {...}
   MyEnum::None => {...}
 }
@@ -97,12 +104,14 @@ match my_enum {
 
 The binding uses the value targeted by the match expression. The pattern determines the conditions under which the branch applies, while the binding mode determines how the value is accessed with optional additive condition.
 
-# Unpack binding
-A binding can introduce multiple local variables by unpacking a tuple:
+# Unpack pattern
+A **restricted form** of pattern can introduce multiple local variables by unpacking a tuple:
 
 **EBNF**
 ```ebnf
-unpacking = mode, "[", name_list, "]", "=", target_expr ;
+unpacking = mode, "[", binds, "]", "=", target_expr ;
+binds = bind, {",", bind} ;
+bind = [mode], name | "_";
 ```
 **e.g.**
 ```rust
@@ -112,16 +121,10 @@ mut [a, b, _] = my_tuple
 
 Each variable can specify its own binding mode.
 
-# binding pattern
-
-Bindings are also used with patterns.
-
-> For more information about `pattern`, check [pattern](Language-pattern)
-
 ## Design principles
 
-Bindings reuse the language's existing variable declaration modes rather than introducing a separate ownership or mutability model.
+Patterns reuse the language's existing variable declaration modes rather than introducing a separate ownership or mutability model.
 
 The surrounding construct determines the source value and the scope in which the variable is available. The binding mode determines how the value is accessed, while applicable type constraints and patterns determine how the value is interpreted.
 
-A binding is therefore a way to introduce a local variable from a flow or pattern context, not a distinct kind of variable.
+A pattern is therefore a way to introduce a local variable from a flow or pattern context, not a distinct kind of variable.
