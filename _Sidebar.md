@@ -29,7 +29,7 @@
 - [Module](Language-Module)
   - [Bindgen](Language-Bindgen)
 - [Flow](Language-Flow)
-  - [Binding](Language-Binding)
+- [Pattern](Language-Pattern)
 - [Operators](Language-Operators)
 - [Memory and Capability](Language-Memory-and-Capability)
   - [Deallocation and Lifetimes](Language-Memory-Deallocation-and-Lifetimes) 
