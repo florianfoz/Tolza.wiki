@@ -28,6 +28,17 @@ operation = "+", "-", "predicat" ;
 
 The extended operator `predicat` is a special unary operator to use types as boolean inside comparison expression.
 
+**each operator extension EBNF**
+```ebnf
+op_extension = "extend", type, "op next(", next_mode, " self, mut index: usize) -> ", "?", item_mode, "'", Item_Type
+next_mode = "mut" | "ref" ;
+item_mode = "mut" | "ref" | "move" ;
+```
+
+- `mut self` permit to modify items
+- `ref self` permit to read items
+- `move` on item mode, will consume the item
+
 **subscript operator extension EBNF**
 ```ebnf
 op_extension = "extend", type, "op", subscript, "(ref self, ref", index_name, ":", index_type,")", ["->", type], [contract], codeblock ;
