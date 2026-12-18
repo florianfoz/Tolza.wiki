@@ -23,16 +23,20 @@ op_extension = "extend", type, "op", operation, "(ref self, ref other)", ["->", 
 **unary operator extension EBNF**
 ```ebnf
 op_extension = "extend", type, "op", operation, "(", ("mut" | "ref"), "self)", ["->", type], [contract], codeblock ;
-operation = "+", "-", "predicat" ;
+operation = "+", "-" ;
+```
+
+**if predicat operator extension EBNF**
+```ebnf
+op_extension = "extend", type, "if predicat(ref self) -> bool", [contract], codeblock ;
 ```
 
 The extended operator `predicat` is a special unary operator to use types as boolean inside comparison expression.
 
-**each operator extension EBNF**
+**for operator extension EBNF**
 ```ebnf
-op_extension = "extend", type, "op next(", next_mode, " self, mut index: usize) -> ", "?", item_mode, "'", Item_Type
+next_extension = "extend", type, "for next(", next_node, " self, mut index: usize) -> ?", next_mode, "'", Item_Type
 next_mode = "mut" | "ref" ;
-item_mode = "mut" | "ref" | "move" ;
 ```
 
 - `mut self` permit to modify items
