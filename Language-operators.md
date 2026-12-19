@@ -9,13 +9,12 @@
 | ref expression | `ref'` | ref access (for binding and call args)
 | mut expression | `mut'` | mut access (for binding and call args)
 | drop           | `drop my_var` | free pointer (and invalidate), or invalidate `ref`/`mut` or variable, not recommended.
-| new            | `new T()` | new instance, call type constructor on stack
-| new            | `new ptr'T()` | new instance, allocate memory on heap, call type constructor
+| new            | `new expr` | new instance, allocate memory on heap,
 | delete         | `del my_ptr` | free pointer (and invalidate), or invalidate `ref`/`mut` or variable, not recommended.
 | val of ptr     | `val'my_ptr` | get pointer value (return always optional -> None if ptr is None)
 | address of     | `addr'my_val` | get the memory address of value -> returns raw ptr'T of val type| 
 
-> For more information about `memory`, check (memory and capabilities)[Language-memory-and-capabilities]
+> For more information about `memory`, check [memory and capabilities](Language-memory-and-capabilities)
 
 # Arithmetic
 
@@ -30,10 +29,6 @@
 | modulo         | `%m`      | euclidian remainder (modulo not negative if divisor>0) |
 | quotient       | `%q`      | euclidian quotient      |
 | power          | `**`         |                         |
-| increment      | `++`         |                         |
-| decrement      | `--`         |                         |
-
-> For more information about `SFM`, check (structural facet model)[Language-structural-facet-model]
 
 # Comparison
 
@@ -73,7 +68,7 @@
 | left rotate    | `b.rol` | rotate bits to the left |
 | right rotate   | `b.ror` | rotate bits to the right |
 
-> For more information about `flag`, check (flag)[Language-flag]
+> For more information about `flag`, check [flag](Language-flag)
 
 # operation affectation
 
@@ -87,4 +82,13 @@ handled for:
 affectation = operation, "=" ;
 ```
 
-# memory 
+# Statement overload
+Statements can be overloaded by types and special operators.
+
+| statement | operation | info |
+|-|-|-|
+| `if` `elif` `else` `while` | `if predicat` | expression used directly as condition |
+| `for` | `for next` | expression iterable across the loop |
+| `for` | `for init` | optional start of the iteration for the expression |
+
+> For more information about `statement overload`, see [extension](Language-Extension)
