@@ -35,7 +35,7 @@ The extended operator `predicat` is a special unary operator to use types as boo
 
 **for operator extension EBNF**
 ```ebnf
-next_extension = "extend", type, "for next(", next_node, " self, mut next_index: ssize) -> ?", next_mode, "'", Item_Type
+next_extension = "extend", type, "for next(", next_node, "self, mut next_index: ssize) -> ?", next_mode, "'", Item_Type
 next_mode = "mut" | "ref" ;
 init_extension = "extend", type, "for init(", init_mode ,"self) -> ssize" ;
 init_mode = "mut" | "ref" ;
