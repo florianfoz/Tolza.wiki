@@ -76,7 +76,7 @@
 | subscript | syntax | info
 |-|-|-|
 | index | `a[i]` | access to a item from a index |
-| bounded index | `a?[i]` | access to a item from a index verified at container bound |
+| bounded index | `a?[i]` | access to optional item from a index verified at container bound |
 
 
 # operation affectation
