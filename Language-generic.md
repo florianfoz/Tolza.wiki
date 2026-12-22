@@ -31,8 +31,8 @@ Types are filtered according to a type expression (compile time conditional expr
 type_expression = term, {(bin_op_bool, term)} ;
 term = operator | subscript | subscript_bounded | ext_call | ext_static_call | rule_call | cast | nested | is;
 operator = type, "op", operator ;
-subscript = type, "op [](", mode, "self,", subscript_index_type, ")->", subscript_out_type ;
-subscript_bounded = type, "op ?[](", mode, "self,", subscript_index_type, ")->", subscript_out_type ;
+subscript = type, "op[](", mode, "self,", subscript_index_type, ")->", subscript_out_type ;
+subscript_bounded = type, "op?[](", mode, "self,", subscript_index_type, ")->?", subscript_out_type ;
 mode = "ref" | "mut" | "move" ;
 subscript_index_type = type | range ;
 subscript_out_type = type | slice ;
@@ -48,7 +48,7 @@ is = type, "is", ("enum" | "facet" | "form" | "fn" | typename | primitive);
 |-|-|-|-|
 | operator filter | have operator | `T op*` | note: only symbol needed because the language restrict extended operators terms on types.
 | subscript operator index filter | have index operator | `T op[](ref self, T)->U` | or `mut self`
-| subscript operator slice filter | have slice operator | `T op[](ref self, U)->[V; ..]` | or `mut self`
+| subscript operator index bounded filter | have bounded index operator | `T op?[](ref self, T)->?U` | or `mut self`
 | extension call filter | can call this extension | `T.get_all(mut self, params...)->U` |
 | static extension call filter | can call this static extension | `T::Apply(params...)->U` |
 | rule call filter | can call this rule | `T->ApplyAnyForm(mut self, params...)->U` |
