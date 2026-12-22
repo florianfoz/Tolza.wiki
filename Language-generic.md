@@ -47,9 +47,8 @@ is = type, "is", ("enum" | "facet" | "form" | "fn" | typename | primitive);
 | operator filter | have operator | `T op*` `T if predicat` `T for next` | note: only symbol needed because the language restrict extended operators terms on types.
 | subscript operator index filter | have index operator | `T op[](ref self, T)->U` | or `mut self`
 | subscript operator index bounded filter | have bounded index operator | `T op?[](ref self, T)->?U` | or `mut self`
-| extension call filter | can call this extension | `T.get_all(mut self, params...)->U` |
-| static extension call filter | can call this static extension | `T::Apply(params...)->U` |
-| rule call filter | can call this rule | `T->ApplyAnyForm(mut self, params...)->U` |
+| extension call filter | can call this extension | `T fn get_all(mut self, params...)->U` |
+| static extension call filter | can call this static extension | `T fn Apply(params...)->U` |
 | cast filter | can cast to other type or form/view have this facet | `T as s32` | commutative : valid if at least one cast is compatible |
 | generic filter | type compatible with other generic filter | `gen::Clonable<T>` |
 | is | type is from a language item type | `T is enum` | works on `enum` `union` `flag` `primitive` `form` `facet` `view`
