@@ -70,6 +70,17 @@
 
 > For more information about `flag`, check [flag](Language-flag)
 
+# Subscript
+> standard table and container item/slice access
+
+| subscript | syntax | info
+|-|-|-|
+| index | `a[i]` | access to a item from a index |
+| bounded index | `a?[i]` | access to a item from a index verified at container bound |
+| range | `a[i..j]` | access to a slice from a range |
+| bounded range | `a?[i..j]` | access to a slice from a range verified at container bound |
+
+
 # operation affectation
 
 handled for:
