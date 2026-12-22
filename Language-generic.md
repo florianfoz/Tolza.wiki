@@ -47,7 +47,7 @@ is = type, "is", ("enum" | "facet" | "form" | "fn" | typename | primitive);
 | static extension call filter | can call this static extension | `T fn Apply(params...)->U` |
 | cast filter | can cast to other type or form/view have this facet | `T as s32` | commutative : valid if at least one cast is compatible |
 | generic filter | type compatible with other generic filter | `gen::Clonable<T>` |
-| is | type is from a language item type | `T is enum` | works on `enum` `union` `flag` `primitive` `form` `facet` `view`
+| is | type is from a language item type | `T is enum` | works on `enum` `union` `flag` `primitive` `signed` `unsigned` `floating` `fixed` `byte` `struct`
 
 Named generic example: 
 ```rust
