@@ -23,15 +23,16 @@ Generics are usable on:
 - ...
 
 
-# Generics Filter
+# Type expression
 Types are filtered according to a type expression (compile time conditional expression)
 
 **EBNF**
 ```ebnf
 type_expression = term, {(bin_op_bool, term)} ;
-term = operator | subscript | ext_call | ext_static_call | rule_call | cast | nested | is;
+term = operator | subscript | subscript_bounded | ext_call | ext_static_call | rule_call | cast | nested | is;
 operator = type, "op", operator ;
-subscript = type, "op", "[](", mode, "self,", subscript_index_type, ")->", subscript_out_type ;
+subscript = type, "op [](", mode, "self,", subscript_index_type, ")->", subscript_out_type ;
+subscript_bounded = type, "op ?[](", mode, "self,", subscript_index_type, ")->", subscript_out_type ;
 mode = "ref" | "mut" | "move" ;
 subscript_index_type = type | range ;
 subscript_out_type = type | slice ;
