@@ -29,13 +29,9 @@ Types are filtered according to a type expression (compile time conditional expr
 **EBNF**
 ```ebnf
 type_expression = term, {(bin_op_bool, term)} ;
-term = operator | subscript | subscript_bounded | ext_call | ext_static_call | rule_call | cast | nested | is;
+term = operator | subscript | ext_call | cast | nested | is;
 operator = type, "op", operator ;
-subscript = type, "op[](", mode, "self,", subscript_index_type, ")->", subscript_out_type ;
-subscript_bounded = type, "op?[](", mode, "self,", subscript_index_type, ")->?", subscript_out_type ;
-mode = "ref" | "mut" | "move" ;
-subscript_index_type = type | range ;
-subscript_out_type = type | slice ;
+subscript = type, "op", ["?"], "[](", mode, "self,", subscript_index_type, ")->", subscript_out_type ;
 ext_call = type, "fn", name, "(", [mode, "self"], parameters, ")->", ret_type ;
 cast = type, "as", other_type ;
 nested = type, as, typename ;
