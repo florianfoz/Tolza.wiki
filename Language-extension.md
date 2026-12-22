@@ -48,9 +48,10 @@ init_mode = "mut" | "ref" ;
 **subscript operator extension EBNF**
 ```ebnf
 op_extension = "extend", type, "op", subscript, "(ref self, ref", index_name, ":", index_type,")", ["->", type], [contract], codeblock ;
-subscript = ["?" | "~"], "[]" ;
+subscript = ["?"], "[]" ;
 ```
 
+> If is a bounded subscript `?[]` the return type must be a optional `T?`
 
 > For more information about `operators`, check [operators](Language-Operators)
 
