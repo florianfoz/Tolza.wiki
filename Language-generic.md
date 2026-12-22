@@ -46,7 +46,7 @@ is = type, "is", ("enum" | "facet" | "form" | "fn" | typename | primitive);
 
 | filter kind | kind | syntax | info |
 |-|-|-|-|
-| operator filter | have operator | `T op*` | note: only symbol needed because the language restrict extended operators terms on types.
+| operator filter | have operator | `T op*` `T if predicat` `T for next` | note: only symbol needed because the language restrict extended operators terms on types.
 | subscript operator index filter | have index operator | `T op[](ref self, T)->U` | or `mut self`
 | subscript operator index bounded filter | have bounded index operator | `T op?[](ref self, T)->?U` | or `mut self`
 | extension call filter | can call this extension | `T.get_all(mut self, params...)->U` |
