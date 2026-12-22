@@ -8,15 +8,15 @@ flow = ("if", condition | "elif", condition | "else"), ("=>", instruction | code
 ## binding condition
 you can declare a local binding inside the condition:
 ```ebnf
-cond_bind = ("if" | "elif"), bind, ["?", additive_condition], ("=>", instruction | codeblock) ;
+cond_bind = ("if" | "elif"), bind, ["and", additive_condition], ("=>", instruction | codeblock) ;
 ```
 **e.g.**
 ```rust
-if ref my_val as Some in result => print("val: ${my_val}")
+if ref my_val: Some = result => print("val: ${my_val}")
 ```
 A additive condition is possible after the binding condition:
 ```ebnf
-if ref my_val as Some in result ? my_val > 0 => print("val: ${my_val}")
+if ref my_val: Some = result and my_val > 0 => print("val: ${my_val}")
 ```
 
 > For more information about `binding`, check [Binding](Language-binding)
@@ -26,17 +26,24 @@ Note: the capability binded must be respect the origin variable capability.
 > For more information about `capability`, check [Capabiliy](Language-Capability)
 
 ## Ternary if
-Ternary if is a control flow returnable:
-```ebnf
-ternary = expression, "if", condition, ("=>", instruction | codeblock), [("else", ("=>", instruction | codeblock)) | ternary];
+Ternary if is a if control flow returnable inside a expression context:
+
+**affectation e.g.**
+```rust
+var my_var = if my_expr { my_code... return my_val } elif { my_code... return my_val } else { return my_default } 
+```
+**argument e.g.**
+```
+foo(if rand() { operations... return val } else { return 0 } )
 ```
 
-> Note: returnable can be a affectation, a return, a argument, ...
+> Note: all `if` `elif` `else` cases must return and return the same type
+
 
 # Match
 Match statement control flow for code logic by matching comparison on value. 
 
-Execution stop to the case executed. Or use metacode `# fallthrough`.
+Execution stop to the case executed. Or use metacode `@ fallthrough`.
 
 ```ebnf
 match = "match", expression_value, "{",
@@ -58,8 +65,8 @@ e.g.
 | compare literal string | `"hello" =>` |
 | compare value | `_ > 100 =>` |
 | compare in range | `10..=30 =>` |
-| match binding  | `ref bind_name as MyEnum::MyElem =>` |
-| match binding and compare | `ref bind_name as MyEnum::MyElem ? bind_name > 10 =>` |
+| match binding  | `ref bind_name: MyEnum::MyElem =>` |
+| match binding and compare | `ref bind_name: MyEnum::MyElem and bind_name > 10 =>` |
 | match on untyped enum elem or flag | `EEnum::Elem =>` |
 | other case | `_ =>` | 
 
