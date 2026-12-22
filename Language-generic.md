@@ -58,7 +58,7 @@ gen GMoveable<T> {
 } 
 
 gen GVelocity_Applied<T> {
-  GMoveable<T> and
+  T is GMoveable and
   T as FVelocity
 }
 ```
@@ -89,7 +89,7 @@ use generic declaration instead:
 gen GNumeric<T, U> {
   (T is s32 or T is s64) and
   U op+ and
-  Integral<U>
+  U is Integral
 }
 
 fn add<T: GNumeric>(a: T, b: T) {
