@@ -51,7 +51,6 @@ op_extension = "extend", type, "op", subscript, "(ref self, ref", index_name, ":
 subscript = ["?" | "~"], "[]" ;
 ```
 
-The index type is restricted to usize, and range.
 
 > For more information about `operators`, check [operators](Language-Operators)
 
